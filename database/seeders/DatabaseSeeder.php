@@ -21,6 +21,9 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
-        $this->call(HomePageSeeder::class);
+        $this->call([
+            HomePageSeeder::class,
+            CmsSeeder::class,
+        ]);
     }
 }

@@ -5,19 +5,6 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         @include('partials.google-tag')
 
-        {{-- Immediate check: suppress preloader if already seen on first visit --}}
-        <script>
-            try {
-                if (
-                    (sessionStorage.getItem('codlexa_intro_viewed_v1') === 'true' || localStorage.getItem('codlexa_intro_viewed_v1') === 'true') &&
-                    !window.location.search.includes('intro') &&
-                    !window.location.search.includes('loader')
-                ) {
-                    document.documentElement.classList.add('codlexa-intro-seen');
-                }
-            } catch (e) {}
-        </script>
-
         {{-- Inline style to prevent a flash before the application stylesheet loads. --}}
         <style>
             html {
@@ -29,14 +16,16 @@
         <link rel="apple-touch-icon" href="/icon/CodLexa.png">
 
         @php
-            $appName = config('app.name', 'CODLEXA');
+            $globalSettings = data_get($page, 'props.siteSettings', []);
+            $pageContent = data_get($page, 'props.content', []);
+            $appName = data_get($globalSettings, 'site_name') ?: config('app.name', 'CODLEXA');
             $component = $page['component'] ?? '';
             $props = $page['props'] ?? [];
             $currentUrl = url()->current();
             $baseUrl = rtrim(url('/'), '/');
 
             // Determine if current page is private / auth (should be noindexed)
-            $isPrivate = in_array($component, [
+            $isPrivate = str_starts_with($component, 'admin/') || in_array($component, [
                 'auth/login',
                 'auth/register',
                 'auth/forgot-password',
@@ -52,10 +41,11 @@
                 'settings/security',
             ]) || request()->is('dashboard*', 'settings*', 'dynamic', 'login', 'register', 'user-messages');
 
-            // Default SEO tags (Home)
-            $pageTitle = 'CODLEXA | Modern Software & Digital Engineering Solutions';
-            $pageDescription = 'Empowering businesses with custom software development, modern web applications, scalable cloud architecture, and high-performance engineering from CODLEXA.';
-            $pageImage = asset('icon/CodLexa_icon.png');
+            // Default SEO tags (Home / Global)
+            $pageTitle = data_get($pageContent, 'seo_title') ?: data_get($globalSettings, 'default_seo_title', 'CODLEXA | Modern Software & Digital Engineering Solutions');
+            $pageDescription = data_get($pageContent, 'seo_description') ?: data_get($globalSettings, 'default_seo_description', 'Empowering businesses with custom software development, modern web applications, scalable cloud architecture, and high-performance engineering from CODLEXA.');
+            $ogRaw = data_get($globalSettings, 'og_image', 'icon/CodLexa_icon.png');
+            $pageImage = str_starts_with((string) $ogRaw, 'http') ? $ogRaw : asset(ltrim((string) $ogRaw, '/'));
             $pageType = 'website';
             $breadcrumbs = [
                 ['name' => 'Home', 'url' => $baseUrl],
@@ -119,8 +109,8 @@
                     ],
                 ];
             } elseif ($component === 'site/services') {
-                $pageTitle = 'Software Engineering & Cloud Services | CODLEXA';
-                $pageDescription = 'Discover our full-suite services: custom software engineering, modern web app development, UI/UX design, cloud architecture, and strategic IT consulting.';
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Software Engineering & Cloud Services | CODLEXA';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Discover our full-suite services: custom software engineering, modern web app development, UI/UX design, cloud architecture, and strategic IT consulting.';
                 $breadcrumbs[] = ['name' => 'Services', 'url' => $currentUrl];
 
                 // Service & FAQ Schema
@@ -169,24 +159,24 @@
                     ],
                 ];
             } elseif ($component === 'site/portfolio') {
-                $pageTitle = 'Client Projects & Engineering Portfolio | CODLEXA';
-                $pageDescription = 'Explore our featured case studies, enterprise applications, and modern digital products built with scalable architecture and precision engineering.';
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Client Projects & Engineering Portfolio | CODLEXA';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Explore our featured case studies, enterprise applications, and modern digital products built with scalable architecture and precision engineering.';
                 $breadcrumbs[] = ['name' => 'Portfolio', 'url' => $currentUrl];
             } elseif ($component === 'site/about-us') {
-                $pageTitle = 'About CODLEXA | Our Mission, Vision & Engineering Team';
-                $pageDescription = 'Learn about CODLEXA\'s mission, engineering excellence, and the dedicated software developers building scalable digital systems for modern businesses.';
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'About CODLEXA | Our Mission, Vision & Engineering Team';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Learn about CODLEXA\'s mission, engineering excellence, and the dedicated software developers building scalable digital systems for modern businesses.';
                 $breadcrumbs[] = ['name' => 'About Us', 'url' => $currentUrl];
             } elseif ($component === 'site/career') {
-                $pageTitle = 'Careers at CODLEXA | Join Our Software Engineering Team';
-                $pageDescription = 'Build your career with CODLEXA. Explore open positions for software engineers, frontend developers, and product creators in a high-growth tech environment.';
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Careers at CODLEXA | Join Our Software Engineering Team';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Build your career with CODLEXA. Explore open positions for software engineers, frontend developers, and product creators in a high-growth tech environment.';
                 $breadcrumbs[] = ['name' => 'Careers', 'url' => $currentUrl];
             } elseif ($component === 'site/blog') {
-                $pageTitle = 'Tech Blog & Engineering Insights | CODLEXA';
-                $pageDescription = 'Stay ahead with in-depth articles on software architecture, modern web development, engineering practices, and digital technology trends from CODLEXA.';
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Tech Blog & Engineering Insights | CODLEXA';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Stay ahead with in-depth articles on software architecture, modern web development, engineering practices, and digital technology trends from CODLEXA.';
                 $breadcrumbs[] = ['name' => 'Blog', 'url' => $currentUrl];
             } elseif ($component === 'site/contact-us') {
-                $pageTitle = 'Contact CODLEXA | Start Your Next Software Project';
-                $pageDescription = 'Connect with CODLEXA today. Discuss your software project requirements, request a consultation, or partner with our expert engineering team.';
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Contact CODLEXA | Start Your Next Software Project';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Connect with CODLEXA today. Discuss your software project requirements, request a consultation, or partner with our expert engineering team.';
                 $breadcrumbs[] = ['name' => 'Contact Us', 'url' => $currentUrl];
             }
 
@@ -291,8 +281,6 @@
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">
-        @include('partials.preloader')
-
         {{-- Fallback semantic content for crawlers & non-JS search engines --}}
         <noscript>
             <div style="padding: 20px; font-family: sans-serif; background: #fff; color: #111;">

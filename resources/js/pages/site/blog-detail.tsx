@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import Seo from '@/components/seo';
 import SiteNavbar from '@/components/site-navbar';
 import SiteFooter from '@/components/site-footer';
+import FooterContent from '@/components/footer-content';
 import { resolveImageUrl } from '@/lib/image-url';
 import {
     ArrowLeft,
@@ -13,12 +14,14 @@ import {
     Clock,
     Copy,
     Share2,
-    Sparkles,
 } from 'lucide-react';
 
 interface Post {
     id: number;
     title: string;
+    category?: string | null;
+    author_name?: string | null;
+    author_role?: string | null;
     body: string;
     image: string | null;
     created_at?: string;
@@ -27,9 +30,14 @@ interface Post {
 interface BlogDetailProps {
     post: Post;
     relatedPosts?: Post[];
+    content?: any;
 }
 
-export default function BlogDetail({ post, relatedPosts = [] }: BlogDetailProps) {
+export default function BlogDetail({
+    post,
+    relatedPosts = [],
+    content,
+}: BlogDetailProps) {
     const [copied, setCopied] = useState(false);
 
     const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
@@ -63,7 +71,6 @@ export default function BlogDetail({ post, relatedPosts = [] }: BlogDetailProps)
                     url: window.location.href,
                 });
             } catch {
-                // User cancelled or share failed, fallback to copy
                 handleCopy();
             }
         } else {
@@ -71,24 +78,43 @@ export default function BlogDetail({ post, relatedPosts = [] }: BlogDetailProps)
         }
     };
 
-    // Calculate approximate read time
     const words = post.body ? post.body.trim().split(/\s+/).length : 100;
     const readMinutes = Math.max(1, Math.round(words / 200));
+
+    const authorName =
+        post.author_name ||
+        content?.default_author_name ||
+        'CODLEXA Engineering';
+    const authorRole =
+        post.author_role ||
+        content?.default_author_role ||
+        'Software Architecture & Design';
+    const initials = authorName
+        .split(' ')
+        .map((w: string) => w[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
 
     return (
         <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col justify-between">
             <Seo
                 title={`${post.title} | CODLEXA Blog`}
-                description={post.body ? post.body.slice(0, 155) : 'Read insights on software engineering and technology from CODLEXA.'}
+                description={
+                    post.body
+                        ? post.body.slice(0, 155)
+                        : 'Read insights on software engineering and technology from CODLEXA.'
+                }
                 canonical={shareUrl}
-                ogImage={post.image ? resolveImageUrl(post.image) : '/og-image.png'}
+                ogImage={
+                    post.image ? resolveImageUrl(post.image) : '/og-image.png'
+                }
                 ogType="article"
             />
 
             <SiteNavbar />
 
             <main className="mx-auto mt-28 w-full max-w-4xl flex-1 px-6 py-8">
-                {/* Back Link */}
                 <div className="mb-8">
                     <Link
                         href="/blog"
@@ -99,39 +125,50 @@ export default function BlogDetail({ post, relatedPosts = [] }: BlogDetailProps)
                     </Link>
                 </div>
 
-                {/* Article Header */}
                 <header className="mb-10 text-left">
                     <div className="mb-4 flex flex-wrap items-center gap-3">
                         <span className="rounded-full bg-[#E0FAFF] px-3.5 py-1 text-xs font-bold text-[#009FCE] border border-[#00D0F4]/40">
-                            Article #{post.id}
+                            {post.category || `Article #${post.id}`}
                         </span>
                         <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
                             <Clock className="h-3.5 w-3.5" />
                             <span>{readMinutes} min read</span>
                         </div>
-                        <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
-                            <Calendar className="h-3.5 w-3.5" />
-                            <span>CODLEXA Insights</span>
-                        </div>
+                        {post.created_at && (
+                            <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
+                                <Calendar className="h-3.5 w-3.5" />
+                                <span>
+                                    {new Date(
+                                        post.created_at,
+                                    ).toLocaleDateString('en-US', {
+                                        year: 'numeric',
+                                        month: 'short',
+                                        day: 'numeric',
+                                    })}
+                                </span>
+                            </div>
+                        )}
                     </div>
 
                     <h1 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl leading-tight">
                         {post.title}
                     </h1>
 
-                    {/* Author & Share Bar */}
                     <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-[#DCE4F0]">
                         <div className="flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAF2FF] font-bold text-sm text-[#004DEB] border border-[#004DEB]/20">
-                                CX
+                                {initials || 'CX'}
                             </div>
                             <div>
-                                <p className="text-sm font-bold text-[#0F172A]">CODLEXA Engineering</p>
-                                <p className="text-xs text-[#64748B]">Software Architecture & Design</p>
+                                <p className="text-sm font-bold text-[#0F172A]">
+                                    {authorName}
+                                </p>
+                                <p className="text-xs text-[#64748B]">
+                                    {authorRole}
+                                </p>
                             </div>
                         </div>
 
-                        {/* Interactive Share Action Buttons */}
                         <div className="flex items-center gap-2">
                             <button
                                 type="button"
@@ -167,7 +204,6 @@ export default function BlogDetail({ post, relatedPosts = [] }: BlogDetailProps)
                     </div>
                 </header>
 
-                {/* Featured Image */}
                 {post.image && (
                     <div className="mb-12 overflow-hidden rounded-3xl border border-[#DCE4F0] bg-white shadow-md">
                         <img
@@ -190,8 +226,14 @@ export default function BlogDetail({ post, relatedPosts = [] }: BlogDetailProps)
                                     return (
                                         <a
                                             href={href}
-                                            target={external ? '_blank' : undefined}
-                                            rel={external ? 'noopener noreferrer' : undefined}
+                                            target={
+                                                external ? '_blank' : undefined
+                                            }
+                                            rel={
+                                                external
+                                                    ? 'noopener noreferrer'
+                                                    : undefined
+                                            }
                                             className="font-semibold text-[#004DEB] underline decoration-[#00D0F4] underline-offset-4 hover:text-[#0038B8]"
                                         >
                                             {children}
@@ -205,7 +247,6 @@ export default function BlogDetail({ post, relatedPosts = [] }: BlogDetailProps)
                     </div>
                 </article>
 
-                {/* Related Articles */}
                 {relatedPosts.length > 0 && (
                     <section className="mb-16">
                         <h3 className="text-2xl font-bold tracking-tight text-[#0F172A] mb-6">
@@ -236,6 +277,7 @@ export default function BlogDetail({ post, relatedPosts = [] }: BlogDetailProps)
                 )}
             </main>
 
+            <FooterContent />
             <SiteFooter />
         </div>
     );

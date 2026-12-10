@@ -2,12 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Services\CmsContentService;
+use Inertia\Inertia;
 
 class AboutUsController extends Controller
 {
+    public function __construct(private CmsContentService $cms) {}
+
     public function index()
     {
-        return inertia('site/about-us');
+        return Inertia::render('site/about-us', [
+            'content' => $this->cms->get('about'),
+        ]);
     }
 }

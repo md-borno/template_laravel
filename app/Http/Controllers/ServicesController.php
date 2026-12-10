@@ -2,12 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\ServiceItem;
+use App\Services\CmsContentService;
+use Inertia\Inertia;
 
 class ServicesController extends Controller
 {
+    public function __construct(private CmsContentService $cms) {}
+
     public function index()
     {
-        return inertia('site/services');
+        return Inertia::render('site/services', [
+            'content' => $this->cms->get('services'),
+            'services' => ServiceItem::where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get(),
+        ]);
     }
 }

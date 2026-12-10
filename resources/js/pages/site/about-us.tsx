@@ -28,6 +28,9 @@ import {
 } from 'lucide-react';
 import SiteNavbar from '@/components/site-navbar';
 import SiteFooter from '@/components/site-footer';
+import FooterContent from '@/components/footer-content';
+import { DynamicCmsIcon } from '@/lib/cms-icons';
+import { resolveImageUrl } from '@/lib/image-url';
 
 function PristineLightCanvas({ warpSpeed = false }: { warpSpeed?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -336,7 +339,15 @@ function CrystallineCard({ children, className = '', glowAccent = 'indigo' }: {
   );
 }
 
-function InteractiveEngineConsole() {
+function InteractiveEngineConsole({
+  title = 'Autonomous Systems & Neural Orchestrator',
+  subtext = 'Live architectural simulator • Real-time metrics',
+  statusText = 'Cluster Status: Verified Normal',
+}: {
+  title?: string;
+  subtext?: string;
+  statusText?: string;
+}) {
   const [activeTab, setActiveTab] = useState('agents');
   const [telemetryState, setTelemetryState] = useState({
     activeAgents: 14,
@@ -426,16 +437,16 @@ function InteractiveEngineConsole() {
           </div>
           <div>
             <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              Autonomous Systems & Neural Orchestrator
+              {title}
               <span className="flex h-2 w-2 rounded-full bg-[#059669] animate-pulse" />
             </h3>
-            <p className="text-xs text-slate-500 font-mono">Live architectural simulator • Real-time metrics</p>
+            <p className="text-xs text-slate-500 font-mono">{subtext}</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/80 px-3.5 py-1.5 font-mono text-xs text-slate-700 shadow-sm">
           <Activity className="h-3.5 w-3.5 text-emerald-600 animate-pulse" />
-          <span>Cluster Status: Verified Normal</span>
+          <span>{statusText}</span>
         </div>
       </div>
 
@@ -510,88 +521,105 @@ function InteractiveEngineConsole() {
   );
 }
 
-export default function App() {
-  const [warpSpeed, setWarpSpeed] = useState(false);
-  const [replayTrigger, setReplayTrigger] = useState(0);
+export default function App({ content }: { content?: any }) {
+  const [warpSpeed] = useState(false);
+  const [replayTrigger] = useState(0);
 
-  const capabilities = [
+  const vectors = [
+    'left-top-orbit',
+    'deep-drop',
+    'right-bottom-orbit',
+    'left-slice',
+    'right-slice',
+    'hyperspace-center',
+  ];
+
+  const defaultCapabilities = [
     {
       title: 'Modern Full-Stack & Next.js Platforms',
       badge: 'Next.js 15 / React 19',
-      vector: 'left-top-orbit',
-      icon: <Globe className="h-6 w-6 text-sky-600" />,
+      icon: 'Globe',
       glow: 'cyan',
+      image: '',
       desc: 'Bespoke web applications engineered with Edge SSR, reactive visual architectures, instantaneous Core Web Vitals, and head-turning animations.',
       stack: ['Server Actions', 'Headless eCommerce', 'Speed Index 100%'],
     },
     {
       title: 'Enterprise Core: HRM & CRM Systems',
       badge: '.NET Core & Laravel 12',
-      vector: 'deep-drop',
-      icon: <Database className="h-6 w-6 text-indigo-600" />,
+      icon: 'Database',
       glow: 'indigo',
+      image: '',
       desc: 'Mission-critical software engineered to automate multi-branch human resources, payroll pipelines, automated client acquisition, and telemetry.',
       stack: ['Multi-tenant DB', 'Biometric Sync', 'Role-based RBAC'],
     },
     {
       title: 'Industrial-Strength POS & ERP Software',
       badge: 'Real-time Distributed SQL',
-      vector: 'right-bottom-orbit',
-      icon: <Boxes className="h-6 w-6 text-purple-600" />,
+      icon: 'Boxes',
       glow: 'purple',
+      image: '',
       desc: 'Full cycle enterprise automation: point-of-sale registers with offline-first capabilities, real-time warehouse inventory sync, and live ledger balancing.',
       stack: ['Hardware Peripherals', 'Offline Ledger', 'Supply Telemetry'],
     },
     {
       title: 'Autonomous AI Agents & Swarm Bots',
       badge: 'PyTorch / LangChain / RAG',
-      vector: 'left-slice',
-      icon: <Bot className="h-6 w-6 text-emerald-600" />,
+      icon: 'Bot',
       glow: 'emerald',
+      image: '',
       desc: 'Custom-built artificial intelligence: multi-agent collaborative task bots, proprietary model fine-tuning (LoRA), and zero-leakage RAG search.',
       stack: ['Private 70B Models', 'Vector Databases', 'Zero-latency Bots'],
     },
     {
       title: 'Algorithmic Search & Semantic SEO',
       badge: 'Knowledge Graphs / Core Web',
-      vector: 'right-slice',
-      icon: <Zap className="h-6 w-6 text-amber-600" />,
+      icon: 'Zap',
       glow: 'amber',
+      image: '',
       desc: 'Technical search domination engineered right into your application code. Automated structured schema, fast server hydration, and conversion pipelines.',
       stack: ['JSON-LD Graphs', 'Dynamic SSG', 'Inbound Velocity'],
     },
     {
       title: 'High-Resiliency Cloud Architecture',
       badge: 'AWS / Docker / Kubernetes',
-      vector: 'hyperspace-center',
-      icon: <ShieldCheck className="h-6 w-6 text-rose-600" />,
+      icon: 'ShieldCheck',
       glow: 'rose',
+      image: '',
       desc: 'Cloud deployments with auto-healing container topologies, SOC2-ready encryption, real-time telemetry alerting, and zero-downtime rolling deploys.',
       stack: ['Zero-Trust Mesh', 'Kubernetes Clusters', 'Continuous CI/CD'],
     },
   ];
 
-  const metrics = [
-    { label: 'Enterprise Systems Built', value: '250+', detail: 'Running global corporate operations' },
-    { label: 'Autonomous Tasks Run/Mo', value: '4.8M', detail: 'Executed across active agent swarms' },
-    { label: 'Guaranteed System Uptime', value: '99.99%', detail: 'Zero-fault distributed architecture' },
-    { label: 'Average Client ROI Multiple', value: '5.2x', detail: 'In operation throughput efficiency' },
-  ];
+  const capabilities = Array.isArray(content?.capabilities)
+    ? content.capabilities
+    : defaultCapabilities;
 
-  const technologies = [
-    { name: 'Next.js 15', role: 'Full-stack Edge UI', category: 'Frontend' },
-    { name: 'Laravel 12', role: 'Microservice API', category: 'Backend' },
-    { name: '.NET 9 (C#)', role: 'Enterprise Core', category: 'High Scale' },
-    { name: 'PyTorch / Python', role: 'Deep Learning', category: 'AI & Models' },
-    { name: 'LangChain & RAG', role: 'Agent Swarms', category: 'Automation' },
-    { name: 'PostgreSQL & Redis', role: 'Vector & Telemetry', category: 'Data Layer' },
-  ];
+  const metrics = Array.isArray(content?.metrics)
+    ? content.metrics
+    : [
+        { label: 'Enterprise Systems Built', value: '250+', detail: 'Running global corporate operations' },
+        { label: 'Autonomous Tasks Run/Mo', value: '4.8M', detail: 'Executed across active agent swarms' },
+        { label: 'Guaranteed System Uptime', value: '99.99%', detail: 'Zero-fault distributed architecture' },
+        { label: 'Average Client ROI Multiple', value: '5.2x', detail: 'In operation throughput efficiency' },
+      ];
+
+  const technologies = Array.isArray(content?.technologies)
+    ? content.technologies
+    : [
+        { name: 'Next.js 15', role: 'Full-stack Edge UI', category: 'Frontend' },
+        { name: 'Laravel 12', role: 'Microservice API', category: 'Backend' },
+        { name: '.NET 9 (C#)', role: 'Enterprise Core', category: 'High Scale' },
+        { name: 'PyTorch / Python', role: 'Deep Learning', category: 'AI & Models' },
+        { name: 'LangChain & RAG', role: 'Agent Swarms', category: 'Automation' },
+        { name: 'PostgreSQL & Redis', role: 'Vector & Telemetry', category: 'Data Layer' },
+      ];
 
   return (
     <div className="relative min-h-screen bg-white font-sans text-slate-900 selection:bg-indigo-600 selection:text-white overflow-x-hidden">
       <Seo
-        title="About CODLEXA | Our Mission, Vision & Engineering Team"
-        description="Learn about CODLEXA's mission, engineering excellence, and the dedicated software developers building scalable digital systems for modern businesses."
+        title={content?.seo_title || 'About CODLEXA | Our Mission, Vision & Engineering Team'}
+        description={content?.seo_description || "Learn about CODLEXA's mission, engineering excellence, and the dedicated software developers building scalable digital systems for modern businesses."}
       />
       {/* Pristine Light Interactive 3D Canvas */}
       <SiteNavbar/>
@@ -615,9 +643,9 @@ export default function App() {
             delay={220}
           >
             <h1 className="mt-8 text-5xl font-black tracking-tight text-slate-950 sm:text-7xl lg:text-8xl leading-none">
-              We Build The Engine <br />
+              {content?.hero_heading_line1 ?? 'We Build The Engine'} <br />
               <span className="bg-gradient-to-r from-[#004DEB] via-[#007FF5] to-[#00D0F4] bg-clip-text text-transparent">
-                That Scales Your Business
+                {content?.hero_heading_gradient ?? 'That Scales Your Business'}
               </span>
             </h1>
           </SpatialReveal>
@@ -628,7 +656,8 @@ export default function App() {
             delay={360}
           >
             <p className="mx-auto mt-8 max-w-3xl text-lg text-slate-600 sm:text-2xl font-normal leading-relaxed">
-              We eliminate disjointed vendors. One partner for high-converting <span className="font-semibold text-slate-900">Next.js platforms</span>, mission-critical <span className="font-semibold text-slate-900">HRM, CRM, POS & ERP systems</span>, and autonomous <span className="font-semibold text-[#004DEB]">AI Agents & Fine-Tuned Models</span>.
+              {content?.hero_description ??
+                'We eliminate disjointed vendors. One partner for high-converting Next.js platforms, mission-critical HRM, CRM, POS & ERP systems, and autonomous AI Agents & Fine-Tuned Models.'}
             </p>
           </SpatialReveal>
 
@@ -638,21 +667,25 @@ export default function App() {
             delay={500}
           >
             <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href="#capabilities"
-                className="group inline-flex items-center gap-2.5 rounded-2xl bg-[#004DEB] px-8 py-4 font-bold text-white shadow-xl shadow-[#004DEB]/25 transition-all duration-300 hover:bg-[#0038B8] hover:shadow-2xl hover:scale-105"
-              >
-                <span>Discover Capabilities</span>
-                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
+              {(content?.hero_primary_btn_text ?? 'Discover Capabilities') && (
+                <a
+                  href={content?.hero_primary_btn_href ?? '#capabilities'}
+                  className="group inline-flex items-center gap-2.5 rounded-2xl bg-[#004DEB] px-8 py-4 font-bold text-white shadow-xl shadow-[#004DEB]/25 transition-all duration-300 hover:bg-[#0038B8] hover:shadow-2xl hover:scale-105"
+                >
+                  <span>{content?.hero_primary_btn_text ?? 'Discover Capabilities'}</span>
+                  <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              )}
 
-              <a
-                href="#console"
-                className="inline-flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white/80 px-7 py-4 font-semibold text-slate-800 shadow-sm backdrop-blur-xl transition hover:border-[#00D0F4] hover:bg-[#EAF2FF]"
-              >
-                <Cpu className="h-4 w-4 text-[#004DEB]" />
-                <span>Simulate AI Workflows</span>
-              </a>
+              {(content?.hero_secondary_btn_text ?? 'Simulate AI Workflows') && (
+                <a
+                  href={content?.hero_secondary_btn_href ?? '#console'}
+                  className="inline-flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white/80 px-7 py-4 font-semibold text-slate-800 shadow-sm backdrop-blur-xl transition hover:border-[#00D0F4] hover:bg-[#EAF2FF]"
+                >
+                  <Cpu className="h-4 w-4 text-[#004DEB]" />
+                  <span>{content?.hero_secondary_btn_text ?? 'Simulate AI Workflows'}</span>
+                </a>
+              )}
             </div>
           </SpatialReveal>
         </section>
@@ -660,7 +693,7 @@ export default function App() {
         {/* METRICS SHOWCASE: Floating Pristine Cards */}
         <section>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {metrics.map((m, idx) => (
+            {metrics.map((m: { label: string; value: string; detail: string }, idx: number) => (
               <SpatialReveal
                 key={idx}
                 vector={idx % 2 === 0 ? 'left-top-orbit' : 'right-bottom-orbit'}
@@ -688,34 +721,46 @@ export default function App() {
           <div className="text-center space-y-3">
             <SpatialReveal vector="deep-drop" triggerKey={replayTrigger}>
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600">
-                Core Architectural Pillars
+                {content?.capabilities_kicker ?? 'Core Architectural Pillars'}
               </span>
               <h2 className="text-4xl font-black text-slate-950 sm:text-6xl tracking-tight">
-                Everything Modern Enterprise Requires
+                {content?.capabilities_heading ?? 'Everything Modern Enterprise Requires'}
               </h2>
               <p className="mx-auto max-w-2xl text-slate-600 text-base">
-                Engineering durability from user interfaces down to distributed ledgers and neural intelligence.
+                {content?.capabilities_subtitle ?? 'Engineering durability from user interfaces down to distributed ledgers and neural intelligence.'}
               </p>
             </SpatialReveal>
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map((cap, i) => (
+            {capabilities.map((cap: any, i: number) => (
               <SpatialReveal
                 key={i}
-                vector={cap.vector}
+                vector={vectors[i % vectors.length]}
                 triggerKey={replayTrigger}
                 delay={i * 120}
               >
-                <CrystallineCard glowAccent={cap.glow}>
+                <CrystallineCard glowAccent={cap.glow || 'indigo'}>
                   <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 border border-slate-200/80 shadow-sm">
-                        {cap.icon}
+                    {cap.image && (
+                      <div className="mb-5 h-40 w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100">
+                        <img
+                          src={resolveImageUrl(cap.image)}
+                          alt={cap.title}
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover"
+                        />
                       </div>
-                      <span className="rounded-full border border-slate-200 bg-slate-100/80 px-3 py-1 font-mono text-[11px] font-semibold text-slate-700">
-                        {cap.badge}
-                      </span>
+                    )}
+                    <div className="flex items-center justify-between">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 border border-slate-200/80 shadow-sm text-[#004DEB]">
+                        <DynamicCmsIcon name={cap.icon} className="h-6 w-6" />
+                      </div>
+                      {cap.badge && (
+                        <span className="rounded-full border border-slate-200 bg-slate-100/80 px-3 py-1 font-mono text-[11px] font-semibold text-slate-700">
+                          {cap.badge}
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="mt-6 text-2xl font-bold text-slate-950 tracking-tight">
@@ -726,16 +771,18 @@ export default function App() {
                     </p>
                   </div>
 
-                  <div className="mt-8 border-t border-slate-100 pt-5">
-                    <ul className="space-y-2">
-                      {cap.stack.map((item, idx) => (
-                        <li key={idx} className="flex items-center gap-2 text-xs font-mono text-slate-700">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-indigo-600" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {Array.isArray(cap.stack) && cap.stack.length > 0 && (
+                    <div className="mt-8 border-t border-slate-100 pt-5">
+                      <ul className="space-y-2">
+                        {cap.stack.map((item: string, idx: number) => (
+                          <li key={idx} className="flex items-center gap-2 text-xs font-mono text-slate-700">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-indigo-600" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </CrystallineCard>
               </SpatialReveal>
             ))}
@@ -747,19 +794,24 @@ export default function App() {
           <SpatialReveal vector="deep-drop" triggerKey={replayTrigger}>
             <div className="text-center space-y-3">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600">
-                Live Interactive Lab
+                {content?.console_kicker ?? 'Live Interactive Lab'}
               </span>
               <h2 className="text-4xl font-extrabold text-slate-950 sm:text-5xl tracking-tight">
-                Simulate Autonomous AI &amp; ERP Workflows
+                {content?.console_heading ?? 'Simulate Autonomous AI & ERP Workflows'}
               </h2>
               <p className="mx-auto max-w-2xl text-sm text-slate-600">
-                Select an operational layer below to see how our autonomous multi-agent pipelines, fine-tuned private models, and distributed ledgers synchronize in real time.
+                {content?.console_subtitle ??
+                  'Select an operational layer below to see how our autonomous multi-agent pipelines, fine-tuned private models, and distributed ledgers synchronize in real time.'}
               </p>
             </div>
           </SpatialReveal>
 
           <SpatialReveal vector="hyperspace-center" triggerKey={replayTrigger} delay={200}>
-            <InteractiveEngineConsole />
+            <InteractiveEngineConsole
+              title={content?.console_title}
+              subtext={content?.console_subtext}
+              statusText={content?.console_status}
+            />
           </SpatialReveal>
         </section>
 
@@ -768,16 +820,16 @@ export default function App() {
           <div className="text-center space-y-2">
             <SpatialReveal vector="deep-drop" triggerKey={replayTrigger}>
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600">
-                Battle-Tested Architecture
+                {content?.tech_kicker ?? 'Battle-Tested Architecture'}
               </span>
               <h2 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">
-                The Technologies Powering Your Scale
+                {content?.tech_heading ?? 'The Technologies Powering Your Scale'}
               </h2>
             </SpatialReveal>
           </div>
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {technologies.map((tech, i) => (
+            {technologies.map((tech: any, i: number) => (
               <SpatialReveal
                 key={i}
                 vector={i % 2 === 0 ? 'left-slice' : 'right-slice'}
@@ -800,39 +852,46 @@ export default function App() {
         <section id="contact" className="pb-12">
           <SpatialReveal vector="hyperspace-center" triggerKey={replayTrigger}>
             <div className="relative overflow-hidden rounded-3xl border border-[#DCE4F0] bg-gradient-to-b from-[#EAF2FF] via-white to-white p-12 text-center shadow-[0_25px_70px_-15px_rgba(0,77,235,0.12)] backdrop-blur-2xl lg:p-20">
-              {/* Soft radial shine behind content */}
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,#004DEB_0,transparent_60%)] opacity-10" />
 
-              <span className="inline-block rounded-full bg-[#FFFBEB] px-4 py-1 text-xs font-mono font-bold uppercase tracking-widest text-[#713F12] border border-[#EAB308]/30">
-                Ready For Market Leadership?
-              </span>
+              {(content?.cta_badge ?? 'Ready For Market Leadership?') && (
+                <span className="inline-block rounded-full bg-[#FFFBEB] px-4 py-1 text-xs font-mono font-bold uppercase tracking-widest text-[#713F12] border border-[#EAB308]/30">
+                  {content?.cta_badge ?? 'Ready For Market Leadership?'}
+                </span>
+              )}
 
               <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-black text-slate-950 sm:text-6xl tracking-tight leading-tight">
-                Let's Engineer Software That Actually Scales Your Bottom Line.
+                {content?.cta_heading ?? "Let's Engineer Software That Actually Scales Your Bottom Line."}
               </h2>
 
               <p className="mx-auto mt-6 max-w-xl text-slate-600 text-base sm:text-lg leading-relaxed">
-                Whether you need a custom POS and HRM suite, high-speed Next.js application, or private AI models trained on your business data—we build it right the first time.
+                {content?.cta_description ??
+                  'Whether you need a custom POS and HRM suite, high-speed Next.js application, or private AI models trained on your business data—we build it right the first time.'}
               </p>
 
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                <a
-                  href="/contact-us"
-                  className="rounded-2xl bg-[#004DEB] px-9 py-4 font-bold text-white shadow-lg shadow-[#004DEB]/30 transition-all duration-300 hover:bg-[#0038B8] hover:scale-105 hover:shadow-2xl"
-                >
-                  Start Your Project
-                </a>
-                <a
-                  href="tel:+18005550199"
-                  className="rounded-2xl border border-[#DCE4F0] bg-white/90 px-8 py-4 font-semibold text-slate-800 shadow-sm backdrop-blur-xl transition hover:border-[#00D0F4] hover:bg-[#EAF2FF]"
-                >
-                  Book Technical Discovery
-                </a>
+                {(content?.cta_primary_text ?? 'Start Your Project') && (
+                  <a
+                    href={content?.cta_primary_href ?? '/contact-us'}
+                    className="rounded-2xl bg-[#004DEB] px-9 py-4 font-bold text-white shadow-lg shadow-[#004DEB]/30 transition-all duration-300 hover:bg-[#0038B8] hover:scale-105 hover:shadow-2xl"
+                  >
+                    {content?.cta_primary_text ?? 'Start Your Project'}
+                  </a>
+                )}
+                {(content?.cta_secondary_text ?? 'Book Technical Discovery') && (
+                  <a
+                    href={content?.cta_secondary_href ?? 'tel:+18005550199'}
+                    className="rounded-2xl border border-[#DCE4F0] bg-white/90 px-8 py-4 font-semibold text-slate-800 shadow-sm backdrop-blur-xl transition hover:border-[#00D0F4] hover:bg-[#EAF2FF]"
+                  >
+                    {content?.cta_secondary_text ?? 'Book Technical Discovery'}
+                  </a>
+                )}
               </div>
             </div>
           </SpatialReveal>
         </section>
       </main>
+      <FooterContent />
       <SiteFooter/>
     </div>
   );

@@ -7,4 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class Blog extends Model
 {
     protected $guarded = [];
+
+    protected function casts(): array
+    {
+        return [
+            'is_published' => 'boolean',
+        ];
+    }
 }

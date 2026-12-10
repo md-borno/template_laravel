@@ -1,18 +1,24 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { resolveImageUrl } from '@/lib/image-url';
 
-type NavItem = { label: string; href: string; badge?: string; count?: number };
+type NavItem = {
+    label: string;
+    href: string;
+    badge?: string;
+    count?: number;
+    show_count?: boolean;
+};
 
-const products: NavItem[] = [
-    // home, about us, services, Portfolio, Blog, Contact, 
+const defaultProducts: NavItem[] = [
     { label: 'Home', href: '/' },
     { label: 'Blog', href: '/blog' },
     { label: 'Services', href: '/services', badge: 'NEW' },
     { label: 'Contact', href: '/contact-us' },
 ];
 
-const explore: NavItem[] = [
-    { label: 'Portfolio', href: '/portfolio', count: 12 },
+const defaultExplore: NavItem[] = [
+    { label: 'Portfolio', href: '/portfolio', show_count: true },
     { label: 'About Us', href: '/about-us' },
     { label: 'Career', href: '/career', badge: 'HIRING' },
 ];
@@ -20,19 +26,70 @@ const explore: NavItem[] = [
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function SiteNavbar() {
+    const { props } = usePage<{
+        siteSettings?: any;
+        portfolioCount?: number;
+    }>();
+
+    const siteSettings = props.siteSettings ?? {};
+    const nav = siteSettings.navbar ?? {};
+    const portfolioCount = props.portfolioCount ?? 0;
+
+    const logoUrl = siteSettings.logo_url
+        ? resolveImageUrl(siteSettings.logo_url)
+        : '/icon/codlexa_right.png';
+    const logoAlt = siteSettings.logo_alt || 'CODLEXA - Modern Software Engineering';
+    const menuLabel = nav.menu_label || 'Menu';
+    const ctaText = nav.cta_text || 'Contact Us';
+    const ctaHref = nav.cta_href || '/contact-us';
+
+    const col1Title = nav.col1_title ?? 'CODLEXA';
+    const products: NavItem[] = Array.isArray(nav.col1_links)
+        ? nav.col1_links
+        : defaultProducts;
+    const bottomLinks: { label: string; href: string }[] = Array.isArray(
+        nav.col1_bottom_links,
+    )
+        ? nav.col1_bottom_links
+        : [
+              { label: 'Docs', href: '/blog' },
+              { label: 'FAQ', href: '/services' },
+          ];
+
+    const col2Title = nav.col2_title ?? 'Explore';
+    const explore: NavItem[] = (
+        Array.isArray(nav.col2_links) ? nav.col2_links : defaultExplore
+    ).map((item: NavItem) => ({
+        ...item,
+        count: item.show_count ? portfolioCount : item.count,
+    }));
+
+    const socials = nav.socials ?? {
+        linkedin: '#',
+        instagram: '#',
+        twitter: '#',
+    };
+
+    const promo = nav.promo ?? {
+        kicker: 'START',
+        badge: 'FEATURED',
+        title: 'Featured Project',
+        image: '',
+        button_text: 'More info',
+        button_href: '/portfolio',
+    };
+
     const [open, setOpen] = useState(false);
     const wrapRef = useRef<HTMLDivElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     const toggleRef = useRef<HTMLButtonElement>(null);
 
-    // keep the hidden panel out of the tab order
     useEffect(() => {
         if (panelRef.current && 'inert' in panelRef.current) {
             panelRef.current.inert = !open;
         }
     }, [open]);
 
-    // close on Escape and on outside click
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
@@ -52,7 +109,6 @@ export default function SiteNavbar() {
         };
     }, []);
 
-    // start closing (reverse animation) as soon as an Inertia visit begins
     useEffect(() => router.on('start', () => setOpen(false)), []);
 
     return (
@@ -81,28 +137,26 @@ export default function SiteNavbar() {
                                 <span className="mn-bar mn-bar1 absolute inset-x-0 top-[3px] h-[1.5px] bg-current" />
                                 <span className="mn-bar mn-bar2 absolute inset-x-0 top-[9px] h-[1.5px] bg-current" />
                             </span>
-                            Menu
+                            {menuLabel}
                         </button>
 
-                        <Link
-                            href="/"
-                            className="flex items-center"
-                        >
+                        <Link href="/" className="flex items-center">
                             <img
-                                src="/icon/codlexa_right.png"
-                                alt="CODLEXA - Modern Software Engineering"
+                                src={logoUrl}
+                                alt={logoAlt}
                                 width={172}
                                 height={32}
+                                referrerPolicy="no-referrer"
                                 className="h-8 w-auto object-contain"
                             />
                         </Link>
 
                         <div className="flex items-center gap-1 justify-self-end">
                             <Link
-                                href="/contact-us"
+                                href={ctaHref}
                                 className="flex h-11 items-center rounded-lg bg-[#004DEB] px-5 text-[18px] font-semibold text-white shadow-sm transition hover:bg-[#0038B8]"
                             >
-                                Contact Us
+                                {ctaText}
                             </Link>
                         </div>
                     </div>
@@ -115,46 +169,58 @@ export default function SiteNavbar() {
                                     {/* column 1 */}
                                     <div className="flex flex-col justify-between rounded-2xl border border-[#DCE4F0] bg-[#F8FAFC] p-6 sm:p-8">
                                         <div>
-                                            <p
-                                                className="mn-kicker mn-reveal mb-5 uppercase text-[#64748B]"
-                                                style={stagger(0)}
-                                            >
-                                                CODLEXA
-                                            </p>
+                                            {col1Title && (
+                                                <p
+                                                    className="mn-kicker mn-reveal mb-5 uppercase text-[#64748B]"
+                                                    style={stagger(0)}
+                                                >
+                                                    {col1Title}
+                                                </p>
+                                            )}
                                             {products.map((item, i) => (
                                                 <MenuLink
-                                                    key={item.href}
+                                                    key={`${item.href}-${i}`}
                                                     item={item}
                                                     i={i + 1}
                                                 />
                                             ))}
                                         </div>
-                                        <div
-                                            className="mn-reveal mt-10 flex gap-8 text-[20px]"
-                                            style={stagger(5)}
-                                        >
-                                            <Link href="/docs" className="hover:text-[#004DEB] transition">Docs</Link>
-                                            <Link
-                                                href="/faq"
-                                                className="text-[#64748B] hover:text-[#004DEB] transition"
+                                        {bottomLinks.length > 0 && (
+                                            <div
+                                                className="mn-reveal mt-10 flex flex-wrap gap-8 text-[20px]"
+                                                style={stagger(5)}
                                             >
-                                                FAQ
-                                            </Link>
-                                        </div>
+                                                {bottomLinks.map((bl, idx) => (
+                                                    <Link
+                                                        key={`${bl.label}-${idx}`}
+                                                        href={bl.href || '#'}
+                                                        className={
+                                                            idx === 0
+                                                                ? 'hover:text-[#004DEB] transition'
+                                                                : 'text-[#64748B] hover:text-[#004DEB] transition'
+                                                        }
+                                                    >
+                                                        {bl.label}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        )}
                                     </div>
 
                                     {/* column 2 */}
                                     <div className="flex flex-col justify-between rounded-2xl border border-[#DCE4F0] bg-[#FFFFFF] p-6 sm:p-8">
                                         <div>
-                                            <p
-                                                className="mn-kicker mn-reveal mb-5 uppercase text-[#64748B]"
-                                                style={stagger(1)}
-                                            >
-                                                Explore
-                                            </p>
+                                            {col2Title && (
+                                                <p
+                                                    className="mn-kicker mn-reveal mb-5 uppercase text-[#64748B]"
+                                                    style={stagger(1)}
+                                                >
+                                                    {col2Title}
+                                                </p>
+                                            )}
                                             {explore.map((item, i) => (
                                                 <MenuLink
-                                                    key={item.href}
+                                                    key={`${item.href}-${i}`}
                                                     item={item}
                                                     i={i + 2}
                                                 />
@@ -164,60 +230,72 @@ export default function SiteNavbar() {
                                             className="mn-reveal mt-10 flex gap-2"
                                             style={stagger(6)}
                                         >
-                                            <a
-                                                href="#"
-                                                aria-label="LinkedIn"
-                                                className="grid h-[50px] w-[50px] place-items-center rounded-full bg-[#EAF2FF] text-lg font-bold text-[#004DEB] transition hover:bg-[#00D0F4] hover:text-[#0F172A]"
-                                            >
-                                                in
-                                            </a>
-                                            <a
-                                                href="#"
-                                                aria-label="Instagram"
-                                                className="grid h-[50px] w-[50px] place-items-center rounded-full bg-[#EAF2FF] text-[#004DEB] transition hover:bg-[#00D0F4] hover:text-[#0F172A]"
-                                            >
-                                                <svg
-                                                    width="22"
-                                                    height="22"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    strokeWidth="2"
+                                            {socials.linkedin && (
+                                                <a
+                                                    href={socials.linkedin}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    aria-label="LinkedIn"
+                                                    className="grid h-[50px] w-[50px] place-items-center rounded-full bg-[#EAF2FF] text-lg font-bold text-[#004DEB] transition hover:bg-[#00D0F4] hover:text-[#0F172A]"
                                                 >
-                                                    <rect
-                                                        x="3"
-                                                        y="3"
+                                                    in
+                                                </a>
+                                            )}
+                                            {socials.instagram && (
+                                                <a
+                                                    href={socials.instagram}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    aria-label="Instagram"
+                                                    className="grid h-[50px] w-[50px] place-items-center rounded-full bg-[#EAF2FF] text-[#004DEB] transition hover:bg-[#00D0F4] hover:text-[#0F172A]"
+                                                >
+                                                    <svg
+                                                        width="22"
+                                                        height="22"
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        strokeWidth="2"
+                                                    >
+                                                        <rect
+                                                            x="3"
+                                                            y="3"
+                                                            width="18"
+                                                            height="18"
+                                                            rx="5"
+                                                        />
+                                                        <circle
+                                                            cx="12"
+                                                            cy="12"
+                                                            r="4"
+                                                        />
+                                                        <circle
+                                                            cx="17.5"
+                                                            cy="6.5"
+                                                            r="1"
+                                                            fill="currentColor"
+                                                        />
+                                                    </svg>
+                                                </a>
+                                            )}
+                                            {socials.twitter && (
+                                                <a
+                                                    href={socials.twitter}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    aria-label="X"
+                                                    className="grid h-[50px] w-[50px] place-items-center rounded-full bg-[#EAF2FF] text-[#004DEB] transition hover:bg-[#00D0F4] hover:text-[#0F172A]"
+                                                >
+                                                    <svg
                                                         width="18"
                                                         height="18"
-                                                        rx="5"
-                                                    />
-                                                    <circle
-                                                        cx="12"
-                                                        cy="12"
-                                                        r="4"
-                                                    />
-                                                    <circle
-                                                        cx="17.5"
-                                                        cy="6.5"
-                                                        r="1"
+                                                        viewBox="0 0 24 24"
                                                         fill="currentColor"
-                                                    />
-                                                </svg>
-                                            </a>
-                                            <a
-                                                href="#"
-                                                aria-label="X"
-                                                className="grid h-[50px] w-[50px] place-items-center rounded-full bg-[#EAF2FF] text-[#004DEB] transition hover:bg-[#00D0F4] hover:text-[#0F172A]"
-                                            >
-                                                <svg
-                                                    width="18"
-                                                    height="18"
-                                                    viewBox="0 0 24 24"
-                                                    fill="currentColor"
-                                                >
-                                                    <path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z" />
-                                                </svg>
-                                            </a>
+                                                    >
+                                                        <path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z" />
+                                                    </svg>
+                                                </a>
+                                            )}
                                         </div>
                                     </div>
 
@@ -227,29 +305,40 @@ export default function SiteNavbar() {
                                             className="mn-kicker mn-reveal text-[#64748B]"
                                             style={stagger(2)}
                                         >
-                                            START{' '}
-                                            <span className="mn-badge text-[13px]">
-                                                FEATURED
-                                            </span>
+                                            {promo.kicker}{' '}
+                                            {promo.badge && (
+                                                <span className="mn-badge text-[13px]">
+                                                    {promo.badge}
+                                                </span>
+                                            )}
                                         </p>
                                         <h2
                                             className="mn-reveal text-[clamp(28px,3vw,38px)] leading-[1] font-bold tracking-tight text-[#0F172A]"
                                             style={stagger(3)}
                                         >
-                                            Featured Project
+                                            {promo.title}
                                         </h2>
                                         <div
-                                            className="mn-reveal relative h-32 w-48 rounded-2xl bg-white p-2 shadow-inner border border-[#DCE4F0]"
+                                            className="mn-reveal relative h-32 w-48 overflow-hidden rounded-2xl bg-white p-2 shadow-inner border border-[#DCE4F0]"
                                             style={stagger(4)}
                                         >
-                                            <div className="h-full w-full rounded-xl bg-gradient-to-br from-[#004DEB] via-[#007FF5] to-[#00D0F4]" />
+                                            {promo.image ? (
+                                                <img
+                                                    src={resolveImageUrl(promo.image)}
+                                                    alt={promo.title || 'Featured'}
+                                                    referrerPolicy="no-referrer"
+                                                    className="h-full w-full rounded-xl object-cover"
+                                                />
+                                            ) : (
+                                                <div className="h-full w-full rounded-xl bg-gradient-to-br from-[#004DEB] via-[#007FF5] to-[#00D0F4]" />
+                                            )}
                                         </div>
                                         <Link
-                                            href="/projects"
+                                            href={promo.button_href || '/portfolio'}
                                             className="mn-reveal rounded-xl bg-[#004DEB] px-6 py-3 text-[17px] font-semibold text-white shadow-sm transition hover:bg-[#0038B8]"
                                             style={stagger(5)}
                                         >
-                                            More info
+                                            {promo.button_text || 'More info'}
                                         </Link>
                                     </div>
                                 </div>

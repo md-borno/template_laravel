@@ -15,6 +15,15 @@ class ContactUs extends Model
         'full_name',
         'email',
         'phone',
+        'subject',
         'details',
+        'is_read',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_read' => 'boolean',
+        ];
+    }
 }

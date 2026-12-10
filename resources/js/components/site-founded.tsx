@@ -3,10 +3,12 @@ import React, { useEffect, useRef, useState } from 'react';
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
 function prefersReducedMotion(): boolean {
-    return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    return (
+        typeof window !== 'undefined' &&
+        !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    );
 }
 
-/** Flips to true once the element scrolls into view. */
 function useInView<T extends HTMLElement>(threshold = 0.25) {
     const ref = useRef<T>(null);
     const [inView, setInView] = useState(false);
@@ -15,7 +17,10 @@ function useInView<T extends HTMLElement>(threshold = 0.25) {
         const el = ref.current;
         if (!el) return;
 
-        if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+        if (
+            prefersReducedMotion() ||
+            typeof IntersectionObserver === 'undefined'
+        ) {
             setInView(true);
             return;
         }
@@ -36,8 +41,13 @@ function useInView<T extends HTMLElement>(threshold = 0.25) {
     return { ref, inView };
 }
 
-/** Eased count-up that starts when `active` becomes true. */
-function useCountUp(from: number, to: number, active: boolean, duration = 1800, delay = 0) {
+function useCountUp(
+    from: number,
+    to: number,
+    active: boolean,
+    duration = 1800,
+    delay = 0,
+) {
     const [value, setValue] = useState(from);
 
     useEffect(() => {
@@ -70,23 +80,38 @@ function useCountUp(from: number, to: number, active: boolean, duration = 1800, 
     return value;
 }
 
-type Stat = {
+export type FoundedStat = {
     from: number;
     to: number;
     suffix?: string;
     label: string;
 };
 
-const stats: Stat[] = [
+export interface SiteFoundedData {
+    heading_line1?: string;
+    heading_gradient?: string;
+    description?: string;
+    stats?: FoundedStat[];
+}
+
+const DEFAULT_STATS: FoundedStat[] = [
     { from: 2000, to: 2025, label: 'Year Founded' },
     { from: 0, to: 50, suffix: '+', label: 'Global Partners' },
     { from: 0, to: 100, suffix: '%', label: 'Bootstrapped' },
     { from: 0, to: 24, suffix: '/7', label: 'Innovation Cycle' },
 ];
 
-function StatItem({ stat, index, active }: { stat: Stat; index: number; active: boolean }) {
+function StatItem({
+    stat,
+    index,
+    active,
+}: {
+    stat: FoundedStat;
+    index: number;
+    active: boolean;
+}) {
     const delay = 700 + index * 150;
-    const value = useCountUp(stat.from, stat.to, active, 1800, delay);
+    const value = useCountUp(Number(stat.from) || 0, Number(stat.to) || 0, active, 1800, delay);
 
     return (
         <div
@@ -110,17 +135,25 @@ function StatItem({ stat, index, active }: { stat: Stat; index: number; active: 
                     transition: `transform 0.8s ${EASE} ${delay + 500}ms`,
                 }}
             />
-            <p className="text-sm font-medium uppercase tracking-wider text-slate-500 md:text-base">{stat.label}</p>
+            <p className="text-sm font-medium uppercase tracking-wider text-slate-500 md:text-base">
+                {stat.label}
+            </p>
         </div>
     );
 }
 
-const SiteFounded = () => {
+const SiteFounded = ({ data }: { data?: SiteFoundedData }) => {
     const { ref, inView } = useInView<HTMLElement>(0.25);
+
+    const headingLine1 = data?.heading_line1 ?? 'Born in 2025.';
+    const headingGradient = data?.heading_gradient ?? 'Built for the Future.';
+    const description =
+        data?.description ??
+        'Founded at the intersection of AI and enterprise technology, we started with a simple mission: to eliminate tech waste and accelerate digital transformation for forward-thinking brands. Since our inception in 2025, we have grown from a lean startup team into a global powerhouse of innovators.';
+    const stats = data?.stats ?? DEFAULT_STATS;
 
     return (
         <section ref={ref} className="relative overflow-hidden font-sans">
-            {/* Ambient glow that blooms in behind the heading */}
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-1/2 top-24 h-[420px] w-[720px] max-w-[90vw] -translate-x-1/2 rounded-full bg-blue-500/15 blur-3xl"
@@ -133,17 +166,18 @@ const SiteFounded = () => {
 
             <div className="relative mx-auto max-w-5xl px-4 py-16 text-center md:px-8 md:py-24">
                 <div className="flex flex-col items-center">
-                    {/* Heading: each line rises out of its own mask */}
                     <h2 className="mb-6 text-4xl font-bold leading-tight text-slate-900 md:text-5xl lg:text-6xl">
                         <span className="block overflow-hidden pb-2">
                             <span
                                 className="block"
                                 style={{
-                                    transform: inView ? 'translateY(0)' : 'translateY(110%)',
+                                    transform: inView
+                                        ? 'translateY(0)'
+                                        : 'translateY(110%)',
                                     transition: `transform 1.1s ${EASE} 0s`,
                                 }}
                             >
-                                Born in 2025.
+                                {headingLine1}
                             </span>
                         </span>
                         <span className="block overflow-hidden pb-2">
@@ -151,33 +185,34 @@ const SiteFounded = () => {
                                 className="block bg-gradient-to-r from-blue-600 via-cyan-400 to-blue-600 bg-clip-text text-transparent"
                                 style={{
                                     backgroundSize: '220% 100%',
-                                    backgroundPosition: inView ? '0% 50%' : '100% 50%',
-                                    transform: inView ? 'translateY(0)' : 'translateY(110%)',
+                                    backgroundPosition: inView
+                                        ? '0% 50%'
+                                        : '100% 50%',
+                                    transform: inView
+                                        ? 'translateY(0)'
+                                        : 'translateY(110%)',
                                     transition: `transform 1.1s ${EASE} 0.15s, background-position 2.4s ${EASE} 0.4s`,
                                 }}
                             >
-                                Built for the Future.
+                                {headingGradient}
                             </span>
                         </span>
                     </h2>
 
-                    {/* Description: comes into focus */}
                     <p
                         className="mb-14 max-w-3xl text-lg leading-relaxed text-slate-600 md:text-xl"
                         style={{
                             opacity: inView ? 1 : 0,
                             filter: inView ? 'blur(0)' : 'blur(10px)',
-                            transform: inView ? 'translateY(0)' : 'translateY(20px)',
+                            transform: inView
+                                ? 'translateY(0)'
+                                : 'translateY(20px)',
                             transition: `opacity 1.2s ${EASE} 0.45s, filter 1.2s ${EASE} 0.45s, transform 1.2s ${EASE} 0.45s`,
                         }}
                     >
-                        Founded at the intersection of AI and enterprise technology, we started with a simple mission:
-                        to eliminate tech waste and accelerate digital transformation for forward-thinking brands. Since
-                        our inception in 2025, we have grown from a lean startup team into a global powerhouse of
-                        innovators.
+                        {description}
                     </p>
 
-                    {/* Divider draws itself from the center */}
                     <div
                         aria-hidden="true"
                         className="mb-12 h-px w-full origin-center bg-gradient-to-r from-transparent via-blue-600/60 to-transparent"
@@ -187,10 +222,14 @@ const SiteFounded = () => {
                         }}
                     />
 
-                    {/* Stats */}
                     <div className="grid w-full grid-cols-2 gap-8 md:grid-cols-4 md:gap-12">
                         {stats.map((stat, i) => (
-                            <StatItem key={stat.label} stat={stat} index={i} active={inView} />
+                            <StatItem
+                                key={`${stat.label}-${i}`}
+                                stat={stat}
+                                index={i}
+                                active={inView}
+                            />
                         ))}
                     </div>
                 </div>

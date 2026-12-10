@@ -1,16 +1,25 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
 
-/** Height of the curve (px) when the footer first appears. Change this to make the dome taller or flatter. */
 const MAX_CURVE = 160;
-
-/** The name shown in the footer. */
-const NAME = 'CODLEXA';
-
-/** Width the name should fill, in SVG units (the SVG box is 1000 wide = full footer width). */
 const FILL = 1012;
 
 export default function SiteFooter() {
+    const { props } = usePage<{ siteSettings?: any }>();
+    const footer = props.siteSettings?.footer ?? {};
+
+    const brandName =
+        footer.brand_name || props.siteSettings?.site_name || 'CODLEXA';
+    const copyrightText = footer.copyright_text ?? 'All rights reserved.';
+    const bottomLinks: { label: string; href: string }[] = Array.isArray(
+        footer.bottom_links,
+    )
+        ? footer.bottom_links
+        : [
+              { label: 'Privacy', href: '/privacy' },
+              { label: 'Terms', href: '/terms' },
+          ];
+
     const footerRef = useRef<HTMLElement>(null);
     const svgRef = useRef<SVGSVGElement>(null);
     const arcRef = useRef<SVGPathElement>(null);
@@ -28,14 +37,13 @@ export default function SiteFooter() {
         ).matches;
         let frame = 0;
 
-        // size the name so it spans the whole width, edge to edge
         const fit = () => {
             text.setAttribute('font-size', '100');
             const len = text.getComputedTextLength();
             if (!len) return;
             const fs = (100 * FILL) / len;
             text.setAttribute('font-size', String(fs));
-            baseline.current = fs * 0.74; // roughly the cap height
+            baseline.current = fs * 0.74;
             svg.setAttribute(
                 'viewBox',
                 `0 0 1000 ${baseline.current + fs * 0.04}`,
@@ -49,16 +57,14 @@ export default function SiteFooter() {
                 document.documentElement.scrollHeight - vh - window.scrollY;
             const span = Math.min(el.offsetHeight, vh);
 
-            // 0 = footer just starting to appear, 1 = scrolled to the very bottom
             const p = reduced
                 ? 1
                 : 1 - Math.min(Math.max(remaining / span, 0), 1);
-            const eased = p * p * (3 - 2 * p); // smoothstep: flattens slowly near the bottom
+            const eased = p * p * (3 - 2 * p);
             const curve = MAX_CURVE * (1 - eased);
 
             el.style.borderRadius = `50% 50% 0 0 / ${curve}px ${curve}px 0 0`;
 
-            // bend the name with the same curve (px -> SVG units)
             const arc = arcRef.current;
             if (arc) {
                 const width = svg.getBoundingClientRect().width || 1000;
@@ -88,7 +94,7 @@ export default function SiteFooter() {
             window.removeEventListener('resize', onScroll);
             if (frame) cancelAnimationFrame(frame);
         };
-    }, []);
+    }, [brandName]);
 
     return (
         <footer
@@ -98,7 +104,6 @@ export default function SiteFooter() {
                 borderRadius: `50% 50% 0 0 / ${MAX_CURVE}px ${MAX_CURVE}px 0 0`,
             }}
         >
-            {/* the name: full width, bends with the footer curve, straight at the bottom */}
             <svg
                 ref={svgRef}
                 aria-hidden="true"
@@ -126,25 +131,26 @@ export default function SiteFooter() {
                         startOffset="50%"
                         textAnchor="middle"
                     >
-                        {NAME}
+                        {brandName}
                     </textPath>
                 </text>
             </svg>
 
-            {/* bottom row */}
             <div className="mx-auto max-w-[1400px] px-6 pb-6 sm:px-10">
                 <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#334155] pt-5 text-sm text-[#CBD5E1] sm:flex-row">
                     <p>
-                        © {new Date().getFullYear()} {NAME}. All rights
-                        reserved.
+                        © {new Date().getFullYear()} {brandName}. {copyrightText}
                     </p>
-                    <div className="flex gap-6">
-                        <Link href="/privacy" className="transition hover:text-[#00D0F4]">
-                            Privacy
-                        </Link>
-                        <Link href="/terms" className="transition hover:text-[#00D0F4]">
-                            Terms
-                        </Link>
+                    <div className="flex flex-wrap gap-6">
+                        {bottomLinks.map((bl, idx) => (
+                            <Link
+                                key={`${bl.label}-${idx}`}
+                                href={bl.href || '#'}
+                                className="transition hover:text-[#00D0F4]"
+                            >
+                                {bl.label}
+                            </Link>
+                        ))}
                     </div>
                 </div>
             </div>

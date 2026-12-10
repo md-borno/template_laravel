@@ -1,69 +1,107 @@
+import { Link } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
+import { resolveImageUrl } from '@/lib/image-url';
 
-type Card = { 
-    title: string; 
-    description: string; 
-    linkText: string;
+export type IndustryCard = {
+    title: string;
+    description: string;
+    link_text?: string;
+    linkText?: string;
+    link_url?: string;
     image: string;
 };
 
-const cards: Card[] = [
-    { 
-        title: 'EdTech', 
-        description: 'LMS solutions built with Moodle: live classes, assessments, compliance & reporting to empower learners.', 
-        linkText: 'Learn More',
-        image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=600'
+export interface SiteIndustriesData {
+    heading_line1?: string;
+    heading_highlight?: string;
+    cards?: IndustryCard[];
+}
+
+const DEFAULT_CARDS: IndustryCard[] = [
+    {
+        title: 'EdTech',
+        description:
+            'LMS solutions built with Moodle: live classes, assessments, compliance & reporting to empower learners.',
+        link_text: 'Learn More',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=600',
     },
-    { 
-        title: 'Fintech', 
-        description: 'Secure, scalable fintech & blockchain platforms built to transform payments, lending, and risk management.', 
-        linkText: 'Learn More',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600'
+    {
+        title: 'Fintech',
+        description:
+            'Secure, scalable fintech & blockchain platforms built to transform payments, lending, and risk management.',
+        link_text: 'Learn More',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600',
     },
-    { 
-        title: 'E-Commerce', 
-        description: 'Transform your store with certified nopCommerce themes, plugins & custom apps for speed, UX & conversion.', 
-        linkText: 'Learn More',
-        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=600'
+    {
+        title: 'E-Commerce',
+        description:
+            'Transform your store with certified nopCommerce themes, plugins & custom apps for speed, UX & conversion.',
+        link_text: 'Learn More',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=600',
     },
-    { 
-        title: 'Pharma', 
-        description: 'Regulation-first pharma & healthcare software: compliant platforms supporting HCPs, education & analytics.', 
-        linkText: 'Learn More',
-        image: 'https://images.unsplash.com/photo-1532187863486-abf9db6147d5?auto=format&fit=crop&q=80&w=600'
+    {
+        title: 'Pharma',
+        description:
+            'Regulation-first pharma & healthcare software: compliant platforms supporting HCPs, education & analytics.',
+        link_text: 'Learn More',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1532187863486-abf9db6147d5?auto=format&fit=crop&q=80&w=600',
     },
-    { 
-        title: 'Telecom', 
-        description: 'Enterprise-grade telecom applications that scale securely to serve millions with reliability & speed.', 
-        linkText: 'Learn More',
-        image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=600'
+    {
+        title: 'Telecom',
+        description:
+            'Enterprise-grade telecom applications that scale securely to serve millions with reliability & speed.',
+        link_text: 'Learn More',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=600',
     },
-    { 
-        title: 'Retail', 
-        description: 'Smart retail systems streamlining inventory, customer journeys & omnichannel sales for business growth.', 
-        linkText: 'Learn More',
-        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=600'
+    {
+        title: 'Retail',
+        description:
+            'Smart retail systems streamlining inventory, customer journeys & omnichannel sales for business growth.',
+        link_text: 'Learn More',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=600',
     },
-    { 
-        title: 'Software/ITES', 
-        description: 'Cutting-edge custom software & IT-enabled solutions solving complex problems with innovation & agility.', 
-        linkText: 'Learn More',
-        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600'
+    {
+        title: 'Software/ITES',
+        description:
+            'Cutting-edge custom software & IT-enabled solutions solving complex problems with innovation & agility.',
+        link_text: 'Learn More',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600',
     },
-    { 
-        title: 'Startups', 
-        description: 'Lean, fast-moving digital builds for startups: MVPs, product-market fit & scalable tech from day one.', 
-        linkText: 'Learn More',
-        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32d7?auto=format&fit=crop&q=80&w=600'
+    {
+        title: 'Startups',
+        description:
+            'Lean, fast-moving digital builds for startups: MVPs, product-market fit & scalable tech from day one.',
+        link_text: 'Learn More',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32d7?auto=format&fit=crop&q=80&w=600',
     },
 ];
 
-const SETS = 6; 
-const SPEED = 40; 
-const RESUME_AFTER = 1500; 
-const START_CARD = 2; 
+const SETS = 6;
+const SPEED = 40;
+const RESUME_AFTER = 1500;
 
-export default function SiteCard() {
+export default function SiteCard({ data }: { data?: SiteIndustriesData }) {
+    const headingLine1 = data?.heading_line1 ?? 'Industries We Power';
+    const headingHighlight = data?.heading_highlight ?? 'with Innovation';
+    const rawCards =
+        Array.isArray(data?.cards) && data!.cards.length > 0
+            ? data!.cards
+            : DEFAULT_CARDS;
+
+    // Ensure at least 3 items in a set so infinite loop pitch calculation works smoothly
+    const cards =
+        rawCards.length >= 3
+            ? rawCards
+            : [...rawCards, ...rawCards, ...rawCards];
+
     const trackRef = useRef<HTMLDivElement>(null);
     const nodes = useRef<(HTMLElement | null)[]>([]);
     const hover = useRef(false);
@@ -72,8 +110,9 @@ export default function SiteCard() {
 
     useEffect(() => {
         const el = trackRef.current;
-        if (!el) return;
+        if (!el || cards.length === 0) return;
         const n = cards.length;
+        const startCard = Math.min(2, n - 1);
         const reduce = window.matchMedia(
             '(prefers-reduced-motion: reduce)',
         ).matches;
@@ -87,22 +126,24 @@ export default function SiteCard() {
         let raf = 0;
 
         const measure = () => {
-            const list = nodes.current.filter(Boolean) as HTMLElement[];
+            const list = nodes.current.slice(0, n * SETS).filter(Boolean) as HTMLElement[];
+            if (list.length <= n) return;
             lefts = list.map((c) => c.offsetLeft);
             cardW = list[0].offsetWidth;
-            pitch = lefts[1] - lefts[0];
-            loop = lefts[n] - lefts[0];
+            pitch = Math.max(1, lefts[1] - lefts[0]);
+            loop = Math.max(1, lefts[n] - lefts[0]);
         };
 
         const style = () => {
+            if (!lefts.length) return;
             const vc = el.scrollLeft + el.clientWidth / 2;
             nodes.current.forEach((node, i) => {
-                if (!node) return;
+                if (!node || lefts[i] === undefined) return;
                 const d = Math.abs(lefts[i] + cardW / 2 - vc) / pitch;
                 const s =
                     1 -
                     0.2 * Math.min(d, 1) -
-                    0.18 * Math.min(Math.max(d - 1, 0), 1); 
+                    0.18 * Math.min(Math.max(d - 1, 0), 1);
                 node.style.transform = `scale(${s.toFixed(3)})`;
                 node.style.zIndex = String(100 - Math.round(d * 10));
             });
@@ -133,14 +174,16 @@ export default function SiteCard() {
         };
 
         measure();
-        pos = wrap(lefts[n * 3 + START_CARD] + cardW / 2 - el.clientWidth / 2);
-        el.scrollLeft = pos;
+        if (lefts[n * 3 + startCard] !== undefined) {
+            pos = wrap(lefts[n * 3 + startCard] + cardW / 2 - el.clientWidth / 2);
+            el.scrollLeft = pos;
+        }
         style();
 
         el.addEventListener('scroll', style, { passive: true });
 
         const ro = new ResizeObserver(() => {
-            const frac = (el.scrollLeft / loop) % 1; 
+            const frac = (el.scrollLeft / loop) % 1;
             measure();
             pos = wrap(loop * 3 + frac * loop);
             el.scrollLeft = pos;
@@ -153,12 +196,12 @@ export default function SiteCard() {
             el.removeEventListener('scroll', style);
             ro.disconnect();
         };
-    }, []);
+    }, [cards.length]);
 
     const hold = () => (holdUntil.current = performance.now() + RESUME_AFTER);
 
     const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-        if (e.pointerType !== 'mouse') return; 
+        if (e.pointerType !== 'mouse') return;
         const el = trackRef.current!;
         drag.current = { on: true, x: e.clientX, left: el.scrollLeft };
         el.setPointerCapture(e.pointerId);
@@ -176,15 +219,16 @@ export default function SiteCard() {
         hold();
     };
 
+    nodes.current = [];
     let k = 0;
     return (
-        <section className="pc-section" aria-label="Industries We Power">
+        <section className="pc-section" aria-label={headingLine1}>
             <style>{css}</style>
-            
+
             <div className="pc-header">
                 <h2>
-                    Industries We Power <br/>
-                    <span>with Innovation</span>
+                    {headingLine1} <br />
+                    <span>{headingHighlight}</span>
                 </h2>
             </div>
 
@@ -206,6 +250,7 @@ export default function SiteCard() {
                 {Array.from({ length: SETS }).flatMap((_, set) =>
                     cards.map((c, i) => {
                         const idx = k++;
+                        const linkLabel = c.link_text ?? c.linkText;
                         return (
                             <article
                                 key={`${set}-${i}`}
@@ -216,12 +261,27 @@ export default function SiteCard() {
                                 aria-hidden={set !== 0}
                             >
                                 <div className="pc-img">
-                                    <img src={c.image} alt={`${c.title} industry solutions`} loading="lazy" decoding="async" />
+                                    {c.image && (
+                                        <img
+                                            src={resolveImageUrl(c.image)}
+                                            alt={`${c.title} industry solutions`}
+                                            referrerPolicy="no-referrer"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    )}
                                 </div>
                                 <div className="pc-info">
                                     <h3 className="pc-name">{c.title}</h3>
                                     <p className="pc-desc">{c.description}</p>
-                                    
+                                    {linkLabel && c.link_url && (
+                                        <Link
+                                            href={c.link_url}
+                                            className="pc-link"
+                                        >
+                                            {linkLabel} <span>→</span>
+                                        </Link>
+                                    )}
                                 </div>
                             </article>
                         );

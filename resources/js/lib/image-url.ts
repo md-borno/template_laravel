@@ -1,4 +1,6 @@
-export function resolveImageUrl(image: string): string {
+export function resolveImageUrl(image: string | null | undefined): string {
+    if (!image) return '';
+
     const match =
         image.match(/drive\.google\.com\/file\/d\/([\w-]+)/) ||
         image.match(/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([\w-]+)/);
@@ -6,8 +8,8 @@ export function resolveImageUrl(image: string): string {
     if (match) {
         return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1600`;
     }
-    if (/^https?:\/\//.test(image)) {
+    if (/^(https?:\/\/|blob:|data:)/.test(image)) {
         return image;
     }
-    return `/${image}`; // old locally uploaded images still work
+    return image.startsWith('/') ? image : `/${image}`;
 }

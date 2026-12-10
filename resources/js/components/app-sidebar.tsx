@@ -1,10 +1,18 @@
 import { Link } from '@inertiajs/react';
 import {
-    BookOpen,
-    FolderGit2,
+    Briefcase,
+    ExternalLink,
+    FolderKanban,
+    Globe,
     Home,
+    Info,
     LayoutGrid,
+    Mail,
+    MessageSquare,
     Newspaper,
+    PhoneCall,
+    UserPlus,
+    Wrench,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -29,37 +37,62 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGrid,
     },
     {
+        title: 'Branding, Nav & Footer',
+        href: '/dashboard/site-settings',
+        icon: Globe,
+    },
+    {
         title: 'Home Page',
         href: '/dashboard/home-page',
         icon: Home,
     },
     {
-        title: 'Blog',
+        title: 'Services',
+        href: '/dashboard/services',
+        icon: Wrench,
+    },
+    {
+        title: 'Portfolio & Projects',
+        href: '/dashboard/portfolio',
+        icon: FolderKanban,
+    },
+    {
+        title: 'About Us',
+        href: '/dashboard/about-us',
+        icon: Info,
+    },
+    {
+        title: 'Careers & Jobs',
+        href: '/dashboard/careers',
+        icon: Briefcase,
+    },
+    {
+        title: 'Blog Posts',
         href: '/dashboard/blog',
         icon: Newspaper,
     },
     {
-        title: 'Add Users',
-        href: '/register',
-        icon: BookOpen,
+        title: 'Contact Page',
+        href: '/dashboard/contact',
+        icon: PhoneCall,
     },
     {
-        title: 'User Message',
+        title: 'User Messages',
         href: '/user-messages',
-        icon: BookOpen,
+        icon: MessageSquare,
+    },
+    {
+        title: 'Admin Users',
+        href: '/register',
+        icon: UserPlus,
     },
 ];
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
+        title: 'View Live Website',
+        href: '/',
+        icon: ExternalLink,
     },
 ];
 

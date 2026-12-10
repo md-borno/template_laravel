@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Project;
+use App\Services\CmsContentService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,9 +37,14 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $cms = app(CmsContentService::class);
+        $globalSettings = $cms->get('global');
+
         return [
             ...parent::share($request),
-            'name' => config('app.name'),
+            'name' => $globalSettings['site_name'] ?? config('app.name'),
+            'siteSettings' => $globalSettings,
+            'portfolioCount' => fn () => Project::where('is_active', true)->count(),
             'auth' => [
                 'user' => $request->user(),
             ],
