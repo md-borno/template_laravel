@@ -40,8 +40,6 @@ export default function SiteNavbar() {
         : '/icon/codlexa_right.png';
     const logoAlt = siteSettings.logo_alt || 'CODLEXA - Modern Software Engineering';
     const menuLabel = nav.menu_label || 'Menu';
-    const ctaText = nav.cta_text || 'Contact Us';
-    const ctaHref = nav.cta_href || '/contact-us';
 
     const col1Title = nav.col1_title ?? 'CODLEXA';
     const products: NavItem[] = Array.isArray(nav.col1_links)
@@ -121,14 +119,14 @@ export default function SiteNavbar() {
                     className="overflow-hidden rounded-[14px] border border-[#DCE4F0] bg-white text-[#0F172A] shadow-[0_8px_30px_rgba(15,23,42,0.06)]"
                 >
                     {/* top bar */}
-                    <div className="grid h-[60px] grid-cols-[1fr_auto_1fr] items-center pr-2 pl-4">
+                    <div className="flex h-[60px] items-center justify-between px-4">
                         <button
                             ref={toggleRef}
                             type="button"
                             onClick={() => setOpen((o) => !o)}
                             aria-expanded={open}
                             aria-controls="mega-panel"
-                            className="flex items-center gap-3 justify-self-start text-[22px] font-medium tracking-tight text-[#0F172A] hover:text-[#004DEB] transition"
+                            className="flex items-center gap-3 text-[22px] font-medium tracking-tight text-[#0F172A] hover:text-[#004DEB] transition"
                         >
                             <span
                                 className="relative block h-4 w-6"
@@ -140,7 +138,10 @@ export default function SiteNavbar() {
                             {menuLabel}
                         </button>
 
-                        <Link href="/" className="flex items-center">
+                        <Link
+                            href="/"
+                            className="mn-logo-fx relative flex items-center justify-end overflow-hidden rounded-md px-1 py-0.5"
+                        >
                             <img
                                 src={logoUrl}
                                 alt={logoAlt}
@@ -150,15 +151,6 @@ export default function SiteNavbar() {
                                 className="h-8 w-auto object-contain"
                             />
                         </Link>
-
-                        <div className="flex items-center gap-1 justify-self-end">
-                            <Link
-                                href={ctaHref}
-                                className="flex h-11 items-center rounded-lg bg-[#004DEB] px-5 text-[18px] font-semibold text-white shadow-sm transition hover:bg-[#0038B8]"
-                            >
-                                {ctaText}
-                            </Link>
-                        </div>
                     </div>
 
                     {/* mega panel */}
@@ -385,6 +377,37 @@ const css = `
 .mn-bar { transition: transform .5s var(--ease); }
 .mn-wrap[data-open="true"] .mn-bar1 { transform: translateY(3px) rotate(45deg); }
 .mn-wrap[data-open="true"] .mn-bar2 { transform: translateY(-3px) rotate(-45deg); }
+
+.mn-logo-fx {
+  animation: mn-logo-shake 3.8s ease-in-out infinite, mn-logo-glow 3.8s ease-in-out infinite;
+}
+.mn-logo-fx::after {
+  content: "";
+  position: absolute;
+  inset: -20% 0;
+  width: 48%;
+  left: -60%;
+  background: linear-gradient(110deg, transparent 15%, rgba(255,255,255,0.85) 50%, rgba(0,208,244,0.35) 65%, transparent 85%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: mn-logo-shine 3.8s ease-in-out infinite;
+}
+@keyframes mn-logo-shake {
+  0%, 78%, 100% { transform: translate(0, 0) rotate(0deg); }
+  82% { transform: translate(-1.5px, -0.5px) rotate(-1deg); }
+  86% { transform: translate(1.5px, 0.5px) rotate(1deg); }
+  90% { transform: translate(-1.2px, 0.4px) rotate(-0.8deg); }
+  94% { transform: translate(1px, -0.4px) rotate(0.6deg); }
+  97% { transform: translate(-0.5px, 0) rotate(-0.3deg); }
+}
+@keyframes mn-logo-glow {
+  0%, 100% { filter: drop-shadow(0 0 0px rgba(0,208,244,0)); }
+  50% { filter: drop-shadow(0 0 8px rgba(0,208,244,0.45)); }
+}
+@keyframes mn-logo-shine {
+  0%, 35% { left: -60%; }
+  75%, 100% { left: 135%; }
+}
 
 @media (prefers-reduced-motion: reduce) { .mn-wrap *, .mn-wrap { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; } }
 `;
