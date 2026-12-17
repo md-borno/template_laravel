@@ -1,0 +1,1 @@
+function e(e){if(!e)return``;let t=e.match(/drive\.google\.com\/file\/(?:u\/\d+\/)?d\/([\w-]+)/)||e.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?(?:.*&)?id=([\w-]+)/);return t?`https://drive.google.com/thumbnail?id=${t[1]}&sz=w1600`:/^(https?:\/\/|blob:|data:)/.test(e)||e.startsWith(`/`)?e:`/${e}`}export{e as t};
