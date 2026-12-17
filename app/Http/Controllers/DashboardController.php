@@ -121,9 +121,14 @@ class DashboardController extends Controller
         }
 
         // 3b. Engagement: Average Session Duration & Bounce Rate
+        $driver = DB::connection()->getDriverName();
+        $durationExpr = $driver === 'sqlite'
+            ? 'CAST((julianday(MAX(created_at)) - julianday(MIN(created_at))) * 86400 AS INTEGER) as duration_sec'
+            : 'TIMESTAMPDIFF(SECOND, MIN(created_at), MAX(created_at)) as duration_sec';
+
         $sessionStats = DB::table('visits')
             ->whereNotNull('session_id')
-            ->select('session_id', DB::raw('count(*) as page_count'), DB::raw('TIMESTAMPDIFF(SECOND, MIN(created_at), MAX(created_at)) as duration_sec'))
+            ->select('session_id', DB::raw('count(*) as page_count'), DB::raw($durationExpr))
             ->groupBy('session_id')
             ->get();
 
@@ -147,18 +152,18 @@ class DashboardController extends Controller
         $avgSpeedMs = (int) round(Visit::whereNotNull('response_time_ms')->avg('response_time_ms') ?? 0);
         $speedGrade = $avgSpeedMs === 0 ? 'Optimal' : ($avgSpeedMs < 200 ? 'Grade A - Fast' : ($avgSpeedMs < 500 ? 'Grade B - Good' : 'Grade C - Moderate'));
 
-        // Uptime / Downtime monitoring status
+        // Runtime status (no fabricated uptime/incident counts)
         $uptimeInfo = [
             'status' => 'Operational',
-            'uptimePercentage' => '99.98%',
-            'period' => 'Last 30 Days',
-            'responseTime' => ($avgSpeedMs > 0 ? (int) ($avgSpeedMs * 0.35) : 38) . 'ms',
-            'lastChecked' => 'Just now',
+            'uptimePercentage' => 'N/A (No external monitor)',
+            'period' => 'Current Session',
+            'responseTime' => ($avgSpeedMs > 0 ? $avgSpeedMs : 0) . 'ms',
+            'lastChecked' => now()->toDateTimeString(),
             'incidents' => 0,
             'environment' => [
                 'php' => PHP_VERSION,
                 'framework' => 'Laravel ' . app()->version(),
-                'database' => 'MySQL 8.0 (Connected)',
+                'database' => config('database.default') . ' (Connected)',
                 'serverStatus' => 'HTTP 200 OK',
             ],
         ];
@@ -199,14 +204,14 @@ class DashboardController extends Controller
                 'avgSessionDuration' => [
                     'formatted' => $formattedDuration,
                     'seconds' => $avgDurationSec,
-                    'change' => '+18.4%',
-                    'status' => 'High Quality Engagement',
+                    'change' => '—',
+                    'status' => 'Measured from visit logs',
                 ],
                 'bounceRate' => [
                     'percentage' => $bounceRatePct,
                     'formatted' => $bounceRatePct . '%',
-                    'change' => '-3.2%',
-                    'status' => 'Healthy (< 40%)',
+                    'change' => '—',
+                    'status' => 'Measured from visit logs',
                 ],
             ],
             'technicalHealth' => [

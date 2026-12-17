@@ -1,4 +1,5 @@
 import { createInertiaApp } from '@inertiajs/react';
+import CookieConsent from '@/components/cookie-consent';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
@@ -31,9 +32,16 @@ void createInertiaApp({
     },
     strictMode: true,
     withApp(app) {
+        const isAdminRoute =
+            typeof window !== 'undefined' &&
+            /^\/(dashboard|settings|user-messages|login|register)/.test(
+                window.location.pathname,
+            );
+
         return (
             <TooltipProvider delayDuration={0}>
                 {app}
+                {!isAdminRoute && <CookieConsent />}
                 <Toaster />
             </TooltipProvider>
         );

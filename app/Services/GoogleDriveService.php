@@ -56,12 +56,12 @@ class GoogleDriveService
         return $this->drive = new Drive($client);
     }
 
-    public function upload(UploadedFile $file): string
+    public function upload(UploadedFile $file, bool $isPublic = true): string
     {
         $folderId = config('services.google_drive.folder_id');
 
         $meta = new DriveFile([
-            'name'    => time() . '_' . $file->getClientOriginalName(),
+            'name'    => time() . '_' . basename($file->getClientOriginalName()),
             'parents' => $folderId ? [$folderId] : [],
         ]);
 
@@ -72,10 +72,12 @@ class GoogleDriveService
             'fields'     => 'id',
         ]);
 
-        $this->drive()->permissions->create(
-            $created->id,
-            new Permission(['type' => 'anyone', 'role' => 'reader'])
-        );
+        if ($isPublic) {
+            $this->drive()->permissions->create(
+                $created->id,
+                new Permission(['type' => 'anyone', 'role' => 'reader'])
+            );
+        }
 
         return "https://drive.google.com/file/d/{$created->id}/view";
     }

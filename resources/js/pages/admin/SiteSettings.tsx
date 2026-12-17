@@ -55,6 +55,13 @@ export default function SiteSettings({ content }: { content: any }) {
                     title="Branding, Navbar & Footer Settings"
                     subtitle="Control your global website logo, brand name, navigation menu links, mega-menu promo card, footer columns, and default SEO."
                     liveHref="/"
+                    targets={[
+                        {
+                            label: 'All Public Pages (Global Header, Footer & Meta)',
+                            url: '/',
+                            note: 'Logo, Navbar, Footer & Default SEO',
+                        },
+                    ]}
                     saving={saving}
                     onSave={save}
                 />

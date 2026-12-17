@@ -8,16 +8,18 @@
     background:#020617;
   }
 
-  /* ============ BANNER (full viewport width & height) ============ */
+  /* ============ BANNER (full viewport width & height, 280px Fold to 24"+ monitors) ============ */
   .banner {
     position:relative;
     width:100%;
+    max-width:2200px;
+    margin-inline:auto;
     height:100vh;
     height:100svh;
     min-height:560px;
     container-type:size;
-    --nav-safe:80px;
-    --u:min(1cqw, calc((100cqh - var(--nav-safe)) / 49));
+    --nav-safe:84px;
+    --u:min(1cqw, calc((100cqh - var(--nav-safe)) / 49), 18px);
     --cy:calc(50% + var(--nav-safe) * 0.45);
     overflow:hidden;
     isolation:isolate;
@@ -169,7 +171,7 @@
   @keyframes cb-blink{50%{opacity:.15}}
   .banner .detect{position:absolute;width:34%;height:52%;border:1.5px solid #00D0F4;border-radius:calc(.25 * var(--u));z-index:2;
     box-shadow:0 0 calc(.8 * var(--u)) rgba(0,208,244,.7);animation:cb-track 5s ease-in-out infinite}
-  .banner .detect::after{content:"person 98%";position:absolute;top:calc(-1.05 * var(--u));left:-1px;background:#00D0F4;color:#02122e;
+  .banner .detect::after{content:"person";position:absolute;top:calc(-1.05 * var(--u));left:-1px;background:#00D0F4;color:#02122e;
     font-size:calc(.52 * var(--u));font-weight:800;padding:calc(.08 * var(--u)) calc(.35 * var(--u));border-radius:calc(.2 * var(--u));white-space:nowrap}
   @keyframes cb-track{0%,100%{left:8%;top:26%}50%{left:52%;top:16%}}
   .banner .scan{position:absolute;left:0;right:0;height:22%;z-index:1;background:linear-gradient(180deg,transparent,rgba(0,208,244,.22),transparent);
@@ -188,28 +190,56 @@
     background:linear-gradient(90deg,transparent,rgba(160,230,255,.10),transparent);animation:cb-sweep 7s ease-in-out infinite}
   @keyframes cb-sweep{0%,55%{left:calc(-22 * var(--u))}85%,100%{left:112cqw}}
 
-  /* small screens: stack copy over a calmer full-height scene */
-  @media (max-width:640px) {
+  /* tablets & unfolded foldables (e.g. Galaxy Z Fold unfolded 673-900px) */
+  @media (max-width:900px) {
     .banner {
       height:100vh;
       height:100svh;
-      min-height:600px;
+      min-height:580px;
+      --u:min(1cqw, 1.35cqh);
+    }
+    .banner .copy { width:88cqw; left:6cqw; top:92px; transform:none; }
+    .banner .dots { gap:1.4cqw; margin-bottom:2.2cqw; }
+    .banner .dots i { width:1.6cqw; }
+    .banner h1 { white-space:normal; font-size:clamp(26px, 6.2cqw, 46px); }
+    .banner .copy p { margin-top:2.4cqw; font-size:clamp(13px, 2.5cqw, 17px); max-width:78cqw; }
+    .banner .cta { flex-wrap:wrap; gap:2cqw; margin-top:3cqw; }
+    .banner .cta a { padding:10px 18px; font-size:clamp(12px, 2.2cqw, 15px); }
+    .banner .core { left:50%; top:64%; width:min(54cqw, 42cqh); }
+    .banner .logo-wrap { left:50%; width:min(52cqw, 40cqh); top:64%; transform:translate(-50%,-50%); }
+    .banner .p-doctor, .banner .p-analytics, .banner .p-code { display:none; }
+    .banner .p-camview { width:min(46cqw, 260px); top:auto; bottom:18px; right:18px; padding:12px 14px; border-radius:10px; }
+    .banner .panel h3, .banner .name { font-size:13px; }
+    .banner .panel h3 .ic svg { width:15px; height:15px; }
+    .banner .muted, .banner .cam-labels { font-size:10px; }
+  }
+
+  /* phones & small screens */
+  @media (max-width:640px) {
+    .banner {
+      min-height:560px;
       --u:1cqw;
     }
-    .banner .copy { width:86cqw; left:6cqw; top:94px; transform:none; }
-    .banner .dots { gap:1.8cqw; margin-bottom:3cqw; }
+    .banner .copy { width:88cqw; left:6cqw; top:88px; }
+    .banner .dots { gap:1.8cqw; margin-bottom:2.8cqw; }
     .banner .dots i { width:2cqw; }
-    .banner h1 { font-size:clamp(26px, 8.2cqw, 36px); }
-    .banner .copy p { margin-top:3cqw; font-size:clamp(13px, 3.6cqw, 15px); max-width:82cqw; }
-    .banner .cta { gap:2.5cqw; margin-top:4cqw; }
-    .banner .cta a { padding:2.4cqw 4.5cqw; font-size:clamp(12px, 3.3cqw, 14px); }
-    .banner .core { left:50%; top:60%; width:64cqw; }
-    .banner .logo-wrap { left:50%; width:min(62cqw, 36cqh); top:60%; transform:translate(-50%,-50%); }
-    .banner .p-doctor, .banner .p-analytics, .banner .p-code, .banner .p-mobile { display:none; }
-    .banner .p-camview { width:min(58cqw, 250px); top:auto; bottom:16px; right:16px; padding:2.5cqw 3cqw; border-radius:2cqw; }
-    .banner .panel h3, .banner .name { font-size:3cqw; }
-    .banner .panel h3 .ic svg { width:3.4cqw; height:3.4cqw; }
-    .banner .muted, .banner .cam-labels { font-size:2.3cqw; }
+    .banner h1 { font-size:clamp(22px, 7.8cqw, 36px); }
+    .banner .copy p { margin-top:2.8cqw; font-size:clamp(12.5px, 3.6cqw, 15px); max-width:86cqw; }
+    .banner .cta { gap:8px; margin-top:14px; }
+    .banner .cta a { padding:9px 15px; font-size:12.5px; }
+    .banner .core { top:63%; width:min(64cqw, 38cqh); }
+    .banner .logo-wrap { width:min(60cqw, 35cqh); top:63%; }
+    .banner .p-camview { width:min(56cqw, 225px); bottom:14px; right:14px; padding:10px 12px; }
+    .banner .panel h3 { font-size:11.5px; margin-bottom:6px; }
+    .banner .cam-labels { font-size:9px; }
+  }
+
+  /* ultra-narrow foldable outer screens (Galaxy Z Fold cover 280px-380px) & short viewports */
+  @media (max-width:380px), (max-height:620px) and (max-width:900px) {
+    .banner .p-camview { display:none; }
+    .banner .core { top:66%; width:min(66cqw, 36cqh); }
+    .banner .logo-wrap { top:66%; width:min(62cqw, 34cqh); }
+    .banner h1 { font-size:clamp(20px, 7.4cqw, 28px); }
   }
 
   @media (prefers-reduced-motion: reduce) {

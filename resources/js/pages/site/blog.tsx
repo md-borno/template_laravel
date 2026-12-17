@@ -5,7 +5,6 @@ import remarkGfm from 'remark-gfm';
 import Seo from '@/components/seo';
 import SiteNavbar from '@/components/site-navbar';
 import SiteFooter from '@/components/site-footer';
-import FooterContent from '@/components/footer-content';
 import { resolveImageUrl } from '@/lib/image-url';
 
 interface Post {
@@ -158,7 +157,7 @@ export default function Blog({
                                 <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#004DEB]/25 blur-2xl"></div>
                                 <h3 className="relative z-10 text-2xl font-extrabold tracking-tight text-white leading-tight">
                                     {content?.sidebar_heading ||
-                                        'Trending Articles & Updates'}
+                                        'Topics & Updates'}
                                 </h3>
                             </div>
 
@@ -244,7 +243,6 @@ export default function Blog({
                 )}
             </main>
 
-            <FooterContent />
             <SiteFooter />
         </div>
     );

@@ -137,6 +137,23 @@ export default function ServicesManager({
                     title="Services Manager"
                     subtitle="Manage your service offerings, icons, cover images, bottom CTA banner, and SEO."
                     liveHref="/services"
+                    targets={[
+                        {
+                            label: 'Services Index',
+                            url: '/services',
+                            note: 'All service cards, header & CTA',
+                        },
+                        {
+                            label: 'Service Detail Pages',
+                            url: '/services/custom-software-development',
+                            note: 'Individual /services/{slug} pages',
+                        },
+                        {
+                            label: 'Home Page',
+                            url: '/',
+                            note: 'Featured Services overview',
+                        },
+                    ]}
                     saving={tab === 'settings' ? savingPage : undefined}
                     onSave={
                         tab === 'settings'

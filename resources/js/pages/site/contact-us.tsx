@@ -3,7 +3,6 @@ import { FormEvent } from 'react';
 import Seo from '@/components/seo';
 import SiteNavbar from '@/components/site-navbar';
 import SiteFooter from '@/components/site-footer';
-import FooterContent from '@/components/footer-content';
 
 export default function ContactUs({ content }: { content?: any }) {
     const { data, setData, post, processing, errors, reset, wasSuccessful } =
@@ -11,8 +10,14 @@ export default function ContactUs({ content }: { content?: any }) {
             full_name: '',
             email: '',
             phone: '',
+            company: '',
+            inquiry_type: 'consultation',
+            budget_range: '',
+            timeline: '',
             subject: '',
             details: '',
+            consent: false as boolean,
+            website: '',
         });
 
     const submit = (e: FormEvent) => {
@@ -197,7 +202,7 @@ export default function ContactUs({ content }: { content?: any }) {
                                         </div>
                                         <div>
                                             <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
-                                                Business Hours
+                                                Availability
                                             </dt>
                                             <dd className="mt-1 text-sm text-slate-100">
                                                 {hours}
@@ -314,6 +319,15 @@ export default function ContactUs({ content }: { content?: any }) {
                         )}
 
                         <form onSubmit={submit} className="space-y-6">
+                            <input
+                                type="text"
+                                name="website"
+                                value={data.website}
+                                onChange={(e) => setData('website', e.target.value)}
+                                className="hidden"
+                                tabIndex={-1}
+                                autoComplete="off"
+                            />
                             <div className="grid gap-6 md:grid-cols-2">
                                 <div>
                                     <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
@@ -324,7 +338,7 @@ export default function ContactUs({ content }: { content?: any }) {
                                     </label>
                                     <input
                                         type="text"
-                                        placeholder="John Doe"
+                                        placeholder="Your full name"
                                         className={inputClass}
                                         value={data.full_name}
                                         onChange={(e) =>
@@ -341,22 +355,21 @@ export default function ContactUs({ content }: { content?: any }) {
 
                                 <div>
                                     <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
-                                        Subject
+                                        Inquiry Type
                                     </label>
-                                    <input
-                                        type="text"
-                                        placeholder="Project Inquiry"
+                                    <select
                                         className={inputClass}
-                                        value={data.subject}
+                                        value={data.inquiry_type}
                                         onChange={(e) =>
-                                            setData('subject', e.target.value)
+                                            setData('inquiry_type', e.target.value)
                                         }
-                                    />
-                                    {errors.subject && (
-                                        <p className={errorClass}>
-                                            {errors.subject}
-                                        </p>
-                                    )}
+                                    >
+                                        <option value="consultation">Get a Free Consultation</option>
+                                        <option value="project">Project Inquiry</option>
+                                        <option value="quote">Request a Quote</option>
+                                        <option value="partnership">Partnership Inquiry</option>
+                                        <option value="general">General Contact</option>
+                                    </select>
                                 </div>
                             </div>
 
@@ -370,7 +383,7 @@ export default function ContactUs({ content }: { content?: any }) {
                                     </label>
                                     <input
                                         type="email"
-                                        placeholder="john@example.com"
+                                        placeholder="name@company.com"
                                         className={inputClass}
                                         value={data.email}
                                         onChange={(e) =>
@@ -387,11 +400,11 @@ export default function ContactUs({ content }: { content?: any }) {
 
                                 <div>
                                     <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
-                                        Phone Number
+                                        Phone / WhatsApp
                                     </label>
                                     <input
                                         type="tel"
-                                        placeholder="+1 (555) 000-0000"
+                                        placeholder="+880 17XX-XXXXXX"
                                         className={inputClass}
                                         value={data.phone}
                                         onChange={(e) =>
@@ -404,6 +417,71 @@ export default function ContactUs({ content }: { content?: any }) {
                                         </p>
                                     )}
                                 </div>
+                            </div>
+
+                            <div className="grid gap-6 md:grid-cols-3">
+                                <div>
+                                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                                        Company / Clinic
+                                    </label>
+                                    <input
+                                        type="text"
+                                        placeholder="Organisation name"
+                                        className={inputClass}
+                                        value={data.company}
+                                        onChange={(e) =>
+                                            setData('company', e.target.value)
+                                        }
+                                    />
+                                </div>
+                                <div>
+                                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                                        Budget Range (Optional)
+                                    </label>
+                                    <input
+                                        type="text"
+                                        placeholder="e.g. Custom quote"
+                                        className={inputClass}
+                                        value={data.budget_range}
+                                        onChange={(e) =>
+                                            setData('budget_range', e.target.value)
+                                        }
+                                    />
+                                </div>
+                                <div>
+                                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                                        Target Timeline
+                                    </label>
+                                    <input
+                                        type="text"
+                                        placeholder="e.g. 1–2 months"
+                                        className={inputClass}
+                                        value={data.timeline}
+                                        onChange={(e) =>
+                                            setData('timeline', e.target.value)
+                                        }
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                                    Subject
+                                </label>
+                                <input
+                                    type="text"
+                                    placeholder="How can Codlexa help?"
+                                    className={inputClass}
+                                    value={data.subject}
+                                    onChange={(e) =>
+                                        setData('subject', e.target.value)
+                                    }
+                                />
+                                {errors.subject && (
+                                    <p className={errorClass}>
+                                        {errors.subject}
+                                    </p>
+                                )}
                             </div>
 
                             <div>
@@ -427,6 +505,23 @@ export default function ContactUs({ content }: { content?: any }) {
                                     </p>
                                 )}
                             </div>
+
+                            <label className="flex items-start gap-2.5 text-xs text-[#475569]">
+                                <input
+                                    type="checkbox"
+                                    checked={data.consent}
+                                    onChange={(e) => setData('consent', e.target.checked)}
+                                    required
+                                    className="mt-0.5 rounded border-[#DCE4F0]"
+                                />
+                                <span>
+                                    I agree to Codlexa storing my inquiry details to respond to my request, as described in the{' '}
+                                    <a href="/privacy" className="font-semibold text-[#004DEB] underline">
+                                        Privacy Policy
+                                    </a>.
+                                </span>
+                            </label>
+                            {errors.consent && <p className={errorClass}>{errors.consent}</p>}
 
                             <button
                                 type="submit"
@@ -471,7 +566,6 @@ export default function ContactUs({ content }: { content?: any }) {
                 )}
             </main>
 
-            <FooterContent />
             <SiteFooter />
         </div>
     );

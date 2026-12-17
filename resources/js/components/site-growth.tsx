@@ -52,28 +52,11 @@ const DEFAULT_CAPABILITIES: GrowthCapability[] = [
     },
 ];
 
-const DEFAULT_IMAGES: GrowthImage[] = [
-    {
-        url: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=800',
-        alt: 'Tech Team Collaborating on Software Project',
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=800',
-        alt: 'Software Engineering and MVP Development',
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=800',
-        alt: 'Remote Software Engineering Presentation',
-    },
-    {
-        url: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800',
-        alt: 'Technology Consulting Strategy Meeting',
-    },
-];
+const DEFAULT_IMAGES: GrowthImage[] = [];
 
 const SiteGrowth = ({ data }: { data?: SiteGrowthData }) => {
     const heading =
-        data?.heading ?? 'Drive Growth with Our Core Capabilities';
+        data?.heading ?? 'The Problem We Solve & Why Clients Choose Codlexa';
     const capabilities =
         data?.capabilities ?? DEFAULT_CAPABILITIES;
     const images = data?.images ?? DEFAULT_IMAGES;

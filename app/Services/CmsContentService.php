@@ -62,10 +62,15 @@ class CmsContentService
             'home' => $this->homeDefaults(),
             'services' => $this->servicesDefaults(),
             'portfolio' => $this->portfolioDefaults(),
+            'products' => $this->productsDefaults(),
+            'industries' => $this->industriesDefaults(),
+            'process' => $this->processDefaults(),
             'about' => $this->aboutDefaults(),
             'career' => $this->careerDefaults(),
             'blog' => $this->blogDefaults(),
             'contact' => $this->contactDefaults(),
+            'faqs' => $this->faqsDefaults(),
+            'legal' => $this->legalDefaults(),
         ];
     }
 
@@ -80,7 +85,7 @@ class CmsContentService
             'site_name' => 'Codlexa',
             'logo_url' => '/icon/codlexa_right.png',
             'logo_alt' => 'Codlexa — Code + Logic + Excellence + AI',
-            'og_image' => '/icon/CodLexa_icon.png',
+            'og_image' => '/og-image.png',
             'default_seo_title' => 'Codlexa | AI-Powered Business Software & Practical Products',
             'default_seo_description' => 'Codlexa turns manual, scattered business processes into simple digital systems. Custom software, AI automation, Codlexa Doctor, Camview, and Balcony Garden.',
             'navbar' => [
@@ -209,24 +214,7 @@ class CmsContentService
                         'icon' => 'ShieldCheck',
                     ],
                 ],
-                'images' => [
-                    [
-                        'url' => 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
-                        'alt' => 'Digital clinic workflow and patient record interface',
-                    ],
-                    [
-                        'url' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800',
-                        'alt' => 'Operations dashboard and business analytics',
-                    ],
-                    [
-                        'url' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=800',
-                        'alt' => 'Multi-branch monitoring and infrastructure systems',
-                    ],
-                    [
-                        'url' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800',
-                        'alt' => 'Custom business software and e-commerce platform',
-                    ],
-                ],
+                'images' => [],
             ],
             'industries' => [
                 'heading_line1' => 'Industries We Serve',
@@ -236,57 +224,57 @@ class CmsContentService
                         'title' => 'Healthcare',
                         'description' => 'Doctors, clinics, diagnostic centres and small hospitals—replacing paper serials and registers with Codlexa Doctor.',
                         'link_text' => 'Explore Solutions',
-                        'link_url' => '/portfolio',
-                        'image' => 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=600',
+                        'link_url' => '/industries',
+                        'image' => '',
                     ],
                     [
                         'title' => 'Security & Surveillance',
-                        'description' => 'Multi-branch CCTV businesses monitoring 10–100+ cameras across locations on one screen with Camview.',
+                        'description' => 'Multi-branch CCTV businesses monitoring 10–100 cameras across locations on one screen with Camview.',
                         'link_text' => 'Explore Solutions',
-                        'link_url' => '/portfolio',
-                        'image' => 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&q=80&w=600',
+                        'link_url' => '/industries',
+                        'image' => '',
                     ],
                     [
                         'title' => 'Retail & Showrooms',
-                        'description' => 'Chains with multiple locations needing unified billing, branch visibility, staff presence and customer tracking.',
+                        'description' => 'Chains with multiple locations needing unified branch visibility, staff presence and visitor insights.',
                         'link_text' => 'Explore Services',
-                        'link_url' => '/services',
-                        'image' => 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=600',
+                        'link_url' => '/industries',
+                        'image' => '',
                     ],
                     [
                         'title' => 'Manufacturing & Garments',
-                        'description' => 'Factories, warehouses and production units needing operational dashboards, attendance and multi-site oversight.',
+                        'description' => 'Factories, warehouses and production units needing operational dashboards and multi-site oversight.',
                         'link_text' => 'Explore Services',
-                        'link_url' => '/services',
-                        'image' => 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600',
+                        'link_url' => '/industries',
+                        'image' => '',
                     ],
                     [
                         'title' => 'Education',
-                        'description' => 'Schools, colleges and training institutes digitising admissions, student records, notifications and campus visibility.',
+                        'description' => 'Schools, colleges and training institutes digitising records, notifications and campus visibility.',
                         'link_text' => 'Explore Services',
-                        'link_url' => '/services',
-                        'image' => 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=600',
+                        'link_url' => '/industries',
+                        'image' => '',
                     ],
                     [
                         'title' => 'Real Estate & Housing',
-                        'description' => 'Housing societies and property managers automating billing, visitor logs, maintenance requests and alerts.',
+                        'description' => 'Housing societies and property managers automating workflows, alerts and multi-site monitoring.',
                         'link_text' => 'Explore Services',
-                        'link_url' => '/services',
-                        'image' => 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=600',
+                        'link_url' => '/industries',
+                        'image' => '',
                     ],
                     [
                         'title' => 'Agriculture & Gardening',
                         'description' => 'Nurseries, plant sellers and home-gardening brands connecting with urban gardeners through Balcony Garden.',
                         'link_text' => 'Explore Solutions',
-                        'link_url' => '/portfolio',
-                        'image' => 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=600',
+                        'link_url' => '/industries',
+                        'image' => '',
                     ],
                     [
                         'title' => 'E-commerce & SMEs',
-                        'description' => 'Growing businesses needing custom web applications, admin dashboards, online ordering and workflow automation.',
+                        'description' => 'Growing businesses needing custom web applications, admin dashboards, online ordering and automation.',
                         'link_text' => 'Explore Services',
-                        'link_url' => '/services',
-                        'image' => 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=600',
+                        'link_url' => '/industries',
+                        'image' => '',
                     ],
                 ],
             ],
@@ -301,8 +289,6 @@ class CmsContentService
                     'devicon-tailwindcss-original colored',
                     'devicon-mysql-plain colored',
                     'devicon-javascript-plain colored',
-                    'devicon-docker-plain colored',
-                    'devicon-linux-plain text-black',
                     'devicon-github-original text-black',
                 ],
                 'row2_icons' => [
@@ -312,10 +298,8 @@ class CmsContentService
                     'devicon-tailwindcss-original colored',
                     'devicon-php-plain colored',
                     'devicon-mysql-plain colored',
-                    'devicon-python-plain colored',
-                    'devicon-postgresql-plain colored',
-                    'devicon-redis-plain colored',
-                    'devicon-nginx-original colored',
+                    'devicon-javascript-plain colored',
+                    'devicon-github-original text-black',
                 ],
             ],
             'founded' => [
@@ -323,10 +307,10 @@ class CmsContentService
                 'heading_gradient' => 'Technology That Works for People.',
                 'description' => 'Based in Dhaka, Bangladesh and serving both local and international clients, Codlexa builds practical, accessible software that handles complexity behind the scenes so business owners, doctors, and teams can focus on important work.',
                 'stats' => [
-                    ['from' => 2020, 'to' => 2025, 'suffix' => '', 'label' => 'Year Founded'],
+                    ['from' => 2025, 'to' => 2025, 'suffix' => '', 'label' => 'Year Founded'],
                     ['from' => 0, 'to' => 3, 'suffix' => '', 'label' => 'Own Products Built'],
                     ['from' => 0, 'to' => 6, 'suffix' => '', 'label' => 'Core Services'],
-                    ['from' => 0, 'to' => 8, 'suffix' => '', 'label' => 'Industries Served'],
+                    ['from' => 0, 'to' => 8, 'suffix' => '', 'label' => 'Target Industries'],
                 ],
             ],
             'process' => [
@@ -527,9 +511,9 @@ class CmsContentService
                 ['name' => 'Laravel / PHP', 'role' => 'Backend & APIs', 'category' => 'Core Stack'],
                 ['name' => 'React + TypeScript', 'role' => 'Interactive UI', 'category' => 'Frontend'],
                 ['name' => 'Tailwind CSS', 'role' => 'Design Systems', 'category' => 'UI/UX'],
-                ['name' => 'MySQL / PostgreSQL', 'role' => 'Structured Data', 'category' => 'Database'],
+                ['name' => 'MySQL', 'role' => 'Structured Data', 'category' => 'Database'],
                 ['name' => 'AI + Human QA', 'role' => 'Assistive Workflows', 'category' => 'Automation'],
-                ['name' => 'Cloud & Backups', 'role' => 'Hosting & Monitoring', 'category' => 'Operations'],
+                ['name' => 'Cloud & Backups', 'role' => 'Hosting & Daily Backups', 'category' => 'Operations'],
             ],
             'cta_badge' => 'Start With Clarity',
             'cta_heading' => 'Have a Manual Process That Needs a Simple Digital System?',
@@ -605,6 +589,211 @@ class CmsContentService
                 'instagram' => '',
             ],
             'map_embed_url' => '',
+        ];
+    }
+
+    private function productsDefaults(): array
+    {
+        return [
+            'seo_title' => 'Products & Case Studies | Codlexa Doctor, Camview & Balcony Garden',
+            'seo_description' => 'Real products built and operated by Codlexa: Codlexa Doctor clinic software, Camview multi-branch CCTV & AI surveillance, and Balcony Garden.',
+            'heading' => 'Products Built & Operated by Codlexa',
+            'subtitle' => 'Our strongest credibility is that we build and run our own software—solving real operational problems in healthcare, multi-branch surveillance, and community e-commerce.',
+            'items' => [
+                [
+                    'slug' => 'codlexa-doctor',
+                    'name' => 'Codlexa Doctor',
+                    'category' => 'Healthcare SaaS',
+                    'status' => 'Live at doctor.codlexa.com',
+                    'url' => 'https://doctor.codlexa.com',
+                    'background' => 'Designed for private doctors seeing roughly 20–60 patients a day, clinics, diagnostic centres, multi-chamber practices, and small hospitals.',
+                    'challenge' => 'Paper registers, manual assistant serials, scattered prescription histories, and disconnected pharmacy/lab workflows slow down consultations and cause lost records.',
+                    'solution' => 'Appointments & live patient queue, QR-verified digital prescriptions, medical records/EMR, billing, pharmacy, lab reports, online consultation, patient portal, reminders & follow-ups, plus patient-owned Personal Health records shared only by explicit, selective, time-limited, revocable permission.',
+                    'technology' => 'Laravel/PHP, React + TypeScript, Tailwind CSS, MySQL, QR content-hash verification, 2FA/passkeys for staff, phone OTP for patients, and assistive AI lab-report extraction/summaries (doctor-reviewed and consent-recorded).',
+                    'outcome' => 'Replaces paper serials and fragmented records with one structured clinic workflow while keeping clinical authority and patient consent central.',
+                    'pricing' => [
+                        ['plan' => 'Solo Doctor', 'price' => '৳1,999/month', 'note' => 'Yearly billing = 2 months free'],
+                        ['plan' => 'Clinic', 'price' => '৳4,999/month', 'note' => 'Yearly billing = 2 months free'],
+                        ['plan' => 'Multi-Chamber', 'price' => '৳12,999/month', 'note' => 'Yearly billing = 2 months free'],
+                    ],
+                ],
+                [
+                    'slug' => 'camview',
+                    'name' => 'Camview',
+                    'category' => 'Multi-Branch CCTV & AI Surveillance',
+                    'status' => 'In-House Product · Demo Available',
+                    'url' => '/contact-us',
+                    'background' => 'Built for owners and operations admins managing roughly 10–100 cameras across multiple retail, warehouse, factory, school, or housing branches.',
+                    'challenge' => 'Monitoring separate NVR apps per branch wastes time and leaves management without unified visibility into staff presence, zone alerts, or visitor activity.',
+                    'solution' => 'All branches’ cameras on one screen: live grid, camera map, person detection, cross-camera appearance-based visitor tracking, staff activity & presence reports, recording & playback, zone alerts, and audit logs.',
+                    'technology' => 'Works with existing RTSP cameras, encrypted RTSP credentials at rest, per-user camera access control, and on-premise/client-server processing wherever possible. Strict privacy: no face recognition and no biometric identification.',
+                    'outcome' => 'Gives multi-branch owners one operational screen while respecting privacy by avoiding biometric or facial identification.',
+                    'pricing' => [],
+                ],
+                [
+                    'slug' => 'balcony-garden',
+                    'name' => 'Balcony Garden',
+                    'category' => 'Community & E-Commerce',
+                    'status' => 'Live at garden.codlexa.com',
+                    'url' => 'https://garden.codlexa.com',
+                    'background' => 'A community gardening platform and online marketplace for urban apartment and rooftop gardeners, nurseries, and gardening brands.',
+                    'challenge' => 'Urban gardeners struggle to find reliable local plants, soil, tubs, grow bags, and practical growing guides in one trustworthy place.',
+                    'solution' => 'Combines gardening stories and guides with an online marketplace for plants, soil, tubs, and grow bags supporting cash-on-delivery and WhatsApp ordering, plus seller and advertiser capabilities.',
+                    'technology' => 'Laravel/PHP, Tailwind CSS, MySQL, and integrated e-commerce order workflows.',
+                    'outcome' => 'Demonstrates Codlexa’s end-to-end capability across content, community, and e-commerce.',
+                    'pricing' => [],
+                ],
+            ],
+        ];
+    }
+
+    private function industriesDefaults(): array
+    {
+        return [
+            'seo_title' => 'Industries & Solutions | Codlexa',
+            'seo_description' => 'How Codlexa supports Healthcare, Security & Surveillance, Retail, Manufacturing, Education, Real Estate, Agriculture & Gardening, and E-commerce SMEs.',
+            'heading' => 'Industries We Build Practical Systems For',
+            'subtitle' => 'We focus on sectors where manual processes, multi-branch operations, and customer workflows benefit directly from clear software.',
+            'items' => [
+                ['name' => 'Healthcare', 'challenge' => 'Paper serials, scattered patient files, and manual billing across chambers.', 'solution' => 'Codlexa Doctor for queue, QR prescriptions, EMR, billing, and consent-based patient records.', 'cta_href' => '/products/codlexa-doctor', 'cta_label' => 'View Codlexa Doctor'],
+                ['name' => 'Security & Surveillance', 'challenge' => 'Disconnected NVR feeds across multiple branches with no unified activity view.', 'solution' => 'Camview for one-screen multi-branch live grid, person detection, and audit logs without face recognition.', 'cta_href' => '/products/camview', 'cta_label' => 'View Camview'],
+                ['name' => 'Retail & Showrooms', 'challenge' => 'Multiple store locations with limited owner visibility into branch activity.', 'solution' => 'Multi-branch operational dashboards, Camview camera oversight, and custom billing/reporting tools.', 'cta_href' => '/services/custom-software-development', 'cta_label' => 'Explore Custom Software'],
+                ['name' => 'Manufacturing & Garments', 'challenge' => 'Coordinating floor, warehouse, and multi-site operations on spreadsheets.', 'solution' => 'Custom operational dashboards, branch camera oversight, and workflow automation.', 'cta_href' => '/services/ai-intelligent-automation', 'cta_label' => 'Explore Automation'],
+                ['name' => 'Education', 'challenge' => 'Manual communication and fragmented record handling across institutes.', 'solution' => 'Custom web portals, notification automation, and campus camera visibility.', 'cta_href' => '/services/custom-software-development', 'cta_label' => 'Explore Solutions'],
+                ['name' => 'Real Estate & Housing', 'challenge' => 'Tracking multi-site property operations, alerts, and resident requests.', 'solution' => 'Custom management dashboards and multi-zone surveillance visibility.', 'cta_href' => '/services/custom-software-development', 'cta_label' => 'Explore Solutions'],
+                ['name' => 'Agriculture & Gardening', 'challenge' => 'Connecting nurseries and plant sellers with urban rooftop and balcony gardeners.', 'solution' => 'Balcony Garden marketplace & community platform with COD and WhatsApp ordering.', 'cta_href' => '/products/balcony-garden', 'cta_label' => 'View Balcony Garden'],
+                ['name' => 'E-commerce & SMEs', 'challenge' => 'Outgrowing manual WhatsApp/spreadsheet order tracking.', 'solution' => 'Custom e-commerce stores, admin dashboards, and automated customer notifications.', 'cta_href' => '/services/websites-e-commerce', 'cta_label' => 'Explore Websites & E-commerce'],
+            ],
+        ];
+    }
+
+    private function processDefaults(): array
+    {
+        return [
+            'seo_title' => 'Our 8-Step Delivery Process & Support Model | Codlexa',
+            'seo_description' => 'See how Codlexa takes software from discovery and planning through UI/UX, engineering, QA, deployment, handover, and ongoing support.',
+            'heading' => 'Our 8-Step Delivery Process',
+            'subtitle' => 'Clear scope, defined milestones, documented delivery, and post-launch support—so success means a working solution creating real value.',
+            'expectations' => [
+                'Clear scope and concrete deliverables before development begins',
+                'Transparent progress reporting and defined milestone reviews',
+                'Quality-tested, documented delivery with secure credential handover',
+                'Post-launch support, updates, and backups per agreed plan',
+            ],
+            'support_items' => [
+                'Setup guidance and user training',
+                'Bug fixing, software updates, and security updates',
+                'Hosting/deployment support, database maintenance, and backup management',
+                'Performance optimisation and guidance via phone, WhatsApp, and email',
+            ],
+        ];
+    }
+
+    private function faqsDefaults(): array
+    {
+        return [
+            'seo_title' => 'Frequently Asked Questions | Codlexa',
+            'seo_description' => 'Answers about Codlexa Doctor pricing, Camview camera compatibility, custom software setup, data security, training, support, and cancellation.',
+            'heading' => 'Frequently Asked Questions',
+            'subtitle' => 'Clear answers about Codlexa products, custom software projects, security, and support.',
+            'groups' => [
+                [
+                    'group' => 'Pricing, Setup & Hardware',
+                    'items' => [
+                        ['q' => 'How much does it cost?', 'a' => 'It depends on the product or plan. Codlexa Doctor starts at ৳1,999/month (Solo Doctor), with Clinic (৳4,999/month) and Multi-Chamber (৳12,999/month) plans. Custom software and Camview are quoted after consultation.'],
+                        ['q' => 'How long does setup take?', 'a' => 'Standard products are usually quick after account creation and basic configuration. Custom projects follow an agreed, scope-based timeline.'],
+                        ['q' => 'Do we need new hardware?', 'a' => 'Codlexa Doctor needs only a computer, tablet, or smartphone with internet. For Camview, existing cameras and network setup are checked before any new hardware is recommended.'],
+                        ['q' => 'How can we pay?', 'a' => 'Methods agreed at purchase — bank transfer, mobile banking, or online payment where available.'],
+                        ['q' => 'Can we cancel anytime?', 'a' => 'Yes; the subscription stays active until the end of the current billing period.'],
+                    ],
+                ],
+                [
+                    'group' => 'Security, Customisation, Integrations & Support',
+                    'items' => [
+                        ['q' => 'Is our data safe?', 'a' => 'We use HTTPS, role-based access, audit logs, scheduled daily backups, and chamber/branch data separation. Clients own their data.'],
+                        ['q' => 'Can it be customised?', 'a' => 'Yes — features, workflows, reports, and design can follow your business process.'],
+                        ['q' => 'Can you integrate with our existing systems?', 'a' => 'In many cases, yes — SMS, email, payment, and other services via available integrations and APIs.'],
+                        ['q' => 'Do you provide training?', 'a' => 'Yes — setup guidance and user training so the team can start confidently.'],
+                        ['q' => 'What support is included?', 'a' => 'Bug fixing, updates, feature improvements, hosting/deployment support, and help by phone, WhatsApp (+880 1706-144654), and email (codlexa.info@gmail.com).'],
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    private function legalDefaults(): array
+    {
+        return [
+            'effective_date' => '17 December 2026',
+            'review_note' => 'Draft reflecting Codlexa’s submitted positions; subject to formal legal review before final reliance.',
+            'docs' => [
+                'privacy' => [
+                    'title' => 'Privacy Policy',
+                    'subtitle' => 'How Codlexa collects, uses, retains, and protects information.',
+                    'description' => 'Codlexa Privacy Policy covering website inquiries, anonymised visit logs, Codlexa Doctor records, Camview events, careers CVs, processors, and user rights.',
+                    'sections' => [
+                        ['heading' => '1. Data We Collect', 'body' => ['Website & Inquiries: Name, email address, phone number, company name, inquiry type, budget range, timeline, project details, and newsletter email where submitted.', 'Careers: Applicant name, email, phone, portfolio link, message, and uploaded CVs stored privately.', 'Product Data: Where applicable, patient and clinic records in Codlexa Doctor, camera footage and AI events in Camview, and payment data handled by payment gateways.', 'Technical & Visit Logs: Anonymised/hashed IP identifiers, request path, browser/device type, and referrer are logged for traffic diagnostics and pruned automatically after 90 days.']],
+                        ['heading' => '2. Third-Party Processors', 'body' => ['Codlexa uses infrastructure and service providers including Namecheap (hosting), Cloudflare (DNS/security/CDN), Google Drive (file storage where enabled), LiveKit Cloud (video consultations), Google Analytics (only when you accept analytics cookies), Google Maps embed (only when configured), clinic-connected SMS/email providers, and an AI provider only when a clinic enables AI with recorded patient consent.', 'Camview processing runs on the client’s own server wherever possible. Personal data is never sold.']],
+                        ['heading' => '3. Retention & Security', 'body' => ['Website visit and 404 diagnostic logs are pruned after 90 days. Codlexa Doctor and Camview retention follows active account and client-configured settings (with earlier deletion on valid request unless legal/medical duties require keeping).', 'Implemented controls include HTTPS in transit, RBAC, 2FA/passkeys for staff, phone OTP for patients, encrypted provider/RTSP credentials, audit logs, and scheduled daily backups.']],
+                        ['heading' => '4. Children & Your Rights', 'body' => ['Our website and B2B services are intended for a general business audience; we do not intentionally collect personal data from children.', 'You may request access, correction, copy/export, restriction, consent withdrawal, or deletion via codlexa.info@gmail.com or +880 1706-144654 (identity verified first). Patients may revoke doctor access to Personal Health records at any time.']],
+                    ],
+                ],
+                'cookies' => [
+                    'title' => 'Cookie Policy',
+                    'subtitle' => 'Essential cookies and consent-gated analytics used on Codlexa.',
+                    'description' => 'Cookie Policy for Codlexa explaining essential session cookies and opt-in Google Analytics.',
+                    'sections' => [
+                        ['heading' => '1. Essential Cookies', 'body' => ['Essential session and CSRF security cookies are required for forms, navigation, and authenticated admin sessions to operate safely.']],
+                        ['heading' => '2. Analytics Cookies (Opt-In Only)', 'body' => ['Google Analytics loads only if GA is configured and you click “Accept Analytics” in the cookie banner. Choosing “Essential Only” keeps analytics disabled. You can clear site storage or cookies anytime in your browser.']],
+                    ],
+                ],
+                'terms' => [
+                    'title' => 'Terms of Service',
+                    'subtitle' => 'Terms governing use of Codlexa websites, software, and subscriptions.',
+                    'description' => 'Terms of Service for Codlexa products and custom software engagements.',
+                    'sections' => [
+                        ['heading' => '1. Lawful Business Use', 'body' => ['Codlexa services and products are provided for lawful business use only. Clients are responsible for keeping credentials secure and for data accuracy.', 'Access may be suspended or limited for overdue payment after notice.']],
+                        ['heading' => '2. Subscriptions & Updates', 'body' => ['Subscription fees are billed in advance. Codlexa may update features, pricing, or terms with notice; continued use constitutes acceptance.']],
+                        ['heading' => '3. Ownership & Licence', 'body' => ['Codlexa owns its products, code, designs, trademarks, and underlying technology. Clients receive a limited, non-exclusive, non-transferable licence during active subscription and retain ownership of their own data and records.']],
+                    ],
+                ],
+                'refund' => [
+                    'title' => 'Refund & Cancellation Policy',
+                    'subtitle' => 'Clear cancellation and refund rules for subscriptions and custom work.',
+                    'description' => 'Codlexa Refund and Cancellation Policy for monthly/yearly subscriptions and custom software projects.',
+                    'sections' => [
+                        ['heading' => '1. Subscriptions', 'body' => ['You may cancel anytime, effective at the end of the current billing period. Monthly fees are non-refundable once the period starts. Yearly plans receive a pro-rata refund for unused full months only if cancelled within the first 30 days.']],
+                        ['heading' => '2. Setup & Custom Development', 'body' => ['Setup, customisation, training, and custom-development fees are non-refundable once work has started. If Codlexa discontinues a paid service, any unused prepaid period is refunded via the original or agreed method.']],
+                    ],
+                ],
+                'disclaimer' => [
+                    'title' => 'Disclaimer',
+                    'subtitle' => 'Important scope boundaries for Codlexa Doctor, Camview, and general services.',
+                    'description' => 'Product and service disclaimers for Codlexa software products.',
+                    'sections' => [
+                        ['heading' => '1. As-Is Service & Liability Cap', 'body' => ['Services are provided “as is / as available” without an uninterrupted or error-free guarantee unless covered by a separate written SLA. Liability is capped at fees paid in the previous three months, with no indirect or consequential loss liability.']],
+                        ['heading' => '2. Product Boundaries', 'body' => ['Codlexa Doctor is practice-management software and is not medical advice — doctors remain responsible for clinical decisions, including reviewing any assistive AI output.', 'Camview does not guarantee prevention of theft, crime, accidents, or losses.']],
+                    ],
+                ],
+                'acceptable-use' => [
+                    'title' => 'Acceptable Use Policy',
+                    'subtitle' => 'Rules for safe and lawful use of Codlexa websites, APIs, and products.',
+                    'description' => 'Codlexa Acceptable Use Policy prohibiting misuse, unauthorised access, and unlawful surveillance.',
+                    'sections' => [
+                        ['heading' => '1. Prohibited Conduct', 'body' => ['Users must not attempt unauthorised access, reverse-engineering, scraping, reselling, malware distribution, or interference with Codlexa infrastructure or other clients’ data.']],
+                        ['heading' => '2. Lawful Data & Camera Use', 'body' => ['Clients using Codlexa Doctor or Camview must comply with applicable local laws, patient/visitor notice requirements, and lawful business permissions.']],
+                    ],
+                ],
+                'ip-notice' => [
+                    'title' => 'IP & Copyright Notice',
+                    'subtitle' => 'Intellectual property ownership for Codlexa products, code, and client deliverables.',
+                    'description' => 'Intellectual property and copyright notice for Codlexa.',
+                    'sections' => [
+                        ['heading' => '1. Codlexa Intellectual Property', 'body' => ['Codlexa owns the Codlexa name, nested-square “C” logo, product interfaces, underlying source code, and reusable libraries/components.']],
+                        ['heading' => '2. Client Deliverables & Data', 'body' => ['Clients own their uploaded data, medical/business records, and content. For custom development projects, deliverable ownership transfers after full payment unless agreed otherwise, while Codlexa retains pre-existing tools, libraries, and reusable components.']],
+                    ],
+                ],
+            ],
         ];
     }
 }

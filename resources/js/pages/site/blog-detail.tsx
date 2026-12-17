@@ -5,7 +5,6 @@ import remarkGfm from 'remark-gfm';
 import Seo from '@/components/seo';
 import SiteNavbar from '@/components/site-navbar';
 import SiteFooter from '@/components/site-footer';
-import FooterContent from '@/components/footer-content';
 import { resolveImageUrl } from '@/lib/image-url';
 import {
     ArrowLeft,
@@ -277,7 +276,6 @@ export default function BlogDetail({
                 )}
             </main>
 
-            <FooterContent />
             <SiteFooter />
         </div>
     );

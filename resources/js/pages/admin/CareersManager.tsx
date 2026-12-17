@@ -127,6 +127,13 @@ export default function CareersManager({
                     title="Careers, Job Openings & Applications"
                     subtitle="Post job openings, review candidate applications & CVs, and customize Career page content."
                     liveHref="/career"
+                    targets={[
+                        {
+                            label: 'Careers Page',
+                            url: '/career',
+                            note: 'Open jobs, application form & page SEO',
+                        },
+                    ]}
                     saving={tab === 'settings' ? savingPage : undefined}
                     onSave={
                         tab === 'settings'

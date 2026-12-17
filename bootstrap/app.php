@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\TrackVisit;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,10 +18,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['sidebar_state']);
 
+        $middleware->alias([
+            'admin' => EnsureAdmin::class,
+        ]);
+
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
-            \App\Http\Middleware\TrackVisit::class,
+            TrackVisit::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -33,7 +39,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 $log = \App\Models\NotFoundLog::firstOrNew(['url' => $path]);
                 $referer = $request->header('referer');
                 $log->referer = $referer ? substr($referer, 0, 950) : null;
-                $log->ip = $request->ip();
+                $log->ip = substr(hash('sha256', ($request->ip() ?? '') . config('app.key')), 0, 16);
                 $log->user_agent = substr($request->userAgent() ?? '', 0, 500);
                 $log->hits = ($log->exists ? $log->hits + 1 : 1);
                 $log->last_occurred_at = now();

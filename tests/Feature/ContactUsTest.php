@@ -9,11 +9,12 @@ test('contact form messages are saved and visible in the admin inbox', function 
         'email' => 'ada@example.com',
         'phone' => '555-0100',
         'details' => 'Please contact me about a project.',
+        'consent' => true,
     ])->assertRedirect();
 
     $message = ContactUs::query()->firstOrFail();
 
-    $this->actingAs(User::factory()->create())
+    $this->actingAs(User::factory()->create(['role' => 'admin']))
         ->get(route('messages.list'))
         ->assertOk()
         ->assertInertia(fn ($page) => $page

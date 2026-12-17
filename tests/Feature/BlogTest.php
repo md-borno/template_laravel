@@ -10,7 +10,7 @@ test('blog posts can be updated with multipart form method spoofing', function (
         'body' => 'Original body',
     ]);
 
-    $this->actingAs(User::factory()->create())
+    $this->actingAs(User::factory()->create(['role' => 'admin']))
         ->post("/dashboard/blog/{$post->id}", [
             '_method' => 'put',
             'title' => 'Updated title',

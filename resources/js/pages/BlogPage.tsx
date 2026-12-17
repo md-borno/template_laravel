@@ -135,6 +135,18 @@ export default function BlogPage({
                     title="Blog & Articles Manager"
                     subtitle="Write, edit, upload cover images, and publish Markdown articles, or customize Blog page headings & SEO."
                     liveHref="/blog"
+                    targets={[
+                        {
+                            label: 'Blog Index',
+                            url: '/blog',
+                            note: 'Published articles list & page SEO',
+                        },
+                        {
+                            label: 'Article Detail Pages',
+                            url: '/blog/1',
+                            note: 'Individual /blog/{id} article view',
+                        },
+                    ]}
                     saving={tab === 'settings' ? savingPage : undefined}
                     onSave={
                         tab === 'settings'

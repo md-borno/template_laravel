@@ -26,6 +26,13 @@ export default function ContactManager({ content }: { content: any }) {
                     title="Contact Us Page Settings"
                     subtitle="Edit your headquarters address, direct email, phone number, business hours, social links, Google Maps embed, and SEO."
                     liveHref="/contact-us"
+                    targets={[
+                        {
+                            label: 'Contact Us Page',
+                            url: '/contact-us',
+                            note: 'Contact details, map, form headings & SEO',
+                        },
+                    ]}
                     saving={saving}
                     onSave={save}
                 />

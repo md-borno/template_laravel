@@ -6,6 +6,7 @@ use App\Models\Blog;
 use App\Services\CmsContentService;
 use App\Services\MediaUploadService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 
 class BlogController extends Controller
@@ -23,13 +24,17 @@ class BlogController extends Controller
         ]);
     }
 
-    public function show(Blog $post)
+    public function show(string $post)
     {
-        abort_if(! $post->is_published && ! auth()->check(), 404);
+        $record = is_numeric($post)
+            ? Blog::findOrFail((int) $post)
+            : Blog::where('slug', $post)->firstOrFail();
+
+        abort_if(! $record->is_published && ! request()->user()?->isAdmin(), 404);
 
         return Inertia::render('site/blog-detail', [
-            'post' => $post,
-            'relatedPosts' => Blog::where('id', '!=', $post->id)
+            'post' => $record,
+            'relatedPosts' => Blog::where('id', '!=', $record->id)
                 ->where('is_published', true)
                 ->latest()
                 ->take(3)
@@ -49,6 +54,7 @@ class BlogController extends Controller
     public function store(Request $r)
     {
         Blog::create($this->data($r));
+        Cache::forget('sitemap_xml');
 
         return back();
     }
@@ -57,6 +63,7 @@ class BlogController extends Controller
     {
         $data = $this->data($r, $post->image);
         $post->update($data);
+        Cache::forget('sitemap_xml');
 
         return back();
     }
@@ -66,6 +73,7 @@ class BlogController extends Controller
         $this->media->delete($post->image);
         $this->deleteLegacyLocalImage($post->image);
         $post->delete();
+        Cache::forget('sitemap_xml');
 
         return back();
     }
@@ -102,12 +110,16 @@ class BlogController extends Controller
             $image = $validated['image_url'];
         }
 
+        $isPublished = $r->has('is_published') ? $r->boolean('is_published') : true;
+
         return [
             'title' => $validated['title'],
-            'category' => $validated['category'] ?: null,
-            'author_name' => $validated['author_name'] ?: null,
-            'author_role' => $validated['author_role'] ?: null,
-            'is_published' => $r->has('is_published') ? $r->boolean('is_published') : true,
+            'slug' => \Illuminate\Support\Str::slug($validated['title']) ?: null,
+            'category' => ($validated['category'] ?? null) ?: null,
+            'author_name' => ($validated['author_name'] ?? null) ?: null,
+            'author_role' => ($validated['author_role'] ?? null) ?: null,
+            'is_published' => $isPublished,
+            'published_at' => $isPublished ? now() : null,
             'body' => $validated['body'],
             'image' => $image,
         ];

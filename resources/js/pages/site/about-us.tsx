@@ -28,7 +28,6 @@ import {
 } from 'lucide-react';
 import SiteNavbar from '@/components/site-navbar';
 import SiteFooter from '@/components/site-footer';
-import FooterContent from '@/components/footer-content';
 import { DynamicCmsIcon } from '@/lib/cms-icons';
 import { resolveImageUrl } from '@/lib/image-url';
 
@@ -339,188 +338,6 @@ function CrystallineCard({ children, className = '', glowAccent = 'indigo' }: {
   );
 }
 
-function InteractiveEngineConsole({
-  title = 'Autonomous Systems & Neural Orchestrator',
-  subtext = 'Live architectural simulator • Real-time metrics',
-  statusText = 'Cluster Status: Verified Normal',
-}: {
-  title?: string;
-  subtext?: string;
-  statusText?: string;
-}) {
-  const [activeTab, setActiveTab] = useState('agents');
-  const [telemetryState, setTelemetryState] = useState({
-    activeAgents: 14,
-    throughput: '3,840 req/sec',
-    inferenceTime: '11.4 ms',
-    clusterHealth: 'Active',
-  });
-
-  const [logs, setLogs] = useState([
-    '[INIT] Swarm orchestrator active across 6 worker nodes',
-    '[RAG] Indexed 1,280,000 enterprise entities into pgvector cluster',
-    '[ERP] Bi-directional sync with SAP & Custom .NET ledger OK',
-  ]);
-
-  const modes = [
-    {
-      id: 'agents',
-      title: 'Autonomous Multi-Agent Swarm',
-      badge: 'PyTorch + LangChain',
-      icon: <Bot className="h-4 w-4 text-indigo-600" />,
-      desc: 'Independent agents communicating over message queues to resolve sales, inventory, and tier-2 operations without latency.',
-    },
-    {
-      id: 'models',
-      title: 'Proprietary LLM Fine-Tuning',
-      badge: 'LoRA / Private Weights',
-      icon: <Cpu className="h-4 w-4 text-purple-600" />,
-      desc: 'Training custom 70B parameter models tuned on internal financial records and customer support datasets under zero-leakage compliance.',
-    },
-    {
-      id: 'erp',
-      title: 'Enterprise Sync Engine',
-      badge: '.NET 9 + Laravel 12',
-      icon: <Database className="h-4 w-4 text-sky-600" />,
-      desc: 'Unifying Point-of-Sale registers, HRM payroll, CRM pipelines, and multi-warehouse ERP under unified real-time event buses.',
-    },
-  ];
-
-  const handleModeSwitch = (modeId: React.SetStateAction<string>) => {
-    setActiveTab(modeId);
-    if (modeId === 'agents') {
-      setTelemetryState({
-        activeAgents: 18,
-        throughput: '4,120 tasks/min',
-        inferenceTime: '9.8 ms',
-        clusterHealth: '100%',
-      });
-      setLogs((prev) => [
-        `[SWARM] Agent #07 dispatched: Automated refund validation executed in 410ms.`,
-        `[COMM] Agent #03 handed off qualified B2B lead to CRM pipeline.`,
-        ...prev.slice(0, 2),
-      ]);
-    } else if (modeId === 'models') {
-      setTelemetryState({
-        activeAgents: 6,
-        throughput: '128 TFLOPS',
-        inferenceTime: '14.2 ms',
-        clusterHealth: 'Optimal',
-      });
-      setLogs((prev) => [
-        `[TRAIN] Epoch 4/5 complete: Perplexity reduced to 1.12 with zero loss spike.`,
-        `[WEIGHTS] Quantized LoRA adapters packaged for edge server deployment.`,
-        ...prev.slice(0, 2),
-      ]);
-    } else {
-      setTelemetryState({
-        activeAgents: 24,
-        throughput: '9,450 transactions/sec',
-        inferenceTime: '4.1 ms',
-        clusterHealth: 'Verified',
-      });
-      setLogs((prev) => [
-        `[POS-SYNC] 45 offline terminal transaction logs committed to central ledger.`,
-        `[HRM] Biometric payroll ledger processed across 3 international subsidiaries.`,
-        ...prev.slice(0, 2),
-      ]);
-    }
-  };
-
-  return (
-    <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white/80 p-8 backdrop-blur-2xl shadow-[0_20px_60px_-15px_rgba(99,102,241,0.08)]">
-      {/* Top Console Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#EAF2FF] to-[#E0FAFF] text-[#004DEB] ring-1 ring-[#DCE4F0] shadow-sm">
-            <Workflow className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              {title}
-              <span className="flex h-2 w-2 rounded-full bg-[#059669] animate-pulse" />
-            </h3>
-            <p className="text-xs text-slate-500 font-mono">{subtext}</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/80 px-3.5 py-1.5 font-mono text-xs text-slate-700 shadow-sm">
-          <Activity className="h-3.5 w-3.5 text-emerald-600 animate-pulse" />
-          <span>{statusText}</span>
-        </div>
-      </div>
-
-      {/* Mode Selectors */}
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
-        {modes.map((m) => {
-          const isActive = activeTab === m.id;
-          return (
-            <button
-              key={m.id}
-              onClick={() => handleModeSwitch(m.id)}
-              className={`rounded-2xl border p-5 text-left transition-all duration-300 ${
-                isActive
-                  ? 'border-[#004DEB] bg-gradient-to-b from-[#EAF2FF] to-white shadow-md shadow-[#004DEB]/10 ring-1 ring-[#004DEB]/20'
-                  : 'border-slate-200/70 bg-white/60 hover:border-slate-300 hover:bg-slate-50/50'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-xs font-mono font-bold text-slate-900">
-                  {m.icon}
-                  {m.title}
-                </span>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-slate-600 font-medium">
-                  {m.badge}
-                </span>
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-600">{m.desc}</p>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Real-time Telemetry Ribbons */}
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">Active Node Swarms</span>
-          <p className="mt-1 text-xl font-bold text-slate-900 font-mono">{telemetryState.activeAgents}</p>
-        </div>
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">Throughput Velocity</span>
-          <p className="mt-1 text-xl font-bold text-indigo-600 font-mono">{telemetryState.throughput}</p>
-        </div>
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">Inference Response</span>
-          <p className="mt-1 text-xl font-bold text-slate-900 font-mono">{telemetryState.inferenceTime}</p>
-        </div>
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">Service SLA</span>
-          <p className="mt-1 text-xl font-bold text-emerald-600 font-mono">{telemetryState.clusterHealth}</p>
-        </div>
-      </div>
-
-      {/* Live Stream Terminal Box (Light theme with high contrast code) */}
-      <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-900 p-4 font-mono text-xs text-slate-300 shadow-inner">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-2 text-[11px] text-slate-400">
-          <div className="flex items-center gap-2">
-            <Terminal className="h-3.5 w-3.5 text-indigo-400" />
-            <span>realtime_orchestration_feed.log</span>
-          </div>
-          <span className="text-[10px] text-emerald-400 font-semibold">STREAMING 100%</span>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          {logs.map((log, idx) => (
-            <div key={idx} className="flex items-start gap-2">
-              <span className="select-none text-indigo-400">&gt;</span>
-              <span className={idx === 0 ? 'text-white font-medium' : 'text-slate-400'}>{log}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function App({ content }: { content?: any }) {
   const [warpSpeed] = useState(false);
   const [replayTrigger] = useState(0);
@@ -642,7 +459,7 @@ export default function App({ content }: { content?: any }) {
             triggerKey={replayTrigger}
             delay={220}
           >
-            <h1 className="mt-8 text-5xl font-black tracking-tight text-slate-950 sm:text-7xl lg:text-8xl leading-none">
+            <h1 className="mt-8 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl md:text-6xl lg:text-7xl leading-tight">
               {content?.hero_heading_line1 ?? 'People Should Not Work Around Technology —'} <br />
               <span className="bg-gradient-to-r from-[#004DEB] via-[#007FF5] to-[#00D0F4] bg-clip-text text-transparent">
                 {content?.hero_heading_gradient ?? 'Technology Should Work for People.'}
@@ -789,41 +606,68 @@ export default function App({ content }: { content?: any }) {
           </div>
         </section>
 
-        {/* INTERACTIVE WORKFLOW & MODEL SIMULATOR CONSOLE */}
-        <section id="console" className="space-y-8">
+        {/* REAL PRODUCT PROOF */}
+        <section id="products" className="space-y-8">
           <SpatialReveal vector="deep-drop" triggerKey={replayTrigger}>
             <div className="text-center space-y-3">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600">
-                {content?.console_kicker ?? 'Live Interactive Lab'}
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#004DEB]">
+                {content?.console_kicker ?? 'Real Product Proof'}
               </span>
               <h2 className="text-4xl font-extrabold text-slate-950 sm:text-5xl tracking-tight">
-                {content?.console_heading ?? 'Simulate Autonomous AI & ERP Workflows'}
+                {content?.console_heading ?? 'Three Products Built & Operated by Codlexa'}
               </h2>
               <p className="mx-auto max-w-2xl text-sm text-slate-600">
                 {content?.console_subtitle ??
-                  'Select an operational layer below to see how our autonomous multi-agent pipelines, fine-tuned private models, and distributed ledgers synchronize in real time.'}
+                  'Our credibility comes from real products built for healthcare, multi-branch surveillance, and community e-commerce.'}
               </p>
             </div>
           </SpatialReveal>
 
-          <SpatialReveal vector="hyperspace-center" triggerKey={replayTrigger} delay={200}>
-            <InteractiveEngineConsole
-              title={content?.console_title}
-              subtext={content?.console_subtext}
-              statusText={content?.console_status}
-            />
-          </SpatialReveal>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                name: 'Codlexa Doctor',
+                tag: 'doctor.codlexa.com',
+                href: '/products/codlexa-doctor',
+                desc: 'Appointments & live patient queue, QR-verified digital prescriptions, EMR, billing, pharmacy, lab reports, and consent-based patient records.',
+              },
+              {
+                name: 'Camview',
+                tag: 'Multi-Branch CCTV & AI',
+                href: '/products/camview',
+                desc: 'All branches’ cameras on one screen with person detection and appearance-based visitor tracking—no face recognition or biometrics.',
+              },
+              {
+                name: 'Balcony Garden',
+                tag: 'garden.codlexa.com',
+                href: '/products/balcony-garden',
+                desc: 'Community gardening platform and online marketplace with stories, guides, plants, soil, tubs, and cash-on-delivery / WhatsApp ordering.',
+              },
+            ].map((prod) => (
+              <a
+                key={prod.name}
+                href={prod.href}
+                className="rounded-2xl border border-[#DCE4F0] bg-white p-6 shadow-sm transition hover:border-[#004DEB] hover:shadow-md"
+              >
+                <span className="inline-block rounded-full bg-[#EAF2FF] px-3 py-1 text-xs font-semibold text-[#004DEB]">
+                  {prod.tag}
+                </span>
+                <h3 className="mt-4 text-xl font-bold text-slate-950">{prod.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{prod.desc}</p>
+              </a>
+            ))}
+          </div>
         </section>
 
         {/* FOUNDATIONAL TECH STACK: Dynamic Slices from Left & Right */}
         <section className="space-y-12">
           <div className="text-center space-y-2">
             <SpatialReveal vector="deep-drop" triggerKey={replayTrigger}>
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-600">
-                {content?.tech_kicker ?? 'Battle-Tested Architecture'}
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#004DEB]">
+                {content?.tech_kicker ?? 'Proven Engineering Stack'}
               </span>
               <h2 className="text-3xl font-extrabold text-slate-950 sm:text-4xl">
-                {content?.tech_heading ?? 'The Technologies Powering Your Scale'}
+                {content?.tech_heading ?? 'Built for Reliability & Maintainability'}
               </h2>
             </SpatialReveal>
           </div>
@@ -891,7 +735,6 @@ export default function App({ content }: { content?: any }) {
           </SpatialReveal>
         </section>
       </main>
-      <FooterContent />
       <SiteFooter/>
     </div>
   );

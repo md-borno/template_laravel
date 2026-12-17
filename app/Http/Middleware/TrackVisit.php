@@ -29,33 +29,66 @@ class TrackVisit
 
         $response = $next($request);
 
-        try {
-            $userAgent = $request->userAgent() ?? '';
-            $referer = $request->header('referer');
-            $source = $this->resolveTrafficSource($referer, $request->getHost());
-            $device = $this->resolveDeviceType($userAgent);
-            $browser = $this->resolveBrowser($userAgent);
-            $responseTime = defined('LARAVEL_START') ? (int) round((microtime(true) - LARAVEL_START) * 1000) : null;
-            $sessionId = $request->hasSession() ? $request->session()->getId() : substr(md5($request->ip() . $userAgent . date('Y-m-d')), 0, 32);
+        $statusCode = $response->getStatusCode();
+        $userAgent = $request->userAgent() ?? '';
+        $referer = $request->header('referer');
+        $host = $request->getHost();
+        $path = '/' . ltrim($request->path(), '/');
+        $ip = $request->ip() ?? '';
+        $sessionKey = $request->hasSession() ? $request->session()->getId() : null;
+        $responseTime = defined('LARAVEL_START') ? (int) round((microtime(true) - LARAVEL_START) * 1000) : null;
 
-            Visit::create([
-                'ip' => $request->ip(),
-                'path' => '/' . ltrim($request->path(), '/'),
-                'referer' => $referer ? substr($referer, 0, 950) : null,
-                'traffic_source' => $source,
-                'device_type' => $device,
-                'browser' => $browser,
-                'session_id' => $sessionId,
-                'response_time_ms' => $responseTime,
-                'status_code' => $response->getStatusCode(),
-            ]);
+        // Defer visit & 404 DB writes until after the HTTP response is sent to the client
+        app()->terminating(function () use (
+            $statusCode,
+            $userAgent,
+            $referer,
+            $host,
+            $path,
+            $ip,
+            $sessionKey,
+            $responseTime
+        ) {
+            try {
+                $source = $this->resolveTrafficSource($referer, $host);
+                $device = $this->resolveDeviceType($userAgent);
+                $browser = $this->resolveBrowser($userAgent);
+                $ipHash = substr(hash('sha256', $ip . config('app.key')), 0, 16);
+                $sessionId = $sessionKey
+                    ? substr(hash('sha256', $sessionKey), 0, 32)
+                    : substr(md5($ipHash . $userAgent . date('Y-m-d')), 0, 32);
 
-            if ($response->getStatusCode() === 404) {
-                $this->logNotFound($request, $referer);
+                Visit::create([
+                    'ip' => $ipHash,
+                    'path' => $path,
+                    'referer' => $referer ? substr($referer, 0, 950) : null,
+                    'traffic_source' => $source,
+                    'device_type' => $device,
+                    'browser' => $browser,
+                    'session_id' => $sessionId,
+                    'response_time_ms' => $responseTime,
+                    'status_code' => $statusCode,
+                ]);
+
+                // Opportunistically prune visit logs older than 90 days (approx 1% of requests)
+                if (mt_rand(1, 100) === 1) {
+                    Visit::where('created_at', '<', now()->subDays(90))->delete();
+                    NotFoundLog::where('last_occurred_at', '<', now()->subDays(90))->delete();
+                }
+
+                if ($statusCode === 404) {
+                    $log = NotFoundLog::firstOrNew(['url' => $path]);
+                    $log->referer = $referer ? substr($referer, 0, 950) : null;
+                    $log->ip = $ipHash;
+                    $log->user_agent = substr($userAgent, 0, 500);
+                    $log->hits = ($log->exists ? $log->hits + 1 : 1);
+                    $log->last_occurred_at = now();
+                    $log->save();
+                }
+            } catch (\Throwable $e) {
+                report($e);
             }
-        } catch (\Throwable $e) {
-            report($e);
-        }
+        });
 
         return $response;
     }
@@ -118,7 +151,7 @@ class TrackVisit
         $path = '/' . ltrim($request->path(), '/');
         $log = NotFoundLog::firstOrNew(['url' => $path]);
         $log->referer = $referer ? substr($referer, 0, 950) : null;
-        $log->ip = $request->ip();
+        $log->ip = substr(hash('sha256', ($request->ip() ?? '') . config('app.key')), 0, 16);
         $log->user_agent = substr($request->userAgent() ?? '', 0, 500);
         $log->hits = ($log->exists ? $log->hits + 1 : 1);
         $log->last_occurred_at = now();

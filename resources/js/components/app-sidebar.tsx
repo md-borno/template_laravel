@@ -77,6 +77,11 @@ const mainNavItems: NavItem[] = [
         icon: PhoneCall,
     },
     {
+        title: 'Products, FAQs & Legal',
+        href: '/dashboard/pages',
+        icon: Mail,
+    },
+    {
         title: 'User Messages',
         href: '/user-messages',
         icon: MessageSquare,

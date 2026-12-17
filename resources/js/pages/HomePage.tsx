@@ -54,6 +54,18 @@ export default function HomePage({ content }: { content: any }) {
                     title="Home Page Content Manager"
                     subtitle="Customize every section of the landing page: Hero Banner, Core Capabilities & Gallery, Industries Carousel, Tech Marquee, Founded Stats, Process Steps, and SEO."
                     liveHref="/"
+                    targets={[
+                        {
+                            label: 'Home Page',
+                            url: '/',
+                            note: 'Hero, Capabilities, Industries, Tech, Stats, Process & SEO',
+                        },
+                        {
+                            label: 'Process Page',
+                            url: '/process',
+                            note: 'Shares 8-Step Process items',
+                        },
+                    ]}
                     saving={saving}
                     onSave={save}
                 />

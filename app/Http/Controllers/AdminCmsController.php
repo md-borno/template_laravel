@@ -11,6 +11,7 @@ use App\Services\MediaUploadService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -21,10 +22,15 @@ class AdminCmsController extends Controller
         'home',
         'services',
         'portfolio',
+        'products',
+        'industries',
+        'process',
         'about',
         'career',
         'blog',
         'contact',
+        'faqs',
+        'legal',
     ];
 
     public function __construct(
@@ -33,17 +39,17 @@ class AdminCmsController extends Controller
     ) {}
 
     /**
-     * Upload an image or media file from any admin editor and return its URL.
+     * Upload an image file from any admin editor and return its URL.
      */
     public function uploadMedia(Request $request): JsonResponse
     {
         $request->validate([
-            'file' => ['required', 'file', 'max:10240'], // 10 MB
+            'file' => ['required', 'image', 'mimes:jpeg,jpg,png,webp,gif', 'max:5120'], // 5 MB
             'folder' => ['nullable', 'string', 'max:40'],
         ]);
 
         $folder = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $request->input('folder', 'cms')) ?: 'cms';
-        $url = $this->media->upload($request->file('file'), $folder);
+        $url = $this->media->upload($request->file('file'), $folder, true);
 
         return response()->json(['url' => $url]);
     }
@@ -93,6 +99,8 @@ class AdminCmsController extends Controller
     public function storeService(Request $request): RedirectResponse
     {
         ServiceItem::create($this->validatedServiceData($request));
+        Cache::forget('cms_services_all');
+        Cache::forget('cms_services_active');
 
         return back();
     }
@@ -101,6 +109,8 @@ class AdminCmsController extends Controller
     {
         $data = $this->validatedServiceData($request, $service->image);
         $service->update($data);
+        Cache::forget('cms_services_all');
+        Cache::forget('cms_services_active');
 
         return back();
     }
@@ -109,6 +119,8 @@ class AdminCmsController extends Controller
     {
         $this->media->delete($service->image);
         $service->delete();
+        Cache::forget('cms_services_all');
+        Cache::forget('cms_services_active');
 
         return back();
     }
@@ -127,6 +139,7 @@ class AdminCmsController extends Controller
             'sort_order' => ['nullable', 'integer'],
             'image' => ['nullable', 'image', 'max:10240'],
             'image_url' => ['nullable', 'string', 'max:1000'],
+            'video_url' => ['nullable', 'string', 'max:1000'],
             'remove_image' => ['nullable', 'boolean'],
         ]);
 
@@ -155,6 +168,7 @@ class AdminCmsController extends Controller
             'is_active' => $request->has('is_active') ? $request->boolean('is_active') : true,
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'image' => $image,
+            'video_url' => ($validated['video_url'] ?? null) ?: null,
         ];
     }
 
@@ -173,6 +187,8 @@ class AdminCmsController extends Controller
     public function storeProject(Request $request): RedirectResponse
     {
         Project::create($this->validatedProjectData($request));
+        Cache::forget('cms_projects_active');
+        Cache::forget('cms_portfolio_active_count');
 
         return back();
     }
@@ -181,6 +197,8 @@ class AdminCmsController extends Controller
     {
         $data = $this->validatedProjectData($request, $project->image);
         $project->update($data);
+        Cache::forget('cms_projects_active');
+        Cache::forget('cms_portfolio_active_count');
 
         return back();
     }
@@ -189,6 +207,8 @@ class AdminCmsController extends Controller
     {
         $this->media->delete($project->image);
         $project->delete();
+        Cache::forget('cms_projects_active');
+        Cache::forget('cms_portfolio_active_count');
 
         return back();
     }
@@ -210,6 +230,7 @@ class AdminCmsController extends Controller
             'sort_order' => ['nullable', 'integer'],
             'image' => ['nullable', 'image', 'max:10240'],
             'image_url' => ['nullable', 'string', 'max:1000'],
+            'video_url' => ['nullable', 'string', 'max:1000'],
             'remove_image' => ['nullable', 'boolean'],
         ]);
 
@@ -248,6 +269,7 @@ class AdminCmsController extends Controller
             'is_active' => $request->has('is_active') ? $request->boolean('is_active') : true,
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'image' => $image,
+            'video_url' => ($validated['video_url'] ?? null) ?: null,
         ];
     }
 
@@ -351,6 +373,20 @@ class AdminCmsController extends Controller
         return back();
     }
 
+    public function downloadResume(JobApplication $application): \Symfony\Component\HttpFoundation\Response
+    {
+        $path = $this->media->resolvePrivatePath($application->resume_url);
+        if ($path) {
+            return response()->download($path, basename($path));
+        }
+
+        if ($application->resume_url && str_starts_with($application->resume_url, 'https://')) {
+            return redirect()->away($application->resume_url);
+        }
+
+        abort(404, 'Resume file not found.');
+    }
+
     // -------------------------------------------------------------------------
     // Contact Page Management
     // -------------------------------------------------------------------------
@@ -359,6 +395,17 @@ class AdminCmsController extends Controller
     {
         return Inertia::render('admin/ContactManager', [
             'content' => $this->cms->get('contact'),
+        ]);
+    }
+
+    public function extraPages(): Response
+    {
+        return Inertia::render('admin/ExtraPagesManager', [
+            'products' => $this->cms->get('products'),
+            'industries' => $this->cms->get('industries'),
+            'process' => $this->cms->get('process'),
+            'faqs' => $this->cms->get('faqs'),
+            'legal' => $this->cms->get('legal'),
         ]);
     }
 }

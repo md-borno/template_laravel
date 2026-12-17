@@ -116,38 +116,59 @@ export default function SiteNavbar() {
                     className="overflow-hidden rounded-[14px] border border-[#DCE4F0] bg-white text-[#0F172A] shadow-[0_8px_30px_rgba(15,23,42,0.06)]"
                 >
                     {/* top bar */}
-                    <div className="flex h-[60px] items-center justify-between px-4">
-                        <button
-                            ref={toggleRef}
-                            type="button"
-                            onClick={() => setOpen((o) => !o)}
-                            aria-expanded={open}
-                            aria-controls="mega-panel"
-                            className="flex items-center gap-3 text-[22px] font-medium tracking-tight text-[#0F172A] hover:text-[#004DEB] transition"
-                        >
-                            <span
-                                className="relative block h-4 w-6"
-                                aria-hidden="true"
+                    <div className="flex h-[56px] sm:h-[60px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-4">
+                        <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+                            <button
+                                ref={toggleRef}
+                                type="button"
+                                onClick={() => setOpen((o) => !o)}
+                                aria-expanded={open}
+                                aria-controls="mega-panel"
+                                className="flex items-center gap-2 text-[15px] font-medium tracking-tight text-[#0F172A] hover:text-[#004DEB] transition shrink-0"
                             >
-                                <span className="mn-bar mn-bar1 absolute inset-x-0 top-[3px] h-[1.5px] bg-current" />
-                                <span className="mn-bar mn-bar2 absolute inset-x-0 top-[9px] h-[1.5px] bg-current" />
-                            </span>
-                            {menuLabel}
-                        </button>
+                                <span
+                                    className="relative block h-4 w-5"
+                                    aria-hidden="true"
+                                >
+                                    <span className="mn-bar mn-bar1 absolute inset-x-0 top-[3px] h-[1.5px] bg-current" />
+                                    <span className="mn-bar mn-bar2 absolute inset-x-0 top-[9px] h-[1.5px] bg-current" />
+                                </span>
+                                <span className="lg:hidden">{menuLabel}</span>
+                            </button>
 
-                        <Link
-                            href="/"
-                            className="mn-logo-fx relative flex items-center justify-end overflow-hidden rounded-md px-1 py-0.5"
-                        >
-                            <img
-                                src={logoUrl}
-                                alt={logoAlt}
-                                width={172}
-                                height={32}
-                                referrerPolicy="no-referrer"
-                                className="h-8 w-auto object-contain"
-                            />
-                        </Link>
+                            <Link
+                                href="/"
+                                className="mn-logo-fx relative flex items-center overflow-hidden rounded-md px-1 py-0.5 shrink-0"
+                            >
+                                <img
+                                    src={logoUrl}
+                                    alt={logoAlt}
+                                    width={172}
+                                    height={32}
+                                    referrerPolicy="no-referrer"
+                                    className="h-6 sm:h-7 w-auto object-contain"
+                                />
+                            </Link>
+                        </div>
+
+                        {/* <div className="hidden lg:flex items-center gap-5 text-sm font-medium text-[#0F172A]">
+                            <Link href="/" className="hover:text-[#004DEB] transition">Home</Link>
+                            <Link href="/about-us" className="hover:text-[#004DEB] transition">About</Link>
+                            <Link href="/services" className="hover:text-[#004DEB] transition">Services</Link>
+                            <Link href="/products" className="hover:text-[#004DEB] transition">Products</Link>
+                            <Link href="/portfolio" className="hover:text-[#004DEB] transition">Portfolio</Link>
+                            <Link href="/blog" className="hover:text-[#004DEB] transition">Insights</Link>
+                            <Link href="/contact-us" className="hover:text-[#004DEB] transition">Contact</Link>
+                        </div> */}
+
+                        <div className="flex items-center">
+                            <Link
+                                href="/contact-us"
+                                className="hidden sm:inline-flex h-10 items-center rounded-lg bg-[#004DEB] px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0038B8]"
+                            >
+                                Book Free Consultation
+                            </Link>
+                        </div>
                     </div>
 
                     {/* mega panel */}
@@ -353,8 +374,8 @@ function MenuLink({ item, i }: { item: NavItem; i: number }) {
 }
 
 const css = `
-.mn-wrap { --ease: cubic-bezier(.76,0,.24,1); width: min(860px, calc(100vw - 24px)); transition: width .6s var(--ease) .6s; }
-.mn-wrap[data-open="true"] { width: min(1400px, calc(100vw - 24px)); transition: width .6s var(--ease) 0s; }
+.mn-wrap { --ease: cubic-bezier(.76,0,.24,1); width: min(1140px, calc(100vw - 20px)); transition: width .6s var(--ease) .6s; }
+.mn-wrap[data-open="true"] { width: min(1400px, calc(100vw - 20px)); transition: width .6s var(--ease) 0s; }
 
 .mn-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease) 0s; }
 .mn-wrap[data-open="true"] .mn-panel { grid-template-rows: 1fr; transition: grid-template-rows .7s var(--ease) .55s; }

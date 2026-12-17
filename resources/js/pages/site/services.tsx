@@ -1,8 +1,8 @@
 import { Link } from '@inertiajs/react';
 import SiteNavbar from '@/components/site-navbar';
 import SiteFooter from '@/components/site-footer';
-import FooterContent from '@/components/footer-content';
 import Seo from '@/components/seo';
+import ServicesMorphBanner from '@/components/services-morph-banner';
 import { DynamicCmsIcon } from '@/lib/cms-icons';
 import { resolveImageUrl } from '@/lib/image-url';
 import { ArrowRight } from 'lucide-react';
@@ -48,15 +48,14 @@ export default function Services({
             <Seo title={seoTitle} description={seoDescription} />
             <SiteNavbar />
 
-            <main className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
-                <div className="mx-auto max-w-3xl text-center">
-                    <h1 className="text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl">
-                        {heading}
-                    </h1>
-                    <p className="mt-4 text-lg text-[#64748B]">{subtitle}</p>
-                </div>
+            <ServicesMorphBanner
+                heading={heading}
+                subtitle={subtitle}
+                ctaHref={ctaButtonHref}
+            />
 
-                <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <main className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {services.map((svc, i) => (
                         <div
                             key={svc.id ?? i}
@@ -67,7 +66,7 @@ export default function Services({
                             }`}
                         >
                             {svc.tag && (
-                                <span className="absolute top-6 right-6 z-10 inline-block rounded-full bg-[#EAB308] px-3 py-1 text-xs font-bold text-[#0F172A] shadow-xs">
+                                <span className="absolute top-6 right-6 z-10 inline-block rounded-full bg-[#EAF2FF] border border-[#DCE4F0] px-3 py-1 text-xs font-bold text-[#004DEB]">
                                     {svc.tag}
                                 </span>
                             )}
@@ -98,10 +97,10 @@ export default function Services({
                             </div>
                             <div className="mt-8 pt-4 border-t border-[#DCE4F0]">
                                 <Link
-                                    href={svc.link_url || '/contact-us'}
+                                    href={`/services/${svc.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`}
                                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#004DEB] transition-colors hover:text-[#0038B8]"
                                 >
-                                    {svc.link_text || 'Learn more'}{' '}
+                                    View service details{' '}
                                     <ArrowRight className="h-4 w-4" />
                                 </Link>
                             </div>
@@ -132,7 +131,6 @@ export default function Services({
                 </div>
             </main>
 
-            <FooterContent />
             <SiteFooter />
         </div>
     );

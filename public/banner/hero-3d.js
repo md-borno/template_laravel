@@ -191,8 +191,8 @@ window.CodlexaHero3D = function (root) {
   const P=[];for(let i=0;i<320;i++)P.push({r:.08+Math.random()**.7*.5,a:Math.random()*6.283,s:(.001+Math.random()*.004)*(Math.random()<.5?-1:1),z:.4+Math.random()*1.8,o:.2+Math.random()*.8});
   (function f(){
     if(!alive)return;t++;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
-    const isMob=(W/DPR)<=640;
-    const cx=isMob?W*.5:W*.55,cy=isMob?H*.6:(H*.51+36*DPR),u=isMob?W:Math.min(W,Math.max(400,(H-80*DPR)*2.04));
+    const isMob=(W/DPR)<=900;
+    const cx=isMob?W*.5:W*.55,cy=isMob?H*.64:(H*.51+36*DPR),u=isMob?W:Math.min(W,Math.max(400,(H-80*DPR)*2.04),1800*DPR);
     rings.forEach(([r,tilt,sp],i)=>{
       x.save();x.translate(cx,cy);x.rotate(-.35);x.scale(1,.55);
       x.strokeStyle='rgba(0,208,244,.16)';x.lineWidth=1.2;x.beginPath();x.arc(0,0,r*u,0,6.283);x.stroke();

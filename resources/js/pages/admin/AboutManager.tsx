@@ -33,6 +33,13 @@ export default function AboutManager({ content }: { content: any }) {
                     title="About Us Content Manager"
                     subtitle="Customize the 3D spatial About Us page: Hero, Metrics, Architectural Capabilities, AI Simulator Lab, Tech Stack, Bottom CTA, and SEO."
                     liveHref="/about-us"
+                    targets={[
+                        {
+                            label: 'About Us Page',
+                            url: '/about-us',
+                            note: 'Hero, Metrics, Pillars, Tech Stack, CTA & SEO',
+                        },
+                    ]}
                     saving={saving}
                     onSave={save}
                 />

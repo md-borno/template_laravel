@@ -44,8 +44,12 @@
             // Default SEO tags (Home / Global)
             $pageTitle = data_get($pageContent, 'seo_title') ?: data_get($globalSettings, 'default_seo_title', 'CODLEXA | Modern Software & Digital Engineering Solutions');
             $pageDescription = data_get($pageContent, 'seo_description') ?: data_get($globalSettings, 'default_seo_description', 'Empowering businesses with custom software development, modern web applications, scalable cloud architecture, and high-performance engineering from CODLEXA.');
-            $ogRaw = data_get($globalSettings, 'og_image', 'icon/CodLexa_icon.png');
+            $ogRaw = data_get($globalSettings, 'og_image');
+            if (!$ogRaw || $ogRaw === '/icon/CodLexa_icon.png') {
+                $ogRaw = 'og-image.png';
+            }
             $pageImage = str_starts_with((string) $ogRaw, 'http') ? $ogRaw : asset(ltrim((string) $ogRaw, '/'));
+            $pageImageAlt = $appName . ' — ' . $pageTitle;
             $pageType = 'website';
             $breadcrumbs = [
                 ['name' => 'Home', 'url' => $baseUrl],
@@ -90,9 +94,8 @@
                     'datePublished' => $postCreated ? (is_string($postCreated) ? $postCreated : $postCreated->toIso8601String()) : null,
                     'dateModified' => $postUpdated ? (is_string($postUpdated) ? $postUpdated : $postUpdated->toIso8601String()) : null,
                     'author' => [
-                        '@type' => 'Organization',
-                        'name' => 'CODLEXA Engineering',
-                        'url' => $baseUrl,
+                        '@type' => 'Person',
+                        'name' => data_get($props, 'post.author_name') ?: $appName,
                     ],
                     'publisher' => [
                         '@type' => 'Organization',
@@ -108,76 +111,185 @@
                         '@id' => $currentUrl,
                     ],
                 ];
-            } elseif ($component === 'site/services') {
-                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Software Engineering & Cloud Services | CODLEXA';
-                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Discover our full-suite services: custom software engineering, modern web app development, UI/UX design, cloud architecture, and strategic IT consulting.';
-                $breadcrumbs[] = ['name' => 'Services', 'url' => $currentUrl];
-
-                // Service & FAQ Schema
+            } elseif ($component === 'site/service-detail') {
+                $serviceSlug = (string) data_get($props, 'slug', '');
+                $serviceSeoMap = [
+                    'custom-software-development' => [
+                        'title' => 'Custom Software Development | Codlexa',
+                        'desc' => 'Bespoke web applications, internal workflow systems, portals, and APIs built cleanly around your business operations.',
+                        'name' => 'Custom Software Development',
+                    ],
+                    'ai-intelligent-automation' => [
+                        'title' => 'AI & Intelligent Automation | Codlexa',
+                        'desc' => 'Practical AI assistants, structured data extraction, and workflow automation with human review and consent-first design.',
+                        'name' => 'AI & Intelligent Automation',
+                    ],
+                    'saas-product-development' => [
+                        'title' => 'SaaS & Product Development | Codlexa',
+                        'desc' => 'Multi-tenant SaaS platforms, subscription billing, role-based access, and scalable product engineering from MVP to launch.',
+                        'name' => 'SaaS & Product Development',
+                    ],
+                    'websites-e-commerce' => [
+                        'title' => 'Websites & E-commerce | Codlexa',
+                        'desc' => 'Fast, SEO-ready business websites, landing pages, and e-commerce storefronts engineered for conversion and clarity.',
+                        'name' => 'Websites & E-commerce',
+                    ],
+                    'ui-ux-digital-product-design' => [
+                        'title' => 'UI/UX & Digital Product Design | Codlexa',
+                        'desc' => 'Clean, accessible user interfaces, product wireframes, and design systems crafted for everyday usability.',
+                        'name' => 'UI/UX & Digital Product Design',
+                    ],
+                    'cloud-deployment-support' => [
+                        'title' => 'Cloud, Deployment & Support | Codlexa',
+                        'desc' => 'Production server setup, HTTPS, automated backups, monitoring, and ongoing maintenance for dependable operations.',
+                        'name' => 'Cloud, Deployment & Support',
+                    ],
+                ];
+                $matchedService = $serviceSeoMap[$serviceSlug] ?? null;
+                $pageTitle = $matchedService['title'] ?? 'Software Engineering & AI Automation Services | Codlexa';
+                $pageDescription = $matchedService['desc'] ?? 'Six core services from Codlexa: Custom Software Development, AI & Intelligent Automation, SaaS & Product Development, Websites & E-commerce, UI/UX Design, and Cloud Support.';
+                $breadcrumbs[] = ['name' => 'Services', 'url' => $baseUrl . '/services'];
+                if ($matchedService) {
+                    $breadcrumbs[] = ['name' => $matchedService['name'], 'url' => $currentUrl];
+                }
                 $schemas[] = [
                     '@context' => 'https://schema.org',
                     '@type' => 'Service',
-                    'serviceType' => 'Custom Software Engineering & Web Development',
+                    'name' => $matchedService['name'] ?? 'Custom Software Development & AI Automation',
+                    'description' => $pageDescription,
                     'provider' => [
                         '@type' => 'Organization',
                         'name' => $appName,
                         'url' => $baseUrl,
                     ],
-                    'areaServed' => 'Worldwide',
-                    'hasOfferCatalog' => [
-                        '@type' => 'OfferCatalog',
-                        'name' => 'Software Engineering Offerings',
-                        'itemListElement' => [
-                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Custom Software Engineering']],
-                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Modern Web Application Development']],
-                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Cloud Architecture & DevOps']],
-                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'UI/UX Design Systems']],
-                        ],
-                    ],
                 ];
+            } elseif ($component === 'site/services') {
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Software Engineering & AI Automation Services | Codlexa';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Six core services from Codlexa: Custom Software Development, AI & Intelligent Automation, SaaS & Product Development, Websites & E-commerce, UI/UX Design, and Cloud Support.';
+                $breadcrumbs[] = ['name' => 'Services', 'url' => $baseUrl . '/services'];
 
                 $schemas[] = [
                     '@context' => 'https://schema.org',
-                    '@type' => 'FAQPage',
-                    'mainEntity' => [
-                        [
-                            '@type' => 'Question',
-                            'name' => 'What technologies does CODLEXA specialize in?',
-                            'acceptedAnswer' => [
-                                '@type' => 'Answer',
-                                'text' => 'CODLEXA specializes in full-stack web and enterprise development using Laravel, React, TypeScript, Tailwind CSS, Node.js, and modern cloud infrastructures.',
-                            ],
-                        ],
-                        [
-                            '@type' => 'Question',
-                            'name' => 'How does CODLEXA approach new software projects?',
-                            'acceptedAnswer' => [
-                                '@type' => 'Answer',
-                                'text' => 'We utilize an agile engineering methodology with sprint-based milestones, continuous integration, transparent updates, and robust automated testing.',
-                            ],
+                    '@type' => 'Service',
+                    'serviceType' => 'Custom Software Development & AI Automation',
+                    'provider' => [
+                        '@type' => 'Organization',
+                        'name' => $appName,
+                        'url' => $baseUrl,
+                    ],
+                    'hasOfferCatalog' => [
+                        '@type' => 'OfferCatalog',
+                        'name' => 'Codlexa Core Services',
+                        'itemListElement' => [
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Custom Software Development']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'AI & Intelligent Automation']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'SaaS & Product Development']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Websites & E-commerce']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'UI/UX & Digital Product Design']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Cloud, Deployment & Support']],
                         ],
                     ],
                 ];
-            } elseif ($component === 'site/portfolio') {
-                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Client Projects & Engineering Portfolio | CODLEXA';
-                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Explore our featured case studies, enterprise applications, and modern digital products built with scalable architecture and precision engineering.';
-                $breadcrumbs[] = ['name' => 'Portfolio', 'url' => $currentUrl];
+            } elseif ($component === 'site/portfolio' || $component === 'site/products') {
+                $activeSlug = (string) data_get($props, 'activeSlug', '');
+                if ($component === 'site/products' && $activeSlug !== '') {
+                    $matchedProduct = collect(data_get($pageContent, 'items', []))
+                        ->first(fn ($item) => data_get($item, 'slug') === $activeSlug);
+                    if ($matchedProduct) {
+                        $pName = data_get($matchedProduct, 'name', 'Codlexa Product');
+                        $pageTitle = $pName . ' | Codlexa Products';
+                        $pageDescription = \Illuminate\Support\Str::limit(
+                            (string) (data_get($matchedProduct, 'summary') ?: data_get($matchedProduct, 'tagline') ?: ''),
+                            155
+                        );
+                        $pImg = data_get($matchedProduct, 'image');
+                        if ($pImg) {
+                            $pageImage = str_starts_with((string) $pImg, 'http') ? $pImg : asset(ltrim((string) $pImg, '/'));
+                        }
+                        $breadcrumbs[] = ['name' => 'Products', 'url' => $baseUrl . '/products'];
+                        $breadcrumbs[] = ['name' => $pName, 'url' => $currentUrl];
+                        $schemas[] = [
+                            '@context' => 'https://schema.org',
+                            '@type' => 'SoftwareApplication',
+                            'name' => $pName,
+                            'applicationCategory' => 'BusinessApplication',
+                            'operatingSystem' => 'Web',
+                            'description' => $pageDescription,
+                            'url' => $currentUrl,
+                        ];
+                    } else {
+                        $pageTitle = data_get($pageContent, 'seo_title') ?: 'Products & Portfolio | Codlexa Doctor, Camview & Balcony Garden';
+                        $pageDescription = data_get($pageContent, 'seo_description') ?: 'Explore Codlexa’s real products: Codlexa Doctor clinic software, Camview multi-branch CCTV & AI surveillance, and Balcony Garden.';
+                        $breadcrumbs[] = ['name' => 'Products & Portfolio', 'url' => $currentUrl];
+                    }
+                } else {
+                    $pageTitle = data_get($pageContent, 'seo_title') ?: 'Products & Portfolio | Codlexa Doctor, Camview & Balcony Garden';
+                    $pageDescription = data_get($pageContent, 'seo_description') ?: 'Explore Codlexa’s real products: Codlexa Doctor clinic software, Camview multi-branch CCTV & AI surveillance, and Balcony Garden.';
+                    $breadcrumbs[] = ['name' => 'Products & Portfolio', 'url' => $currentUrl];
+                }
+            } elseif ($component === 'site/industries') {
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Industries & Solutions | Codlexa';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'How Codlexa supports Healthcare, Security & Surveillance, Retail, Manufacturing, Education, Real Estate, Agriculture & Gardening, and E-commerce SMEs.';
+                $breadcrumbs[] = ['name' => 'Industries', 'url' => $currentUrl];
+            } elseif ($component === 'site/process') {
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Our 8-Step Delivery Process | Codlexa';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Transparent 8-step software delivery process and ongoing support model.';
+                $breadcrumbs[] = ['name' => 'Our Process', 'url' => $currentUrl];
+            } elseif ($component === 'site/faqs') {
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Frequently Asked Questions | Codlexa';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Answers about Codlexa Doctor pricing, Camview camera compatibility, custom software setup, data security, training, support, and cancellation.';
+                $breadcrumbs[] = ['name' => 'FAQs', 'url' => $currentUrl];
+                $faqEntities = [];
+                foreach ((array) data_get($pageContent, 'groups', []) as $grp) {
+                    foreach ((array) data_get($grp, 'items', []) as $qa) {
+                        if (!empty($qa['q']) && !empty($qa['a'])) {
+                            $faqEntities[] = [
+                                '@type' => 'Question',
+                                'name' => $qa['q'],
+                                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa['a']],
+                            ];
+                        }
+                    }
+                }
+                if (count($faqEntities) > 0) {
+                    $schemas[] = [
+                        '@context' => 'https://schema.org',
+                        '@type' => 'FAQPage',
+                        'mainEntity' => $faqEntities,
+                    ];
+                }
             } elseif ($component === 'site/about-us') {
-                $pageTitle = data_get($pageContent, 'seo_title') ?: 'About CODLEXA | Our Mission, Vision & Engineering Team';
-                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Learn about CODLEXA\'s mission, engineering excellence, and the dedicated software developers building scalable digital systems for modern businesses.';
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'About Codlexa | Mission, Vision, Values & Philosophy';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Learn about Codlexa’s mission, vision, AI-age philosophy, founder-led approach, and the real products we build in Bangladesh.';
                 $breadcrumbs[] = ['name' => 'About Us', 'url' => $currentUrl];
             } elseif ($component === 'site/career') {
-                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Careers at CODLEXA | Join Our Software Engineering Team';
-                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Build your career with CODLEXA. Explore open positions for software engineers, frontend developers, and product creators in a high-growth tech environment.';
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Careers at Codlexa | Join Our Team';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Explore careers at Codlexa. See how we work, what we value, and submit a general application.';
                 $breadcrumbs[] = ['name' => 'Careers', 'url' => $currentUrl];
             } elseif ($component === 'site/blog') {
-                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Tech Blog & Engineering Insights | CODLEXA';
-                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Stay ahead with in-depth articles on software architecture, modern web development, engineering practices, and digital technology trends from CODLEXA.';
-                $breadcrumbs[] = ['name' => 'Blog', 'url' => $currentUrl];
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Insights & Guides | Codlexa';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Practical articles from Codlexa on clinic digitisation, multi-branch surveillance visibility, and AI automation for SMEs.';
+                $breadcrumbs[] = ['name' => 'Insights', 'url' => $currentUrl];
             } elseif ($component === 'site/contact-us') {
-                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Contact CODLEXA | Start Your Next Software Project';
-                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Connect with CODLEXA today. Discuss your software project requirements, request a consultation, or partner with our expert engineering team.';
+                $pageTitle = data_get($pageContent, 'seo_title') ?: 'Get a Free Consultation | Contact Codlexa';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Contact Codlexa in Dhaka, Bangladesh. Email codlexa.info@gmail.com or call/WhatsApp +880 1706-144654.';
                 $breadcrumbs[] = ['name' => 'Contact Us', 'url' => $currentUrl];
+            } elseif ($component === 'site/legal') {
+                $docKey = (string) data_get($props, 'doc', 'privacy');
+                $legalMeta = [
+                    'privacy' => ['Privacy Policy', 'How Codlexa collects, uses, and protects your personal and business information.'],
+                    'cookies' => ['Cookie Policy', 'How Codlexa uses essential cookies and consent-gated analytics cookies.'],
+                    'terms' => ['Terms of Service', 'Terms governing the use of Codlexa websites, products, and software services.'],
+                    'refund' => ['Refund Policy', 'Refund and cancellation terms for Codlexa Doctor subscriptions and custom software projects.'],
+                    'disclaimer' => ['Disclaimer', 'Important disclaimers regarding AI-assisted tools, medical workflows, and product usage.'],
+                    'acceptable-use' => ['Acceptable Use Policy', 'Permitted and prohibited uses of Codlexa platforms, APIs, and surveillance tools.'],
+                    'ip-notice' => ['Intellectual Property Notice', 'Copyright, trademarks, and ownership rights for Codlexa software and brand assets.'],
+                ];
+                $legalTitle = data_get($pageContent, "{$docKey}.title") ?: ($legalMeta[$docKey][0] ?? 'Legal Notice');
+                $legalDesc = $legalMeta[$docKey][1] ?? 'Legal policy and compliance information from Codlexa.';
+                $pageTitle = $legalTitle . ' | Codlexa';
+                $pageDescription = $legalDesc;
+                $breadcrumbs[] = ['name' => $legalTitle, 'url' => $currentUrl];
             }
 
             // Global Organization Schema
@@ -203,11 +315,6 @@
                 '@type' => 'WebSite',
                 'name' => $appName,
                 'url' => $baseUrl,
-                'potentialAction' => [
-                    '@type' => 'SearchAction',
-                    'target' => $baseUrl . '/blog?q={search_term_string}',
-                    'query-input' => 'required name=search_term_string',
-                ],
             ];
 
             // BreadcrumbList Schema
@@ -230,38 +337,37 @@
         @endphp
 
         <!-- Primary Meta Tags -->
-        <meta name="title" content="{{ $pageTitle }}">
-        <meta name="description" content="{{ $pageDescription }}">
-        <link rel="canonical" href="{{ $currentUrl }}">
+        <meta inertia="description" name="description" content="{{ $pageDescription }}">
+        <link inertia="canonical" rel="canonical" href="{{ $currentUrl }}">
 
         <!-- Robots Meta Tag -->
         @if($isPrivate)
-            <meta name="robots" content="noindex, nofollow">
+            <meta inertia="robots" name="robots" content="noindex, nofollow">
         @else
-            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+            <meta inertia="robots" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
         @endif
 
-        <!-- Open Graph / Facebook / Messenger / WhatsApp -->
-        <meta property="og:type" content="{{ $pageType }}">
-        <meta property="og:site_name" content="{{ $appName }}">
-        <meta property="og:url" content="{{ $currentUrl }}">
-        <meta property="og:title" content="{{ $pageTitle }}">
-        <meta property="og:description" content="{{ $pageDescription }}">
-        <meta property="og:image" content="{{ $pageImage }}">
-        <meta property="og:image:secure_url" content="{{ $pageImage }}">
-        <meta property="og:image" content="{{ asset('icon/CodLexa.png') }}">
-        <meta property="og:image:secure_url" content="{{ asset('icon/CodLexa.png') }}">
-        <meta property="og:image:type" content="image/png">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-        <meta property="og:image:alt" content="{{ $pageTitle }}">
+        <!-- Open Graph -->
+        <meta inertia="og:type" property="og:type" content="{{ $pageType }}">
+        <meta inertia="og:locale" property="og:locale" content="en_US">
+        <meta inertia="og:site_name" property="og:site_name" content="{{ $appName }}">
+        <meta inertia="og:url" property="og:url" content="{{ $currentUrl }}">
+        <meta inertia="og:title" property="og:title" content="{{ $pageTitle }}">
+        <meta inertia="og:description" property="og:description" content="{{ $pageDescription }}">
+        <meta inertia="og:image" property="og:image" content="{{ $pageImage }}">
+        <meta inertia="og:image:alt" property="og:image:alt" content="{{ $pageImageAlt }}">
+        <meta inertia="og:image:width" property="og:image:width" content="1200">
+        <meta inertia="og:image:height" property="og:image:height" content="630">
 
         <!-- Twitter Card -->
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:url" content="{{ $currentUrl }}">
-        <meta name="twitter:title" content="{{ $pageTitle }}">
-        <meta name="twitter:description" content="{{ $pageDescription }}">
-        <meta name="twitter:image" content="{{ $pageImage }}">
+        <meta inertia="twitter:card" name="twitter:card" content="summary_large_image">
+        <meta inertia="twitter:title" name="twitter:title" content="{{ $pageTitle }}">
+        <meta inertia="twitter:description" name="twitter:description" content="{{ $pageDescription }}">
+        <meta inertia="twitter:image" name="twitter:image" content="{{ $pageImage }}">
+
+        @if($component === 'site/home')
+            <link rel="preload" as="script" href="/banner/three.min.js">
+        @endif
 
         <!-- Structured Data (JSON-LD) for Search Engines & AI Crawlers -->
         @foreach($schemas as $schema)

@@ -3,7 +3,6 @@ import Seo from '@/components/seo';
 import { useState } from 'react';
 import SiteNavbar from '@/components/site-navbar';
 import SiteFooter from '@/components/site-footer';
-import FooterContent from '@/components/footer-content';
 import {
     Briefcase,
     CheckCircle2,
@@ -45,6 +44,8 @@ export default function Career({
         portfolio: string;
         resume: File | null;
         message: string;
+        consent: boolean;
+        website: string;
     }>({
         career_job_id: null,
         job_title: 'General Application',
@@ -54,6 +55,8 @@ export default function Career({
         portfolio: '',
         resume: null,
         message: '',
+        consent: false as boolean,
+        website: '',
     });
 
     const selectRole = (job: Job | null) => {
@@ -504,6 +507,27 @@ export default function Career({
                                     />
                                 </div>
 
+                                <label className="flex items-start gap-2.5 text-xs text-[#475569]">
+                                    <input
+                                        type="checkbox"
+                                        checked={data.consent}
+                                        onChange={(e) => setData('consent', e.target.checked)}
+                                        required
+                                        className="mt-0.5 rounded border-[#DCE4F0]"
+                                    />
+                                    <span>
+                                        I consent to Codlexa storing my application and CV privately for hiring review under our{' '}
+                                        <a href="/privacy" className="font-semibold text-[#004DEB] underline">
+                                            Privacy Policy
+                                        </a>.
+                                    </span>
+                                </label>
+                                {errors.consent && (
+                                    <p className="mt-1 text-xs font-semibold text-red-600">
+                                        {errors.consent}
+                                    </p>
+                                )}
+
                                 <button
                                     type="submit"
                                     disabled={processing}
@@ -520,7 +544,6 @@ export default function Career({
                 </div>
             </section>
 
-            <FooterContent />
             <SiteFooter />
         </div>
     );

@@ -26,6 +26,7 @@ interface ProjectRecord {
     tag: string | null;
     description: string;
     image: string | null;
+    video_url: string | null;
     accent: string;
     link_text: string;
     link_url: string;
@@ -75,6 +76,7 @@ export default function PortfolioManager({
             is_active: boolean;
             image: File | null;
             image_url: string;
+            video_url: string;
             remove_image: boolean;
         }>({
             title: '',
@@ -91,6 +93,7 @@ export default function PortfolioManager({
             is_active: true,
             image: null,
             image_url: '',
+            video_url: '',
             remove_image: false,
         });
 
@@ -122,6 +125,7 @@ export default function PortfolioManager({
             is_active: p.is_active !== false,
             image: null,
             image_url: '',
+            video_url: p.video_url || '',
             remove_image: false,
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -174,6 +178,18 @@ export default function PortfolioManager({
                     title="Portfolio & Projects Manager"
                     subtitle="Add, edit, reorder, and upload project screenshots/images for your portfolio showcase."
                     liveHref="/portfolio"
+                    targets={[
+                        {
+                            label: 'Portfolio Page',
+                            url: '/portfolio',
+                            note: 'All projects, case studies & SEO',
+                        },
+                        {
+                            label: 'Home Page',
+                            url: '/',
+                            note: 'Featured portfolio showcase',
+                        },
+                    ]}
                     saving={tab === 'settings' ? savingPage : undefined}
                     onSave={
                         tab === 'settings'
@@ -411,6 +427,26 @@ export default function PortfolioManager({
                                         </div>
                                     </div>
                                 </div>
+
+                                <CmsField
+                                    label="Project Demo Video Link (YouTube, Vimeo, Google Drive, or MP4)"
+                                    hint="Optional: paste a YouTube (youtube.com/watch?v=... or youtu.be/...), Vimeo, Google Drive share link, or direct .mp4 URL to embed a playable video on the Portfolio page."
+                                >
+                                    <input
+                                        type="url"
+                                        placeholder="https://www.youtube.com/watch?v=..."
+                                        className={cmsInputClass}
+                                        value={data.video_url}
+                                        onChange={(e) =>
+                                            setData('video_url', e.target.value)
+                                        }
+                                    />
+                                    {errors.video_url && (
+                                        <p className="mt-1 text-xs font-bold text-red-600">
+                                            {errors.video_url}
+                                        </p>
+                                    )}
+                                </CmsField>
 
                                 <div className="grid gap-4 sm:grid-cols-3">
                                     <CmsField label="Fallback Gradient Style">

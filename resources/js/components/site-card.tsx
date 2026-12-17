@@ -261,7 +261,7 @@ export default function SiteCard({ data }: { data?: SiteIndustriesData }) {
                                 aria-hidden={set !== 0}
                             >
                                 <div className="pc-img">
-                                    {c.image && (
+                                    {c.image ? (
                                         <img
                                             src={resolveImageUrl(c.image)}
                                             alt={`${c.title} industry solutions`}
@@ -269,6 +269,12 @@ export default function SiteCard({ data }: { data?: SiteIndustriesData }) {
                                             loading="lazy"
                                             decoding="async"
                                         />
+                                    ) : (
+                                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#004DEB] via-[#007FF5] to-[#00D0F4] p-6 text-center text-white">
+                                            <span className="text-lg font-extrabold tracking-tight">
+                                                {c.title}
+                                            </span>
+                                        </div>
                                     )}
                                 </div>
                                 <div className="pc-info">
@@ -299,7 +305,7 @@ const css = `
 .pc-header h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 700; color: #0F172A; line-height: 1.2; margin: 0; }
 .pc-header h2 span { color: #3B82F6; }
 
-.pc-track { --w: clamp(280px, 36vw, 420px); display: flex; align-items: center; overflow-x: auto;
+.pc-track { --w: clamp(235px, 36vw, 420px); display: flex; align-items: center; overflow-x: auto;
   padding: 40px 0 72px 0; scrollbar-width: none; cursor: grab; user-select: none; overscroll-behavior-x: contain; }
 .pc-track::-webkit-scrollbar { display: none; }
 .pc-track.pc-dragging { cursor: grabbing; }

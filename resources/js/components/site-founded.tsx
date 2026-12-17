@@ -95,10 +95,10 @@ export interface SiteFoundedData {
 }
 
 const DEFAULT_STATS: FoundedStat[] = [
-    { from: 2020, to: 2025, label: 'Year Founded' },
+    { from: 2025, to: 2025, label: 'Year Founded' },
     { from: 0, to: 3, label: 'Own Products Built' },
     { from: 0, to: 6, label: 'Core Services' },
-    { from: 0, to: 8, label: 'Industries Served' },
+    { from: 0, to: 8, label: 'Target Industries' },
 ];
 
 function StatItem({
@@ -145,11 +145,11 @@ function StatItem({
 const SiteFounded = ({ data }: { data?: SiteFoundedData }) => {
     const { ref, inView } = useInView<HTMLElement>(0.25);
 
-    const headingLine1 = data?.heading_line1 ?? 'Born in 2025.';
-    const headingGradient = data?.heading_gradient ?? 'Built for the Future.';
+    const headingLine1 = data?.heading_line1 ?? 'Founded in 2025.';
+    const headingGradient = data?.heading_gradient ?? 'Technology That Works for People.';
     const description =
         data?.description ??
-        'Founded at the intersection of AI and enterprise technology, we started with a simple mission: to eliminate tech waste and accelerate digital transformation for forward-thinking brands. Since our inception in 2025, we have grown from a lean startup team into a global powerhouse of innovators.';
+        'Based in Dhaka, Bangladesh and serving both local and international clients, Codlexa builds practical, accessible software that handles complexity behind the scenes so business owners, doctors, and teams can focus on important work.';
     const stats = data?.stats ?? DEFAULT_STATS;
 
     return (

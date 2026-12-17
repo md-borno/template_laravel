@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\Project;
 use App\Services\CmsContentService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -44,7 +45,11 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => $globalSettings['site_name'] ?? config('app.name'),
             'siteSettings' => $globalSettings,
-            'portfolioCount' => fn () => Project::where('is_active', true)->count(),
+            'portfolioCount' => fn () => Cache::remember(
+                'cms_portfolio_active_count',
+                3600,
+                fn () => Project::where('is_active', true)->count()
+            ),
             'auth' => [
                 'user' => $request->user(),
             ],

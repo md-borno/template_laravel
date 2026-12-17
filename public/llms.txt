@@ -1,36 +1,38 @@
-# CODLEXA
+# Codlexa
 
-> Transforming ambitious ideas into modern, scalable digital solutions.
+> Code + Logic + Excellence + AI — AI for everyday life.
 
-CODLEXA is a software engineering and technology consulting company specializing in custom software development, modern web applications, scalable cloud infrastructure, and user-centered digital experiences. We engineer resilient systems using industry-leading stacks including Laravel, React, TypeScript, Tailwind CSS, and cloud platforms.
+Codlexa is an AI-powered software and product company based in Dhaka, Bangladesh, serving local and international clients. We turn manual, scattered business processes into simple digital systems and build practical products for healthcare, multi-branch security, and e-commerce.
 
-## Core Capabilities & Services
+## Real Products
 
-- **Custom Software Engineering**: Full-cycle software development tailored to complex business requirements and high-concurrency environments.
-- **Modern Web Application Development**: Building interactive, reactive, and lightning-fast web applications using React, Inertia.js, and modern APIs.
-- **Cloud Infrastructure & DevOps**: Automated CI/CD pipelines, containerization, microservices architecture, and cloud management.
-- **UI/UX Design & Spatial Systems**: Clean, human-centered product design, design systems, and responsive interfaces.
-- **IT Consulting & Technology Modernization**: Migrating legacy platforms to modern architectures, improving performance, and securing data.
+- **Codlexa Doctor** (`https://doctor.codlexa.com`): Clinic and doctor practice management software — appointments, live patient queue, QR-verified digital prescriptions, medical records/EMR, billing, pharmacy, lab reports, online consultation, and patient-owned Personal Health records. Published plans: Solo Doctor ৳1,999/month, Clinic ৳4,999/month, Multi-Chamber ৳12,999/month (yearly billing = 2 months free). Assistive AI lab-report summaries are doctor-reviewed and consent-recorded.
+- **Camview** (demo via `https://codlexa.com/contact-us`): Multi-branch CCTV and AI surveillance — all branches' cameras on one screen, live grid, camera map, person detection, cross-camera appearance-based visitor tracking, staff activity & presence reports, recording & playback, zone alerts, and audit logs. No face recognition and no biometric identification.
+- **Balcony Garden** (`https://garden.codlexa.com`): Community gardening platform and online marketplace for balcony/rooftop gardeners.
 
-## Key Links & Resources
+## Six Core Services
 
-- [Home](https://codlexa.com/): Overview of our engineering philosophy, core competencies, and technology ecosystem.
-- [Services](https://codlexa.com/services): In-depth look at our engineering services, technology stack, and delivery methodology.
-- [Portfolio](https://codlexa.com/portfolio): Showcase of delivered client projects, enterprise web applications, and case studies.
-- [About Us](https://codlexa.com/about-us): Company story, mission, engineering values, and our multidisciplinary team.
-- [Career](https://codlexa.com/career): Open engineering, design, and product management opportunities at CODLEXA.
-- [Blog](https://codlexa.com/blog): Technical articles, architectural breakdowns, engineering insights, and tech perspectives.
-- [Contact Us](https://codlexa.com/contact-us): Get in touch with our solutions architects to discuss projects, partnerships, or consultations.
+- **Custom Software Development** (`https://codlexa.com/services/custom-software-development`)
+- **AI & Intelligent Automation** (`https://codlexa.com/services/ai-intelligent-automation`)
+- **SaaS & Product Development** (`https://codlexa.com/services/saas-product-development`)
+- **Websites & E-commerce** (`https://codlexa.com/services/websites-e-commerce`)
+- **UI/UX & Digital Product Design** (`https://codlexa.com/services/ui-ux-digital-product-design`)
+- **Cloud, Deployment & Support** (`https://codlexa.com/services/cloud-deployment-support`)
 
-## Technology Ecosystem
+## Key Pages
 
-- **Backend**: Laravel, PHP 8.3+, REST APIs, GraphQL, Redis, MySQL, PostgreSQL
-- **Frontend**: React 19, TypeScript, Inertia.js, Tailwind CSS v4, Vite
-- **Testing & Quality**: Pest, PHPUnit, Static Analysis (Larastan/PHPStan), Automated CI
-- **DevOps & Cloud**: Docker, Linux, Nginx/Apache, AWS/GCP, Google Drive API
+- [Home](https://codlexa.com/)
+- [Products & Case Studies](https://codlexa.com/products)
+- [Services](https://codlexa.com/services)
+- [Industries](https://codlexa.com/industries)
+- [Delivery Process](https://codlexa.com/process)
+- [About Us](https://codlexa.com/about-us)
+- [FAQs](https://codlexa.com/faqs)
+- [Insights](https://codlexa.com/blog)
+- [Contact / Get a Free Consultation](https://codlexa.com/contact-us)
 
-## Contact & Inquiries
+## Contact
 
-- **Website**: https://codlexa.com
-- **Inquiries**: https://codlexa.com/contact-us
-
+- **Email**: codlexa.info@gmail.com
+- **Phone / WhatsApp**: +880 1706-144654
+- **Location**: Kuril Bishwa Road, Dhaka, Bangladesh

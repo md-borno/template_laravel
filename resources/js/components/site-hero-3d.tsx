@@ -18,7 +18,7 @@ function loadScript(src: string): Promise<void> {
     const promise = new Promise<void>((resolve, reject) => {
         const el = document.createElement('script');
         el.src = src;
-        el.async = false;
+        el.async = true;
         el.onload = () => resolve();
         el.onerror = () => {
             scriptCache.delete(src);
