@@ -31,6 +31,12 @@ Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/{post}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/contact-us', [ContactUsController::class, 'index'])->name('contact-us');
 Route::post('/contact-us', [ContactUsController::class, 'store'])->name('contact-us.store');
+Route::get('/faqs', fn () => \Inertia\Inertia::render('site/faqs'))->name('faqs');
+Route::get('/privacy', fn () => \Inertia\Inertia::render('site/legal', ['doc' => 'privacy']))->name('privacy');
+Route::get('/cookies', fn () => \Inertia\Inertia::render('site/legal', ['doc' => 'cookies']))->name('cookies');
+Route::get('/terms', fn () => \Inertia\Inertia::render('site/legal', ['doc' => 'terms']))->name('terms');
+Route::get('/refund-policy', fn () => \Inertia\Inertia::render('site/legal', ['doc' => 'refund']))->name('refund-policy');
+Route::get('/disclaimer', fn () => \Inertia\Inertia::render('site/legal', ['doc' => 'disclaimer']))->name('disclaimer');
 
 // Authenticated Admin Dashboard Routes
 Route::middleware(['auth', 'verified'])->group(function () {

@@ -47,7 +47,7 @@ export default function Portfolio({
             <main className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
                 <div className="mx-auto max-w-3xl text-center">
                     {badge && (
-                        <span className="inline-block rounded-full bg-[#FFFBEB] px-4 py-1 text-xs font-bold tracking-wider text-[#713F12] uppercase border border-[#EAB308]/40 mb-4">
+                        <span className="inline-block rounded-full bg-[#EAF2FF] px-4 py-1 text-xs font-bold tracking-wider text-[#004DEB] uppercase border border-[#DCE4F0] mb-4">
                             {badge}
                         </span>
                     )}

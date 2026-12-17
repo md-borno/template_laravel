@@ -8,27 +8,30 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
         title: 'Services',
         links: [
             { label: 'All Services', href: '/services' },
-            { label: 'Web Development', href: '/services' },
-            { label: 'Custom Software', href: '/services' },
-            { label: 'Cloud Architecture', href: '/services' },
+            { label: 'Custom Software Development', href: '/services' },
+            { label: 'AI & Intelligent Automation', href: '/services' },
+            { label: 'SaaS & Product Development', href: '/services' },
+            { label: 'Websites & E-commerce', href: '/services' },
         ],
     },
     {
-        title: 'Company',
+        title: 'Company & Products',
         links: [
+            { label: 'Products & Portfolio', href: '/portfolio' },
             { label: 'About Us', href: '/about-us' },
-            { label: 'Portfolio & Projects', href: '/portfolio' },
+            { label: 'FAQs', href: '/faqs' },
+            { label: 'Insights', href: '/blog' },
             { label: 'Careers', href: '/career' },
-            { label: 'Blog & Insights', href: '/blog' },
-            { label: 'Contact Us', href: '/contact-us' },
         ],
     },
     {
-        title: 'Connect',
+        title: 'Contact & Legal',
         links: [
-            { label: 'GitHub', href: 'https://github.com/codlexa', external: true },
-            { label: 'LinkedIn', href: 'https://linkedin.com/company/codlexa', external: true },
-            { label: 'Facebook', href: 'https://facebook.com/', external: true },
+            { label: 'Get a Free Consultation', href: '/contact-us' },
+            { label: '+880 1706-144654 (WhatsApp)', href: 'tel:+8801706144654', external: true },
+            { label: 'Privacy Policy', href: '/privacy' },
+            { label: 'Terms of Service', href: '/terms' },
+            { label: 'Refund & Cancellation', href: '/refund-policy' },
         ],
     },
 ];
@@ -65,8 +68,8 @@ export default function FooterContent() {
 
     const tagline =
         footer.tagline ??
-        'We design and build fast, reliable software for businesses that want to grow online.';
-    const email = footer.email ?? 'hello@codlexa.com';
+        'Code + Logic + Excellence + AI — turning manual, scattered business work into simple digital systems.';
+    const email = footer.email ?? 'codlexa.info@gmail.com';
     const columns: FooterColumn[] = Array.isArray(footer.columns)
         ? footer.columns
         : DEFAULT_COLUMNS;

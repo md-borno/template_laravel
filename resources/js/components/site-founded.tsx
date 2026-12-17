@@ -95,10 +95,10 @@ export interface SiteFoundedData {
 }
 
 const DEFAULT_STATS: FoundedStat[] = [
-    { from: 2000, to: 2025, label: 'Year Founded' },
-    { from: 0, to: 50, suffix: '+', label: 'Global Partners' },
-    { from: 0, to: 100, suffix: '%', label: 'Bootstrapped' },
-    { from: 0, to: 24, suffix: '/7', label: 'Innovation Cycle' },
+    { from: 2020, to: 2025, label: 'Year Founded' },
+    { from: 0, to: 3, label: 'Own Products Built' },
+    { from: 0, to: 6, label: 'Core Services' },
+    { from: 0, to: 8, label: 'Industries Served' },
 ];
 
 function StatItem({

@@ -16,8 +16,12 @@ export default function SiteFooter() {
     )
         ? footer.bottom_links
         : [
+              { label: 'FAQs', href: '/faqs' },
               { label: 'Privacy', href: '/privacy' },
+              { label: 'Cookies', href: '/cookies' },
               { label: 'Terms', href: '/terms' },
+              { label: 'Refunds', href: '/refund-policy' },
+              { label: 'Disclaimer', href: '/disclaimer' },
           ];
 
     const footerRef = useRef<HTMLElement>(null);

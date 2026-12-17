@@ -187,14 +187,12 @@
                 'name' => $appName,
                 'url' => $baseUrl,
                 'logo' => asset('icon/CodLexa.png'),
-                'description' => 'Modern software engineering, custom digital solutions, cloud architecture, and web development.',
-                'sameAs' => [
-                    'https://github.com/codlexa',
-                    'https://linkedin.com/company/codlexa',
-                ],
+                'description' => 'Code + Logic + Excellence + AI — turning manual, scattered business processes into simple digital systems.',
                 'contactPoint' => [
                     '@type' => 'ContactPoint',
                     'contactType' => 'customer service',
+                    'email' => 'codlexa.info@gmail.com',
+                    'telephone' => '+8801706144654',
                     'url' => $baseUrl . '/contact-us',
                 ],
             ];

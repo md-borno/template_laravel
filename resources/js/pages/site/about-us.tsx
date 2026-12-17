@@ -353,7 +353,7 @@ function InteractiveEngineConsole({
     activeAgents: 14,
     throughput: '3,840 req/sec',
     inferenceTime: '11.4 ms',
-    clusterHealth: '99.99%',
+    clusterHealth: 'Active',
   });
 
   const [logs, setLogs] = useState([
@@ -417,7 +417,7 @@ function InteractiveEngineConsole({
         activeAgents: 24,
         throughput: '9,450 transactions/sec',
         inferenceTime: '4.1 ms',
-        clusterHealth: '99.999%',
+        clusterHealth: 'Verified',
       });
       setLogs((prev) => [
         `[POS-SYNC] 45 offline terminal transaction logs committed to central ledger.`,
@@ -536,58 +536,58 @@ export default function App({ content }: { content?: any }) {
 
   const defaultCapabilities = [
     {
-      title: 'Modern Full-Stack & Next.js Platforms',
-      badge: 'Next.js 15 / React 19',
-      icon: 'Globe',
+      title: 'Our Mission',
+      badge: 'Simplify Work',
+      icon: 'Sparkles',
       glow: 'cyan',
       image: '',
-      desc: 'Bespoke web applications engineered with Edge SSR, reactive visual architectures, instantaneous Core Web Vitals, and head-turning animations.',
-      stack: ['Server Actions', 'Headless eCommerce', 'Speed Index 100%'],
+      desc: 'Simplify life and transform how businesses and individuals work through intelligent technology, automation, and practical software that removes repetitive manual tasks.',
+      stack: ['Human Creativity + AI', 'Accessible Systems', 'Meaningful Outcomes'],
     },
     {
-      title: 'Enterprise Core: HRM & CRM Systems',
-      badge: '.NET Core & Laravel 12',
-      icon: 'Database',
+      title: 'Our Vision',
+      badge: 'Seamless Future',
+      icon: 'Globe',
       glow: 'indigo',
       image: '',
-      desc: 'Mission-critical software engineered to automate multi-branch human resources, payroll pipelines, automated client acquisition, and telemetry.',
-      stack: ['Multi-tenant DB', 'Biometric Sync', 'Role-based RBAC'],
+      desc: 'A future where technology works seamlessly in the background and makes everyday life simpler—trusted for intelligent, reliable, and impactful solutions.',
+      stack: ['People First', 'Quiet Reliability', 'Long-Term Value'],
     },
     {
-      title: 'Industrial-Strength POS & ERP Software',
-      badge: 'Real-time Distributed SQL',
-      icon: 'Boxes',
-      glow: 'purple',
-      image: '',
-      desc: 'Full cycle enterprise automation: point-of-sale registers with offline-first capabilities, real-time warehouse inventory sync, and live ledger balancing.',
-      stack: ['Hardware Peripherals', 'Offline Ledger', 'Supply Telemetry'],
-    },
-    {
-      title: 'Autonomous AI Agents & Swarm Bots',
-      badge: 'PyTorch / LangChain / RAG',
-      icon: 'Bot',
+      title: 'Our Values',
+      badge: 'How We Work',
+      icon: 'ShieldCheck',
       glow: 'emerald',
       image: '',
-      desc: 'Custom-built artificial intelligence: multi-agent collaborative task bots, proprietary model fine-tuning (LoRA), and zero-leakage RAG search.',
-      stack: ['Private 70B Models', 'Vector Databases', 'Zero-latency Bots'],
+      desc: 'Innovation, simplicity, integrity, and excellence. We take ownership, communicate honestly, and build systems we are proud to support long-term.',
+      stack: ['Honesty & Transparency', 'Take Ownership', 'Continuous Learning'],
     },
     {
-      title: 'Algorithmic Search & Semantic SEO',
-      badge: 'Knowledge Graphs / Core Web',
-      icon: 'Zap',
+      title: 'Founder-Led Advantage',
+      badge: 'Direct Involvement',
+      icon: 'Users',
+      glow: 'purple',
+      image: '',
+      desc: 'As a startup, we work closely with every client, listen directly, move fast, and keep solutions simple and affordable instead of forcing complicated enterprise bloat.',
+      stack: ['Faster Decisions', 'Personal Support', 'Practical Pricing'],
+    },
+    {
+      title: 'AI-Age Philosophy',
+      badge: 'Beyond Coding Hours',
+      icon: 'Cpu',
       glow: 'amber',
       image: '',
-      desc: 'Technical search domination engineered right into your application code. Automated structured schema, fast server hydration, and conversion pipelines.',
-      stack: ['JSON-LD Graphs', 'Dynamic SSG', 'Inbound Velocity'],
+      desc: 'AI keeps cutting raw coding cost. Businesses still need partners who understand the problem, design the complete solution, manage security, and own the result.',
+      stack: ['Problem Understanding', 'End-to-End Ownership', 'Human QA'],
     },
     {
-      title: 'High-Resiliency Cloud Architecture',
-      badge: 'AWS / Docker / Kubernetes',
-      icon: 'ShieldCheck',
+      title: 'Implemented Security',
+      badge: 'Verified Controls',
+      icon: 'Database',
       glow: 'rose',
       image: '',
-      desc: 'Cloud deployments with auto-healing container topologies, SOC2-ready encryption, real-time telemetry alerting, and zero-downtime rolling deploys.',
-      stack: ['Zero-Trust Mesh', 'Kubernetes Clusters', 'Continuous CI/CD'],
+      desc: 'HTTPS in transit, role-based access control, 2FA/passkeys for staff, phone OTP for patients, chamber/branch data separation, audit logs, and daily backups.',
+      stack: ['RBAC & 2FA', 'Consent-Based Sharing', 'No Face Recognition'],
     },
   ];
 
@@ -598,28 +598,28 @@ export default function App({ content }: { content?: any }) {
   const metrics = Array.isArray(content?.metrics)
     ? content.metrics
     : [
-        { label: 'Enterprise Systems Built', value: '250+', detail: 'Running global corporate operations' },
-        { label: 'Autonomous Tasks Run/Mo', value: '4.8M', detail: 'Executed across active agent swarms' },
-        { label: 'Guaranteed System Uptime', value: '99.99%', detail: 'Zero-fault distributed architecture' },
-        { label: 'Average Client ROI Multiple', value: '5.2x', detail: 'In operation throughput efficiency' },
+        { label: 'Year Founded', value: '2025', detail: 'Dhaka, Bangladesh' },
+        { label: 'Real Products', value: '3', detail: 'Healthcare, Security & E-commerce' },
+        { label: 'Core Services', value: '6', detail: 'Focused, outcome-driven delivery' },
+        { label: 'Delivery Workflow', value: '8 Steps', detail: 'Discovery to ongoing support' },
       ];
 
   const technologies = Array.isArray(content?.technologies)
     ? content.technologies
     : [
-        { name: 'Next.js 15', role: 'Full-stack Edge UI', category: 'Frontend' },
-        { name: 'Laravel 12', role: 'Microservice API', category: 'Backend' },
-        { name: '.NET 9 (C#)', role: 'Enterprise Core', category: 'High Scale' },
-        { name: 'PyTorch / Python', role: 'Deep Learning', category: 'AI & Models' },
-        { name: 'LangChain & RAG', role: 'Agent Swarms', category: 'Automation' },
-        { name: 'PostgreSQL & Redis', role: 'Vector & Telemetry', category: 'Data Layer' },
+        { name: 'Laravel / PHP', role: 'Backend & APIs', category: 'Core Stack' },
+        { name: 'React + TypeScript', role: 'Interactive UI', category: 'Frontend' },
+        { name: 'Tailwind CSS', role: 'Design Systems', category: 'UI/UX' },
+        { name: 'MySQL / PostgreSQL', role: 'Structured Data', category: 'Database' },
+        { name: 'AI + Human QA', role: 'Assistive Workflows', category: 'Automation' },
+        { name: 'Cloud & Backups', role: 'Hosting & Monitoring', category: 'Operations' },
       ];
 
   return (
     <div className="relative min-h-screen bg-white font-sans text-slate-900 selection:bg-indigo-600 selection:text-white overflow-x-hidden">
       <Seo
-        title={content?.seo_title || 'About CODLEXA | Our Mission, Vision & Engineering Team'}
-        description={content?.seo_description || "Learn about CODLEXA's mission, engineering excellence, and the dedicated software developers building scalable digital systems for modern businesses."}
+        title={content?.seo_title || 'About Codlexa | Mission, Vision, Values & Philosophy'}
+        description={content?.seo_description || 'Learn about Codlexa’s mission, vision, AI-age philosophy, founder-led approach, and the real products we build in Bangladesh.'}
       />
       {/* Pristine Light Interactive 3D Canvas */}
       <SiteNavbar/>
@@ -643,9 +643,9 @@ export default function App({ content }: { content?: any }) {
             delay={220}
           >
             <h1 className="mt-8 text-5xl font-black tracking-tight text-slate-950 sm:text-7xl lg:text-8xl leading-none">
-              {content?.hero_heading_line1 ?? 'We Build The Engine'} <br />
+              {content?.hero_heading_line1 ?? 'People Should Not Work Around Technology —'} <br />
               <span className="bg-gradient-to-r from-[#004DEB] via-[#007FF5] to-[#00D0F4] bg-clip-text text-transparent">
-                {content?.hero_heading_gradient ?? 'That Scales Your Business'}
+                {content?.hero_heading_gradient ?? 'Technology Should Work for People.'}
               </span>
             </h1>
           </SpatialReveal>
@@ -657,7 +657,7 @@ export default function App({ content }: { content?: any }) {
           >
             <p className="mx-auto mt-8 max-w-3xl text-lg text-slate-600 sm:text-2xl font-normal leading-relaxed">
               {content?.hero_description ??
-                'We eliminate disjointed vendors. One partner for high-converting Next.js platforms, mission-critical HRM, CRM, POS & ERP systems, and autonomous AI Agents & Fine-Tuned Models.'}
+                'In the AI age, Codlexa’s value is not lines of code—it is the business problem solved. We design, integrate, secure, and maintain practical digital systems and intelligent products.'}
             </p>
           </SpatialReveal>
 
@@ -861,29 +861,29 @@ export default function App({ content }: { content?: any }) {
               )}
 
               <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-black text-slate-950 sm:text-6xl tracking-tight leading-tight">
-                {content?.cta_heading ?? "Let's Engineer Software That Actually Scales Your Bottom Line."}
+                {content?.cta_heading ?? 'Have a Manual Process That Needs a Simple Digital System?'}
               </h2>
 
               <p className="mx-auto mt-6 max-w-xl text-slate-600 text-base sm:text-lg leading-relaxed">
                 {content?.cta_description ??
-                  'Whether you need a custom POS and HRM suite, high-speed Next.js application, or private AI models trained on your business data—we build it right the first time.'}
+                  'Book a free consultation with Codlexa. We will listen to how your business works today and propose a practical, honest path forward.'}
               </p>
 
               <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                {(content?.cta_primary_text ?? 'Start Your Project') && (
+                {(content?.cta_primary_text ?? 'Get a Free Consultation') && (
                   <a
                     href={content?.cta_primary_href ?? '/contact-us'}
                     className="rounded-2xl bg-[#004DEB] px-9 py-4 font-bold text-white shadow-lg shadow-[#004DEB]/30 transition-all duration-300 hover:bg-[#0038B8] hover:scale-105 hover:shadow-2xl"
                   >
-                    {content?.cta_primary_text ?? 'Start Your Project'}
+                    {content?.cta_primary_text ?? 'Get a Free Consultation'}
                   </a>
                 )}
-                {(content?.cta_secondary_text ?? 'Book Technical Discovery') && (
+                {(content?.cta_secondary_text ?? 'See Our Products') && (
                   <a
-                    href={content?.cta_secondary_href ?? 'tel:+18005550199'}
+                    href={content?.cta_secondary_href ?? '/portfolio'}
                     className="rounded-2xl border border-[#DCE4F0] bg-white/90 px-8 py-4 font-semibold text-slate-800 shadow-sm backdrop-blur-xl transition hover:border-[#00D0F4] hover:bg-[#EAF2FF]"
                   >
-                    {content?.cta_secondary_text ?? 'Book Technical Discovery'}
+                    {content?.cta_secondary_text ?? 'See Our Products'}
                   </a>
                 )}
               </div>

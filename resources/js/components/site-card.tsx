@@ -19,68 +19,68 @@ export interface SiteIndustriesData {
 
 const DEFAULT_CARDS: IndustryCard[] = [
     {
-        title: 'EdTech',
+        title: 'Healthcare',
         description:
-            'LMS solutions built with Moodle: live classes, assessments, compliance & reporting to empower learners.',
-        link_text: 'Learn More',
-        link_url: '/services',
-        image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=600',
+            'Doctors, clinics, diagnostic centres and small hospitals—replacing paper serials and registers with Codlexa Doctor.',
+        link_text: 'Explore Solutions',
+        link_url: '/portfolio',
+        image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=600',
     },
     {
-        title: 'Fintech',
+        title: 'Security & Surveillance',
         description:
-            'Secure, scalable fintech & blockchain platforms built to transform payments, lending, and risk management.',
-        link_text: 'Learn More',
-        link_url: '/services',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600',
+            'Multi-branch CCTV businesses monitoring 10–100+ cameras across locations on one screen with Camview.',
+        link_text: 'Explore Solutions',
+        link_url: '/portfolio',
+        image: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&q=80&w=600',
     },
     {
-        title: 'E-Commerce',
+        title: 'Retail & Showrooms',
         description:
-            'Transform your store with certified nopCommerce themes, plugins & custom apps for speed, UX & conversion.',
-        link_text: 'Learn More',
-        link_url: '/services',
-        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=600',
-    },
-    {
-        title: 'Pharma',
-        description:
-            'Regulation-first pharma & healthcare software: compliant platforms supporting HCPs, education & analytics.',
-        link_text: 'Learn More',
-        link_url: '/services',
-        image: 'https://images.unsplash.com/photo-1532187863486-abf9db6147d5?auto=format&fit=crop&q=80&w=600',
-    },
-    {
-        title: 'Telecom',
-        description:
-            'Enterprise-grade telecom applications that scale securely to serve millions with reliability & speed.',
-        link_text: 'Learn More',
-        link_url: '/services',
-        image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=600',
-    },
-    {
-        title: 'Retail',
-        description:
-            'Smart retail systems streamlining inventory, customer journeys & omnichannel sales for business growth.',
-        link_text: 'Learn More',
+            'Chains with multiple locations needing unified billing, branch visibility, staff presence and customer tracking.',
+        link_text: 'Explore Services',
         link_url: '/services',
         image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=600',
     },
     {
-        title: 'Software/ITES',
+        title: 'Manufacturing & Garments',
         description:
-            'Cutting-edge custom software & IT-enabled solutions solving complex problems with innovation & agility.',
-        link_text: 'Learn More',
+            'Factories, warehouses and production units needing operational dashboards, attendance and multi-site oversight.',
+        link_text: 'Explore Services',
         link_url: '/services',
-        image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600',
+        image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600',
     },
     {
-        title: 'Startups',
+        title: 'Education',
         description:
-            'Lean, fast-moving digital builds for startups: MVPs, product-market fit & scalable tech from day one.',
-        link_text: 'Learn More',
+            'Schools, colleges and training institutes digitising admissions, student records, notifications and campus visibility.',
+        link_text: 'Explore Services',
         link_url: '/services',
-        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32d7?auto=format&fit=crop&q=80&w=600',
+        image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=600',
+    },
+    {
+        title: 'Real Estate & Housing',
+        description:
+            'Housing societies and property managers automating billing, visitor logs, maintenance requests and alerts.',
+        link_text: 'Explore Services',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=600',
+    },
+    {
+        title: 'Agriculture & Gardening',
+        description:
+            'Nurseries, plant sellers and home-gardening brands connecting with urban gardeners through Balcony Garden.',
+        link_text: 'Explore Solutions',
+        link_url: '/portfolio',
+        image: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=600',
+    },
+    {
+        title: 'E-commerce & SMEs',
+        description:
+            'Growing businesses needing custom web applications, admin dashboards, online ordering and workflow automation.',
+        link_text: 'Explore Services',
+        link_url: '/services',
+        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=600',
     },
 ];
 
@@ -89,8 +89,8 @@ const SPEED = 40;
 const RESUME_AFTER = 1500;
 
 export default function SiteCard({ data }: { data?: SiteIndustriesData }) {
-    const headingLine1 = data?.heading_line1 ?? 'Industries We Power';
-    const headingHighlight = data?.heading_highlight ?? 'with Innovation';
+    const headingLine1 = data?.heading_line1 ?? 'Industries We Serve';
+    const headingHighlight = data?.heading_highlight ?? 'with Practical Systems';
     const rawCards =
         Array.isArray(data?.cards) && data!.cards.length > 0
             ? data!.cards

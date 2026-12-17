@@ -12,15 +12,16 @@ type NavItem = {
 
 const defaultProducts: NavItem[] = [
     { label: 'Home', href: '/' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Services', href: '/services', badge: 'NEW' },
-    { label: 'Contact', href: '/contact-us' },
+    { label: 'Services', href: '/services', badge: '6 CORE' },
+    { label: 'Products & Portfolio', href: '/portfolio' },
+    { label: 'Get a Free Consultation', href: '/contact-us' },
 ];
 
 const defaultExplore: NavItem[] = [
-    { label: 'Portfolio', href: '/portfolio', show_count: true },
     { label: 'About Us', href: '/about-us' },
-    { label: 'Career', href: '/career', badge: 'HIRING' },
+    { label: 'Careers', href: '/career' },
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms of Service', href: '/terms' },
 ];
 
 const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
@@ -50,8 +51,8 @@ export default function SiteNavbar() {
     )
         ? nav.col1_bottom_links
         : [
-              { label: 'Docs', href: '/blog' },
-              { label: 'FAQ', href: '/services' },
+              { label: 'FAQs', href: '/faqs' },
+              { label: 'Insights', href: '/blog' },
           ];
 
     const col2Title = nav.col2_title ?? 'Explore';
@@ -62,18 +63,14 @@ export default function SiteNavbar() {
         count: item.show_count ? portfolioCount : item.count,
     }));
 
-    const socials = nav.socials ?? {
-        linkedin: '#',
-        instagram: '#',
-        twitter: '#',
-    };
+    const socials = nav.socials ?? {};
 
     const promo = nav.promo ?? {
-        kicker: 'START',
-        badge: 'FEATURED',
-        title: 'Featured Project',
+        kicker: 'LIVE PRODUCT',
+        badge: 'HEALTHCARE',
+        title: 'Codlexa Doctor',
         image: '',
-        button_text: 'More info',
+        button_text: 'See Our Products',
         button_href: '/portfolio',
     };
 

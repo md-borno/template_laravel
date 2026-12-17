@@ -20,54 +20,86 @@ export interface SiteProcessData {
 const DEFAULT_STEPS: ProcessStep[] = [
     {
         id: '01',
-        title: 'AI-Powered Discovery Audit',
-        subtitle: 'Zero-risk assessment, tailored roadmap',
+        title: 'Discovery & Understanding',
+        subtitle: 'Business & workflow clarity',
         items: [
-            'Free 60-min strategy session to analyze your tech stack',
-            'AI-driven scoping tool estimates time/cost savings',
-            'Receive a GDPR/ISO 2701-compliant project blueprint',
+            'Understand your business model, goals, and daily bottlenecks',
+            'Map target users, roles, and real operational requirements',
         ],
     },
     {
         id: '02',
-        title: 'Hybrid Team Onboarding',
-        subtitle: 'Right talent + AI tools from day one',
+        title: 'Analysis & Planning',
+        subtitle: 'Scope, architecture & timeline',
         items: [
-            'Match with vetted engineers (800+ experts)',
-            'AI-augmented sprint planning for 30% faster kickoff',
-            'Dedicated PM + automated progress dashboards',
+            'Define clear scope, deliverables, milestones, and budget',
+            'Design system architecture and integration plan before coding',
         ],
     },
     {
         id: '03',
-        title: 'Build with AI Guardrails',
-        subtitle: 'Code, test, deploy—smarter',
+        title: 'UI/UX Design & Prototyping',
+        subtitle: 'Usable, clean interfaces',
         items: [
-            'AI pair-programming assistants (70% faster dev)',
-            'Self-healing test suites (99.9% reliability)',
-            'Real-time compliance checks (ISO 27001 baked in)',
+            'Map user journeys, wireframes, and visual design systems',
+            'Build interactive prototypes for early feedback',
         ],
     },
     {
         id: '04',
-        title: 'Scale with Confidence',
-        subtitle: 'Your growth, automated',
+        title: 'Development & Engineering',
+        subtitle: 'Reliable full-stack build',
         items: [
-            'AI-optimized cloud deployment',
-            'Continuous performance monitoring + predictive scaling',
-            '90-day post-launch support with AI-driven analytics',
+            'Build with proven technologies like Laravel, React, and TypeScript',
+            'Regular milestone demos and transparent progress reporting',
+        ],
+    },
+    {
+        id: '05',
+        title: 'Testing & QA',
+        subtitle: 'Functionality, security & reliability',
+        items: [
+            'Test core workflows, access controls, and mobile responsiveness',
+            'Verify performance, compatibility, and data validation',
+        ],
+    },
+    {
+        id: '06',
+        title: 'Deployment & Launch',
+        subtitle: 'Production setup',
+        items: [
+            'Configure production hosting, HTTPS, and daily backup schedules',
+            'Smooth go-live ready for real users',
+        ],
+    },
+    {
+        id: '07',
+        title: 'Handover & Knowledge Transfer',
+        subtitle: 'Training & documentation',
+        items: [
+            'Complete documentation and secure credential handover',
+            'User training and operational guidance for your team',
+        ],
+    },
+    {
+        id: '08',
+        title: 'Ongoing Support & Improvement',
+        subtitle: 'Maintain, monitor & evolve',
+        items: [
+            'Bug fixing, security updates, and database maintenance',
+            'Feature enhancements and guidance via phone, WhatsApp, and email',
         ],
     },
 ];
 
 const SiteProcess = ({ data }: { data?: SiteProcessData }) => {
-    const headingLine1 = data?.heading_line1 ?? 'Our Process:';
+    const headingLine1 = data?.heading_line1 ?? 'Our 8-Step Delivery Process:';
     const headingHighlight =
-        data?.heading_highlight ?? 'AI-Optimized, Transparent, Scalable';
+        data?.heading_highlight ?? 'Clear Scope, Honest Milestones';
     const description =
         data?.description ??
-        'We blend human expertise with AI precision—delivering faster outcomes without compromising security.';
-    const ctaText = data?.cta_text ?? 'Schedule a Call';
+        'Every custom project follows a documented, transparent process—so you know what is being built, when it will be tested, and how it will be supported after launch.';
+    const ctaText = data?.cta_text ?? 'Get a Free Consultation';
     const ctaHref = data?.cta_href ?? '/contact-us';
     const steps = data?.steps ?? DEFAULT_STEPS;
 

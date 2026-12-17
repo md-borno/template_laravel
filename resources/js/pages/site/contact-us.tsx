@@ -28,20 +28,12 @@ export default function ContactUs({ content }: { content?: any }) {
     const errorClass = 'mt-1.5 text-xs font-semibold text-[#DC2626]';
 
     const address =
-        content?.address ??
-        '100 Innovation Way, Suite 400\nSilicon Valley, CA 94025, USA';
-    const email = content?.email ?? 'hello@example.com';
-    const phone = content?.phone ?? '+1 (800) 555-0199';
-    const hours = content?.hours ?? 'Mon – Fri: 9:00 AM – 6:00 PM EST';
-    const socials = content?.socials ?? {
-        twitter: 'https://twitter.com',
-        linkedin: 'https://linkedin.com',
-        github: 'https://github.com',
-        instagram: 'https://instagram.com',
-    };
-    const mapEmbedUrl =
-        content?.map_embed_url ??
-        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100939.98555098464!2d-122.50764017940177!3d37.757814996609724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80859a6d00690021%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus';
+        content?.address ?? "Kuril Bishwa Road, Dhaka\nBangladesh";
+    const email = content?.email ?? 'codlexa.info@gmail.com';
+    const phone = content?.phone ?? '+880 1706-144654 (Phone / WhatsApp)';
+    const hours = content?.hours ?? 'Bangladesh & International Clients';
+    const socials = content?.socials ?? {};
+    const mapEmbedUrl = content?.map_embed_url ?? '';
 
     return (
         <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
@@ -59,18 +51,18 @@ export default function ContactUs({ content }: { content?: any }) {
 
             <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-16 sm:px-6 lg:px-8 pt-24">
                 <div className="mx-auto mb-14 max-w-2xl text-center">
-                    {(content?.badge ?? 'Get In Touch') && (
+                    {(content?.badge ?? 'Get a Free Consultation') && (
                         <span className="inline-flex rounded-full bg-[#EAF2FF] px-4 py-1 text-xs font-bold tracking-widest text-[#004DEB] uppercase border border-[#DCE4F0]">
-                            {content?.badge ?? 'Get In Touch'}
+                            {content?.badge ?? 'Get a Free Consultation'}
                         </span>
                     )}
                     <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl">
                         {content?.heading ??
-                            'Let’s talk about your next project'}
+                            'Let’s Solve Your Business Bottleneck'}
                     </h1>
                     <p className="mt-4 text-base leading-relaxed text-[#64748B] sm:text-lg">
                         {content?.description ??
-                            'Have an inquiry, an idea, or just want to say hi? Reach out and our team will get back to you within 24 hours.'}
+                            'Tell us what is manual, slow, or scattered in your workflow—or ask for a demo of Codlexa Doctor or Camview. We serve clients in Bangladesh and internationally.'}
                     </p>
                 </div>
 

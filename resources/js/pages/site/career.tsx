@@ -82,25 +82,25 @@ export default function Career({
         ? content.perks
         : [
               {
-                  title: 'High-Impact Work',
-                  desc: 'Build products used by tens of thousands of active users worldwide.',
+                  title: 'Real Product Ownership',
+                  desc: 'Work directly on live products like Codlexa Doctor, Camview, and client systems.',
               },
               {
-                  title: 'Remote-First Culture',
-                  desc: 'Work from anywhere with flexible hours and asynchronous clarity.',
+                  title: 'Direct Founder Collaboration',
+                  desc: 'Fast decisions, honest feedback, and zero unnecessary bureaucracy.',
               },
               {
-                  title: 'Continuous Growth',
-                  desc: 'Annual learning stipend, conference budgets, and mentorship.',
+                  title: 'Practical Learning',
+                  desc: 'Grow across full-stack Laravel, React, TypeScript, UI/UX, and AI workflows.',
               },
           ];
 
     const highlights: string[] = Array.isArray(content?.apply_highlights)
         ? content.apply_highlights
         : [
-              'Transparent, two-stage interview process without trivial puzzle tests',
-              'Fast feedback loop — we reply to every applicant within 72 hours',
-              'Direct interaction with senior engineering leads and architects',
+              'We evaluate problem-solving, clarity, and real work over memorised puzzles',
+              'Direct review by the founder and technical team',
+              'Honest communication on fit, expectations, and next steps',
           ];
 
     return (

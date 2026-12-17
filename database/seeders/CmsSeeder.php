@@ -8,6 +8,7 @@ use App\Models\Project;
 use App\Models\ServiceItem;
 use App\Services\CmsContentService;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 
 class CmsSeeder extends Seeder
 {
@@ -15,198 +16,134 @@ class CmsSeeder extends Seeder
     {
         $cms = app(CmsContentService::class);
 
+        // Drop all previous CMS page contents and re-seed from brief
+        PageContent::query()->delete();
         foreach ($cms->allDefaults() as $key => $defaults) {
-            PageContent::firstOrCreate(
-                ['key' => $key],
-                ['content' => $defaults]
-            );
+            PageContent::create([
+                'key' => $key,
+                'content' => $defaults,
+            ]);
+            Cache::forget("cms_page_content_{$key}");
         }
 
-        if (Project::count() === 0) {
-            $projects = [
-                [
-                    'title' => 'Nexus Cloud Enterprise Portal',
-                    'category' => 'Web Architecture',
-                    'description' => 'Scalable multi-tenant dashboard and monitoring system handling 100k+ daily transactions.',
-                    'tag' => 'Featured',
-                    'accent' => 'from-[#004DEB] to-[#007FF5]',
-                    'link_text' => 'Explore project details',
-                    'link_url' => '/contact-us',
-                    'tech_stack' => ['Laravel', 'React', 'Redis', 'AWS'],
-                    'is_featured' => true,
-                    'is_active' => true,
-                    'sort_order' => 1,
-                ],
-                [
-                    'title' => 'FinPay Decentralized Gateway',
-                    'category' => 'Fintech & Security',
-                    'description' => 'Ultra-secure payment pipeline with microsecond verification times and military-grade encryption.',
-                    'tag' => 'High Impact',
-                    'accent' => 'from-[#007FF5] to-[#00D0F4]',
-                    'link_text' => 'Explore project details',
-                    'link_url' => '/contact-us',
-                    'tech_stack' => ['Node.js', 'TypeScript', 'PostgreSQL'],
-                    'is_featured' => true,
-                    'is_active' => true,
-                    'sort_order' => 2,
-                ],
-                [
-                    'title' => 'Aero Logistics Fleet Intelligence',
-                    'category' => 'Real-time Tracking',
-                    'description' => 'IoT telemetry processing engine delivering live route optimization and condition alerting.',
-                    'tag' => 'Enterprise',
-                    'accent' => 'from-[#00D0F4] to-[#004DEB]',
-                    'link_text' => 'Explore project details',
-                    'link_url' => '/contact-us',
-                    'tech_stack' => ['Go', 'Docker', 'WebSockets'],
-                    'is_featured' => false,
-                    'is_active' => true,
-                    'sort_order' => 3,
-                ],
-                [
-                    'title' => 'Pulse Health Telemedicine Suite',
-                    'category' => 'Healthcare SaaS',
-                    'description' => 'HIPAA-compliant video consulting and patient record synchronization application.',
-                    'tag' => 'Client Success',
-                    'accent' => 'from-[#004DEB] to-[#00D0F4]',
-                    'link_text' => 'Explore project details',
-                    'link_url' => '/contact-us',
-                    'tech_stack' => ['Next.js', 'WebRTC', 'Tailwind CSS'],
-                    'is_featured' => false,
-                    'is_active' => true,
-                    'sort_order' => 4,
-                ],
-            ];
+        // Drop all previous placeholder projects and seed Codlexa's 3 real products
+        Project::query()->delete();
+        $projects = [
+            [
+                'title' => 'Codlexa Doctor',
+                'category' => 'Healthcare SaaS',
+                'description' => 'Clinic and doctor practice management software replacing paper serials and registers: appointments, live patient queue, QR-verified digital prescriptions, EMR, billing, pharmacy, lab reports, online consultation, and patient-owned records. Assistive AI lab-report summaries are doctor-reviewed and consent-recorded. Plans: Solo Doctor ৳1,999/mo · Clinic ৳4,999/mo · Multi-Chamber ৳12,999/mo (yearly billing = 2 months free).',
+                'tag' => 'Live Product',
+                'accent' => 'from-[#004DEB] to-[#00D0F4]',
+                'link_text' => 'Visit doctor.codlexa.com',
+                'link_url' => 'https://doctor.codlexa.com',
+                'tech_stack' => ['Laravel', 'React', 'TypeScript', 'MySQL', 'QR Verification'],
+                'is_featured' => true,
+                'is_active' => true,
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'Camview',
+                'category' => 'Multi-Branch CCTV & AI Surveillance',
+                'description' => 'All branches’ cameras on one screen for owners and admins managing 10–100+ cameras across locations: live grid, camera map, person detection, cross-camera appearance-based visitor tracking, staff activity & presence reports, recording & playback, zone alerts, and audit logs. Built with strict privacy: no face recognition and no biometric identification.',
+                'tag' => 'In-House Product',
+                'accent' => 'from-[#0038B8] to-[#004DEB]',
+                'link_text' => 'Request a Demo',
+                'link_url' => '/contact-us',
+                'tech_stack' => ['RTSP / Existing Cameras', 'Person Detection', 'RBAC', 'Audit Logs'],
+                'is_featured' => true,
+                'is_active' => true,
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'Balcony Garden',
+                'category' => 'Community & E-Commerce',
+                'description' => 'Community gardening platform and online marketplace for urban balcony and rooftop gardeners—featuring gardening stories and guides, plants, soil, tubs and grow bags, cash-on-delivery / WhatsApp online ordering, and seller & advertiser capabilities.',
+                'tag' => 'Live Product',
+                'accent' => 'from-[#007FF5] to-[#00D0F4]',
+                'link_text' => 'Visit garden.codlexa.com',
+                'link_url' => 'https://garden.codlexa.com',
+                'tech_stack' => ['Laravel', 'Tailwind CSS', 'E-Commerce', 'Community'],
+                'is_featured' => true,
+                'is_active' => true,
+                'sort_order' => 3,
+            ],
+        ];
 
-            foreach ($projects as $project) {
-                Project::create($project);
-            }
+        foreach ($projects as $project) {
+            Project::create($project);
         }
 
-        if (ServiceItem::count() === 0) {
-            $services = [
-                [
-                    'title' => 'Custom Software Development',
-                    'description' => 'Tailored enterprise and web solutions engineered for high performance, modularity, and scalability.',
-                    'icon' => 'Code',
-                    'is_featured' => false,
-                    'tag' => null,
-                    'link_text' => 'Learn more',
-                    'link_url' => '/contact-us',
-                    'sort_order' => 1,
-                ],
-                [
-                    'title' => 'Cloud Architecture & DevOps',
-                    'description' => 'Automated CI/CD pipelines, container orchestration, and high-availability cloud infrastructure.',
-                    'icon' => 'Cpu',
-                    'is_featured' => true,
-                    'tag' => 'Popular',
-                    'link_text' => 'Learn more',
-                    'link_url' => '/contact-us',
-                    'sort_order' => 2,
-                ],
-                [
-                    'title' => 'Web & Mobile Engineering',
-                    'description' => 'Full-stack responsive web applications and cross-platform mobile apps with seamless UX.',
-                    'icon' => 'Globe',
-                    'is_featured' => false,
-                    'tag' => null,
-                    'link_text' => 'Learn more',
-                    'link_url' => '/contact-us',
-                    'sort_order' => 3,
-                ],
-                [
-                    'title' => 'System Modernization',
-                    'description' => 'Refactor legacy codebases into modern decoupled microservices with minimal downtime.',
-                    'icon' => 'Layers',
-                    'is_featured' => false,
-                    'tag' => null,
-                    'link_text' => 'Learn more',
-                    'link_url' => '/contact-us',
-                    'sort_order' => 4,
-                ],
-                [
-                    'title' => 'Security & Compliance',
-                    'description' => 'End-to-end vulnerability audits, data encryption, and compliance-driven architecture.',
-                    'icon' => 'ShieldCheck',
-                    'is_featured' => false,
-                    'tag' => null,
-                    'link_text' => 'Learn more',
-                    'link_url' => '/contact-us',
-                    'sort_order' => 5,
-                ],
-                [
-                    'title' => 'AI & Data Integration',
-                    'description' => 'Deploy intelligent automation, LLM pipelines, and actionable predictive data models.',
-                    'icon' => 'Sparkles',
-                    'is_featured' => true,
-                    'tag' => 'Enterprise',
-                    'link_text' => 'Learn more',
-                    'link_url' => '/contact-us',
-                    'sort_order' => 6,
-                ],
-            ];
+        // Drop all previous services and seed the 6 core services
+        ServiceItem::query()->delete();
+        $services = [
+            [
+                'title' => 'Custom Software Development',
+                'description' => 'Custom business software, web applications, admin panels, management dashboards, online booking, billing & payment systems, and operational reporting—proven in Codlexa Doctor, Camview, and Balcony Garden.',
+                'icon' => 'Code',
+                'is_featured' => true,
+                'tag' => 'Core Service',
+                'link_text' => 'Get a Free Consultation',
+                'link_url' => '/contact-us',
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'AI & Intelligent Automation',
+                'description' => 'Practical AI feature integration, business process automation, and SMS, email & WhatsApp notifications—such as assistive doctor-confirmed lab-report summaries and Camview person detection.',
+                'icon' => 'Sparkles',
+                'is_featured' => true,
+                'tag' => 'Core Service',
+                'link_text' => 'Get a Free Consultation',
+                'link_url' => '/contact-us',
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'SaaS & Product Development',
+                'description' => 'End-to-end SaaS product strategy, architecture, build, launch, and iteration—backed by our experience building and operating our own healthcare, surveillance, and marketplace products.',
+                'icon' => 'Layers',
+                'is_featured' => false,
+                'tag' => 'Core Service',
+                'link_text' => 'Get a Free Consultation',
+                'link_url' => '/contact-us',
+                'sort_order' => 3,
+            ],
+            [
+                'title' => 'Websites & E-commerce',
+                'description' => 'Fast, clear company websites, landing pages, e-commerce stores, and online marketplaces with admin-editable CMS control—like Balcony Garden and codlexa.com.',
+                'icon' => 'Globe',
+                'is_featured' => false,
+                'tag' => 'Core Service',
+                'link_text' => 'Get a Free Consultation',
+                'link_url' => '/contact-us',
+                'sort_order' => 4,
+            ],
+            [
+                'title' => 'UI/UX & Digital Product Design',
+                'description' => 'Clean interface design, reusable design systems, and interactive prototypes focused on clarity for real users—demonstrated across our product interfaces.',
+                'icon' => 'LayoutGrid',
+                'is_featured' => false,
+                'tag' => 'Core Service',
+                'link_text' => 'Get a Free Consultation',
+                'link_url' => '/contact-us',
+                'sort_order' => 5,
+            ],
+            [
+                'title' => 'Cloud, Deployment & Support',
+                'description' => 'Production deployment, maintenance, technical support, database backups, performance optimisation, and direct guidance via phone, WhatsApp, and email.',
+                'icon' => 'ShieldCheck',
+                'is_featured' => false,
+                'tag' => 'Core Service',
+                'link_text' => 'Get a Free Consultation',
+                'link_url' => '/contact-us',
+                'sort_order' => 6,
+            ],
+        ];
 
-            foreach ($services as $svc) {
-                ServiceItem::create($svc);
-            }
+        foreach ($services as $svc) {
+            ServiceItem::create($svc);
         }
 
-        if (CareerJob::count() === 0) {
-            $jobs = [
-                [
-                    'title' => 'Senior Laravel Developer',
-                    'department' => 'Engineering',
-                    'location' => 'Dhaka, Bangladesh / Remote',
-                    'type' => 'Full-time',
-                    'experience' => '2–4 years',
-                    'req_code' => 'REQ-109',
-                    'description' => 'Architect scalable backend systems, develop robust REST/GraphQL APIs, and lead database optimization using modern Laravel ecosystems.',
-                    'skills' => ['Laravel', 'PHP 8.2+', 'MySQL', 'Redis', 'Docker'],
-                    'is_active' => true,
-                    'sort_order' => 1,
-                ],
-                [
-                    'title' => 'Full Stack React & Inertia Engineer',
-                    'department' => 'Engineering',
-                    'location' => 'Remote',
-                    'type' => 'Full-time',
-                    'experience' => '1–3 years',
-                    'req_code' => 'REQ-209',
-                    'description' => 'Craft responsive, accessible user interfaces using React, TypeScript, Tailwind CSS, and Inertia.js with ultra-fast page transitions.',
-                    'skills' => ['React', 'TypeScript', 'Tailwind CSS', 'Inertia.js'],
-                    'is_active' => true,
-                    'sort_order' => 2,
-                ],
-                [
-                    'title' => 'Senior UI/UX & Product Designer',
-                    'department' => 'Design',
-                    'location' => 'Remote',
-                    'type' => 'Full-time',
-                    'experience' => '2–4 years',
-                    'req_code' => 'REQ-309',
-                    'description' => 'Design intuitive digital interfaces, micro-animations, and complete design systems for enterprise SaaS and high-growth mobile applications.',
-                    'skills' => ['Figma', 'Prototyping', 'Design Systems', 'Micro-interactions'],
-                    'is_active' => true,
-                    'sort_order' => 3,
-                ],
-                [
-                    'title' => 'Cloud DevOps & Infrastructure Engineer',
-                    'department' => 'Operations',
-                    'location' => 'Remote',
-                    'type' => 'Full-time',
-                    'experience' => '2+ years',
-                    'req_code' => 'REQ-409',
-                    'description' => 'Manage automated CI/CD deployment pipelines, container orchestration, AWS/DigitalOcean cloud infrastructure, and security hardening.',
-                    'skills' => ['AWS', 'Docker', 'Kubernetes', 'CI/CD', 'Linux'],
-                    'is_active' => true,
-                    'sort_order' => 4,
-                ],
-            ];
-
-            foreach ($jobs as $job) {
-                CareerJob::create($job);
-            }
-        }
+        // Drop unconfirmed placeholder job listings (general application remains open on /career)
+        CareerJob::query()->delete();
     }
 }

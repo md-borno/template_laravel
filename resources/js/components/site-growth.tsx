@@ -21,34 +21,34 @@ export interface SiteGrowthData {
 
 const DEFAULT_CAPABILITIES: GrowthCapability[] = [
     {
-        title: 'Staff Augmentation',
+        title: 'Replace Paper, Spreadsheets & Guesswork',
         description:
-            'Instantly scale your team with vetted AI/cloud experts. Pay only for the talent you need, when you need it.',
-        icon: 'Heart',
+            'Many businesses still depend on paper registers, scattered spreadsheets, phone calls and memory. We turn messy processes into simple digital systems so teams work faster and management sees everything clearly.',
+        icon: 'Layers',
     },
     {
-        title: 'Managed Services',
+        title: 'Real Products Built & Operated',
         description:
-            'End-to-end support for your applications, infrastructure, and digital platforms—so you can shift focus from maintenance to innovation.',
-        icon: 'Users',
-    },
-    {
-        title: 'MVP Development',
-        description:
-            'Launch market-ready MVPs in 8-12 weeks. AI-accelerated builds with 40% faster iteration cycles.',
+            'We do not just sell coding hours. We have built and operate Codlexa Doctor, Camview, and Balcony Garden—giving clients a team that understands both technology and day-to-day operations.',
         icon: 'LayoutGrid',
     },
     {
-        title: 'Technology Consulting',
+        title: 'Founder-Led Startup Advantage',
         description:
-            'Cut tech waste by 30% with our strategic audits. Align tools with business goals for maximum ROI.',
-        icon: 'Cpu',
+            'As a focused startup, the founder is directly involved in every engagement—meaning faster decisions, honest communication, practical pricing, and personal support instead of bloated agency layers.',
+        icon: 'Users',
     },
     {
-        title: 'Digital Transformation',
+        title: 'Practical AI With Human Oversight',
         description:
-            'Modernize legacy systems with AI-driven automation. Achieve 50% operational efficiency gains.',
-        icon: 'Code',
+            'We integrate AI where it removes real friction—such as assistive lab-report summaries in Codlexa Doctor and person detection in Camview—always reviewed and confirmed by people.',
+        icon: 'Sparkles',
+    },
+    {
+        title: 'Security Built Into Every Product',
+        description:
+            'HTTPS in transit, role-based access control, 2FA and passkey staff login, chamber/branch data separation, audit logs, and scheduled daily backups.',
+        icon: 'ShieldCheck',
     },
 ];
 
