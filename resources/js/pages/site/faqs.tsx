@@ -81,7 +81,7 @@ export default function Faqs({
                         Still have a question about your workflow?
                     </h2>
                     <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-                        Reach us at codlexa.info@gmail.com or +880 1706-144654 (phone / WhatsApp).
+                        Reach us at info@codlexa.com or +880 1706-144654 (phone / WhatsApp).
                     </p>
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
                         <Link

@@ -38,11 +38,11 @@ export default function Legal({
     const docs = content?.docs ?? {};
     const page: LegalDoc = docs[doc] ??
         docs.privacy ?? {
-            title: 'Privacy Policy',
-            subtitle: 'How Codlexa collects, uses, retains, and protects information.',
-            description: 'Codlexa legal policy.',
-            sections: [],
-        };
+        title: 'Privacy Policy',
+        subtitle: 'How Codlexa collects, uses, retains, and protects information.',
+        description: 'Codlexa legal policy.',
+        sections: [],
+    };
 
     return (
         <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
@@ -76,11 +76,10 @@ export default function Legal({
                         <Link
                             key={tab.key}
                             href={tab.href}
-                            className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold border transition ${
-                                doc === tab.key
+                            className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold border transition ${doc === tab.key
                                     ? 'bg-[#004DEB] text-white border-[#004DEB]'
                                     : 'bg-white text-[#475569] border-[#DCE4F0] hover:border-[#004DEB]'
-                            }`}
+                                }`}
                         >
                             {tab.label}
                         </Link>
@@ -114,10 +113,10 @@ export default function Legal({
                 <p className="mt-8 text-xs text-[#64748B]">
                     Questions regarding these policies? Contact{' '}
                     <a
-                        href="mailto:codlexa.info@gmail.com"
+                        href="mailto:info@codlexa.com"
                         className="font-semibold text-[#004DEB] hover:underline"
                     >
-                        codlexa.info@gmail.com
+                        info@codlexa.com
                     </a>{' '}
                     or +880 1706-144654.
                 </p>

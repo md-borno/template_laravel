@@ -325,7 +325,7 @@ export default function Home({
                                 Ready to simplify manual work?
                             </h3>
                             <p className="mt-2 text-sm text-slate-300">
-                                Contact codlexa.info@gmail.com or +880 1706-144654 (phone / WhatsApp).
+                                Contact info@codlexa.com.
                             </p>
                         </div>
                         <div className="flex flex-wrap gap-3">

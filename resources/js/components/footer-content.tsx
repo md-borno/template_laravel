@@ -69,7 +69,7 @@ export default function FooterContent() {
     const tagline =
         footer.tagline ??
         'Code + Logic + Excellence + AI — turning manual, scattered business work into simple digital systems.';
-    const email = footer.email ?? 'codlexa.info@gmail.com';
+    const email = footer.email ?? 'info@codlexa.com';
     const columns: FooterColumn[] = Array.isArray(footer.columns)
         ? footer.columns
         : DEFAULT_COLUMNS;

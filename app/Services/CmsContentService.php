@@ -127,7 +127,7 @@ class CmsContentService
             'footer' => [
                 'brand_name' => 'Codlexa',
                 'tagline' => 'Code + Logic + Excellence + AI — turning manual, scattered business work into simple digital systems.',
-                'email' => 'codlexa.info@gmail.com',
+                'email' => 'info@codlexa.com',
                 'copyright_text' => 'Codlexa. All rights reserved.',
                 'columns' => [
                     [
@@ -572,14 +572,14 @@ class CmsContentService
     {
         return [
             'seo_title' => 'Get a Free Consultation | Contact Codlexa',
-            'seo_description' => 'Contact Codlexa in Dhaka, Bangladesh. Email codlexa.info@gmail.com or call/WhatsApp +880 1706-144654 for a free consultation on your software project or product demo.',
+            'seo_description' => 'Contact Codlexa in Dhaka, Bangladesh. Email info@codlexa.com or call/WhatsApp +880 1706-144654 for a free consultation on your software project or product demo.',
             'badge' => 'Get a Free Consultation',
             'heading' => 'Let’s Solve Your Business Bottleneck',
             'description' => 'Tell us what is manual, slow, or scattered in your workflow—or ask for a demo of Codlexa Doctor or Camview. We serve clients in Bangladesh and internationally.',
             'info_heading' => 'Contact Details',
             'info_subtitle' => 'Reach out directly via email, phone, or WhatsApp, or send your project details using the form.',
             'address' => "Kuril Bishwa Road, Dhaka\nBangladesh",
-            'email' => 'codlexa.info@gmail.com',
+            'email' => 'info@codlexa.com',
             'phone' => '+880 1706-144654 (Phone / WhatsApp)',
             'hours' => 'Bangladesh & International Clients',
             'socials' => [
@@ -714,7 +714,7 @@ class CmsContentService
                         ['q' => 'Can it be customised?', 'a' => 'Yes — features, workflows, reports, and design can follow your business process.'],
                         ['q' => 'Can you integrate with our existing systems?', 'a' => 'In many cases, yes — SMS, email, payment, and other services via available integrations and APIs.'],
                         ['q' => 'Do you provide training?', 'a' => 'Yes — setup guidance and user training so the team can start confidently.'],
-                        ['q' => 'What support is included?', 'a' => 'Bug fixing, updates, feature improvements, hosting/deployment support, and help by phone, WhatsApp (+880 1706-144654), and email (codlexa.info@gmail.com).'],
+                        ['q' => 'What support is included?', 'a' => 'Bug fixing, updates, feature improvements, hosting/deployment support, and help by phone, WhatsApp (+880 1706-144654), and email (info@codlexa.com).'],
                     ],
                 ],
             ],
@@ -735,7 +735,7 @@ class CmsContentService
                         ['heading' => '1. Data We Collect', 'body' => ['Website & Inquiries: Name, email address, phone number, company name, inquiry type, budget range, timeline, project details, and newsletter email where submitted.', 'Careers: Applicant name, email, phone, portfolio link, message, and uploaded CVs stored privately.', 'Product Data: Where applicable, patient and clinic records in Codlexa Doctor, camera footage and AI events in Camview, and payment data handled by payment gateways.', 'Technical & Visit Logs: Anonymised/hashed IP identifiers, request path, browser/device type, and referrer are logged for traffic diagnostics and pruned automatically after 90 days.']],
                         ['heading' => '2. Third-Party Processors', 'body' => ['Codlexa uses infrastructure and service providers including Namecheap (hosting), Cloudflare (DNS/security/CDN), Google Drive (file storage where enabled), LiveKit Cloud (video consultations), Google Analytics (only when you accept analytics cookies), Google Maps embed (only when configured), clinic-connected SMS/email providers, and an AI provider only when a clinic enables AI with recorded patient consent.', 'Camview processing runs on the client’s own server wherever possible. Personal data is never sold.']],
                         ['heading' => '3. Retention & Security', 'body' => ['Website visit and 404 diagnostic logs are pruned after 90 days. Codlexa Doctor and Camview retention follows active account and client-configured settings (with earlier deletion on valid request unless legal/medical duties require keeping).', 'Implemented controls include HTTPS in transit, RBAC, 2FA/passkeys for staff, phone OTP for patients, encrypted provider/RTSP credentials, audit logs, and scheduled daily backups.']],
-                        ['heading' => '4. Children & Your Rights', 'body' => ['Our website and B2B services are intended for a general business audience; we do not intentionally collect personal data from children.', 'You may request access, correction, copy/export, restriction, consent withdrawal, or deletion via codlexa.info@gmail.com or +880 1706-144654 (identity verified first). Patients may revoke doctor access to Personal Health records at any time.']],
+                        ['heading' => '4. Children & Your Rights', 'body' => ['Our website and B2B services are intended for a general business audience; we do not intentionally collect personal data from children.', 'You may request access, correction, copy/export, restriction, consent withdrawal, or deletion via info@codlexa.com or +880 1706-144654 (identity verified first). Patients may revoke doctor access to Personal Health records at any time.']],
                     ],
                 ],
                 'cookies' => [

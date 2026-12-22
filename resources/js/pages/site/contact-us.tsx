@@ -34,7 +34,7 @@ export default function ContactUs({ content }: { content?: any }) {
 
     const address =
         content?.address ?? "Kuril Bishwa Road, Dhaka\nBangladesh";
-    const email = content?.email ?? 'codlexa.info@gmail.com';
+    const email = content?.email ?? 'info@codlexa.com';
     const phone = content?.phone ?? '+880 1706-144654 (Phone / WhatsApp)';
     const hours = content?.hours ?? 'Bangladesh & International Clients';
     const socials = content?.socials ?? {};

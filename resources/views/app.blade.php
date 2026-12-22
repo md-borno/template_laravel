@@ -272,7 +272,7 @@
                 $breadcrumbs[] = ['name' => 'Insights', 'url' => $currentUrl];
             } elseif ($component === 'site/contact-us') {
                 $pageTitle = data_get($pageContent, 'seo_title') ?: 'Get a Free Consultation | Contact Codlexa';
-                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Contact Codlexa in Dhaka, Bangladesh. Email codlexa.info@gmail.com or call/WhatsApp +880 1706-144654.';
+                $pageDescription = data_get($pageContent, 'seo_description') ?: 'Contact Codlexa in Dhaka, Bangladesh. Email info@codlexa.com or call/WhatsApp +880 1706-144654.';
                 $breadcrumbs[] = ['name' => 'Contact Us', 'url' => $currentUrl];
             } elseif ($component === 'site/legal') {
                 $docKey = (string) data_get($props, 'doc', 'privacy');
@@ -303,7 +303,7 @@
                 'contactPoint' => [
                     '@type' => 'ContactPoint',
                     'contactType' => 'customer service',
-                    'email' => 'codlexa.info@gmail.com',
+                    'email' => 'info@codlexa.com',
                     'telephone' => '+8801706144654',
                     'url' => $baseUrl . '/contact-us',
                 ],
